@@ -1,0 +1,34 @@
+{
+  "kind": "collectionType",
+  "collectionName": "buildings",
+  "info": {
+    "singularName": "building",
+    "pluralName": "buildings",
+    "displayName": "Building"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "buildingName": {
+      "type": "string",
+      "required": true
+    },
+    "buildingGeofence": {
+      "type": "json"
+    },
+    "buildingBranch": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::branch.branch",
+      "inversedBy": "branchBuildings"
+    },
+    "buildingRooms": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::room.room",
+      "mappedBy": "roomBuilding"
+    }
+  }
+}

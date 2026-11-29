@@ -1,0 +1,48 @@
+{
+  "kind": "collectionType",
+  "collectionName": "admn_settings",
+  "info": {
+    "singularName": "admn-setting",
+    "pluralName": "admn-settings",
+    "displayName": "Admn Setting"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "admnSettingScope": {
+      "type": "enumeration",
+      "enum": [
+        "platform",
+        "country",
+        "university",
+        "branch"
+      ],
+      "required": true
+    },
+    "admnSettingKey": {
+      "type": "string",
+      "required": true
+    },
+    "admnSettingValue": {
+      "type": "json",
+      "required": true
+    },
+    "admnSettingCountry": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::country.country"
+    },
+    "admnSettingUniversity": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::university.university"
+    },
+    "admnSettingBranch": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::branch.branch"
+    }
+  }
+}

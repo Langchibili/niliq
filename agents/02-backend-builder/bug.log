@@ -1,0 +1,9 @@
+# Bug log - 02-backend-builder
+Agent 02-backend-builder appends here. Append only: never overwrite, edit or delete earlier entries. Format (defined once in agents/README.md):
+
+~~~
+<ISO time> | <slug> | BUG-<slug>-<nnn> | one-line message
+~~~
+
+
+

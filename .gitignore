@@ -1,0 +1,243 @@
+# # Dependencies
+# /node_modules
+# /.pnp
+# .pnp.js
+
+# # Testing
+# /coverage
+
+# /.next/
+# /out/
+
+# # Production
+# /build
+
+# # Misc
+# .DS_Store
+# *.pem
+
+# # Debug
+# npm-debug.log*
+# yarn-debug.log*
+# yarn-error.log*
+
+# # Local env files
+# .env*.local
+# .env
+
+# # Vercel
+# .vercel
+
+# # Typescript
+# *.tsbuildinfo
+# next-env.d.ts
+
+# # PWA
+# /public/sw.js
+# /public/workbox-*.js
+# /public/sw.js.map
+# /public/workbox-*.js.map
+
+# # IDE
+# .vscode/
+# .idea/
+
+# # Secrets
+# Secrets.js
+.b
+.b-short
+*.zip
+*.txt
+!/to-set.txt
+!backend-permissions-matrix.txt
+backend/node_modules
+backend/src-old
+backend-err
+backend-old-stuff
+backend/.strapi
+backend/.strapi-updater.json
+backend/build
+backend/.env
+backend/config-old
+
+yarn-error.log
+
+# testing
+/coverage
+
+plapo/Secrets.js
+plapo/mvp-and-mmp-features.txt
+plapo/logic.txt
+yarn-error.log
+
+
+# dependencies
+plapo/node_modules
+plapo/.pnp
+plapo/.pnp.js
+plapo/.yarn/install-state.gz
+
+
+# testing
+/coverage
+
+# next.js
+plapo/.next/
+plapo/out/
+
+# production
+plapo/build
+
+# misc
+plapo/.DS_Store
+plapo/*.pem
+
+# debug
+plapo/npm-debug.log*
+plapo/yarn-debug.log*
+plapo/yarn-error.log*
+bugslog.txt
+# local env files
+plapo/.env*.local
+
+# vercel
+plapo/.vercel
+
+# typescript
+plapo/*.tsbuildinfo
+plapo/next-env.d.ts
+frontend/Secrets.js
+frontend/mvp-and-mmp-features.txt
+frontend/logic.txt
+yarn-error.log
+
+
+# dependencies
+frontend/node_modules
+frontend/.pnp
+frontend/.pnp.js
+frontend/.yarn/install-state.gz
+
+
+# testing
+/coverage
+
+# next.js
+frontend/.next/
+frontend/out/
+
+# production
+frontend/build
+
+# misc
+frontend/.DS_Store
+frontend/*.pem
+
+# debug
+frontend/npm-debug.log*
+frontend/yarn-debug.log*
+frontend/yarn-error.log*
+bugslog.txt
+# local env files
+frontend/.env 
+
+# vercel
+frontend/.vercel
+
+# typescript
+frontend/*.tsbuildinfo
+frontend/next-env.d.ts
+
+# Learn more https://docs.github.com/en/get-started/getting-started-with-git/ignoring-files
+
+# dependencies
+niliqstudent/node_modules/
+
+# Expo
+niliqstudent/.expo/
+niliqstudent/dist/
+niliqstudent/web-build/
+niliqstudent/expo-env.d.ts
+
+# Native
+niliqstudent/.kotlin/
+niliqstudent/*.orig.*
+niliqstudent/*.jks
+niliqstudent/*.p8
+niliqstudent/*.p12
+niliqstudent/*.key
+niliqstudent/*.mobileprovision
+
+# Metro
+niliqstudent/.metro-health-check*
+
+# debug
+niliqstudent/npm-debug.*
+niliqstudent/yarn-debug.*
+niliqstudent/yarn-error.*
+
+# macOS
+niliqstudent/.DS_Store
+niliqstudent/*.pem
+
+# local env files
+niliqstudent/.env*.local
+
+# typescript
+niliqstudent/*.tsbuildinfo
+niliqstudent/AppleApptsx.txt
+niliqstudent/dev-eas.txt
+
+# generated native folders
+niliqstudent/ios
+niliqstudent/android
+niliqstudent/.env
+niliqstudent/modules/**/android/.gradle/
+niliqstudent/modules/**/android/build/
+
+
+
+# dependencies
+niliqadmin/node_modules/
+
+# Expo
+niliqadmin/.expo/
+niliqadmin/dist/
+niliqadmin/web-build/
+niliqadmin/expo-env.d.ts
+
+# Native
+niliqadmin/.kotlin/
+niliqadmin/*.orig.*
+niliqadmin/*.jks
+niliqadmin/*.p8
+niliqadmin/*.p12
+niliqadmin/*.key
+niliqadmin/*.mobileprovision
+
+# Metro
+niliqadmin/.metro-health-check*
+
+# debug
+niliqadmin/npm-debug.*
+niliqadmin/yarn-debug.*
+niliqadmin/yarn-error.*
+
+# macOS
+niliqadmin/.DS_Store
+niliqadmin/*.pem
+
+# local env files
+niliqadmin/.env*.local
+
+# typescript
+niliqadmin/*.tsbuildinfo
+niliqadmin/AppleApptsx.txt
+niliqadmin/dev-eas.txt
+
+# generated native folders
+niliqadmin/ios
+niliqadmin/android
+niliqadmin/.env
+niliqadmin/modules/**/android/.gradle/
+niliqadmin/modules/**/android/build/

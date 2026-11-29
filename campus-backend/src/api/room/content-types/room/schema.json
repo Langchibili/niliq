@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "rooms",
+  "info": {
+    "singularName": "room",
+    "pluralName": "rooms",
+    "displayName": "Room"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "roomName": {
+      "type": "string",
+      "required": true
+    },
+    "roomGeofence": {
+      "type": "json"
+    },
+    "roomGeofenceSource": {
+      "type": "enumeration",
+      "enum": [
+        "owner",
+        "lecturer"
+      ]
+    },
+    "roomBuilding": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::building.building",
+      "inversedBy": "buildingRooms"
+    },
+    "roomBoundBy": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::staff-member.staff-member"
+    }
+  }
+}

@@ -1,0 +1,9 @@
+# Bug log - 09-security-reviewer
+Agent 09-security-reviewer appends here. Append only: never overwrite, edit or delete earlier entries. Format (defined once in agents/README.md):
+
+~~~
+<ISO time> | <slug> | BUG-<slug>-<nnn> | one-line message
+~~~
+
+
+

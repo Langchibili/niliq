@@ -1,0 +1,9 @@
+# Bug log - 10-independent-reviewer
+Agent 10-independent-reviewer appends here. Append only: never overwrite, edit or delete earlier entries. Format (defined once in agents/README.md):
+
+~~~
+<ISO time> | <slug> | BUG-<slug>-<nnn> | one-line message
+~~~
+
+
+

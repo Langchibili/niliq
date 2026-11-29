@@ -1,0 +1,98 @@
+{
+  "kind": "collectionType",
+  "collectionName": "students",
+  "info": {
+    "singularName": "student",
+    "pluralName": "students",
+    "displayName": "Student"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "studentNumber": {
+      "type": "string",
+      "required": true
+    },
+    "studentFullName": {
+      "type": "string"
+    },
+    "studentEmail": {
+      "type": "email",
+      "required": true
+    },
+    "studentPhone": {
+      "type": "string"
+    },
+    "studentEnrollmentState": {
+      "type": "enumeration",
+      "enum": [
+        "in_progress",
+        "complete"
+      ],
+      "default": "in_progress",
+      "required": true
+    },
+    "studentDeviceId": {
+      "type": "string",
+      "private": true
+    },
+    "studentSignature": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "studentUser": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "studentUniversity": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::university.university"
+    },
+    "studentBranch": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::branch.branch"
+    },
+    "studentProgram": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::program.program"
+    },
+    "studentCourses": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::course.course",
+      "inversedBy": "courseStudents"
+    },
+    "studentEnrolledBy": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::staff-member.staff-member"
+    },
+    "studentFaceTemplate": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::face-template.face-template",
+      "mappedBy": "faceTemplateStudent"
+    },
+    "studentAttendanceRecords": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::attendance-record.attendance-record",
+      "mappedBy": "attendanceRecordStudent"
+    },
+    "studentQueueEntries": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::queue-entry.queue-entry",
+      "mappedBy": "queueEntryStudent"
+    }
+  }
+}

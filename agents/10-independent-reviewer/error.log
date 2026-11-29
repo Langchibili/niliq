@@ -1,0 +1,9 @@
+# Error log - 10-independent-reviewer
+Agent 10-independent-reviewer appends here. Append only: never overwrite, edit or delete earlier entries. Format (defined once in agents/README.md):
+
+~~~
+<ISO time> | <slug> | ERR-<slug>-<nnn> | one-line message
+~~~
+
+
+
