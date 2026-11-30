@@ -1,0 +1,54 @@
+{
+    "kind": "collectionType",
+    "collectionName": "courses",
+    "info": {
+        "singularName": "course",
+        "pluralName": "courses",
+        "displayName": "Course"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "courseCode": {
+            "type": "string",
+            "required": true
+        },
+        "courseTitle": {
+            "type": "string",
+            "required": true
+        },
+        "courseYear": {
+            "type": "integer",
+            "min": 1
+        },
+        "courseProgram": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::program.program",
+            "inversedBy": "programCourses"
+        },
+        "courseLecturer": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::staff-member.staff-member",
+            "inversedBy": "staffMemberCourses"
+        },
+        "courseLecturesByLecturer": {
+            "type": "json"
+        },
+        "courseLectures": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::lecture.lecture",
+            "mappedBy": "lectureCourse"
+        },
+        "courseStudents": {
+            "type": "relation",
+            "relation": "manyToMany",
+            "target": "api::student.student",
+            "mappedBy": "studentCourses"
+        }
+    }
+}

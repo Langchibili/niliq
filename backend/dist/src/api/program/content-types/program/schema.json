@@ -1,0 +1,34 @@
+{
+    "kind": "collectionType",
+    "collectionName": "programs",
+    "info": {
+        "singularName": "program",
+        "pluralName": "programs",
+        "displayName": "Program"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "programName": {
+            "type": "string",
+            "required": true
+        },
+        "programCode": {
+            "type": "string"
+        },
+        "programUniversity": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::university.university",
+            "inversedBy": "universityPrograms"
+        },
+        "programCourses": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::course.course",
+            "mappedBy": "courseProgram"
+        }
+    }
+}

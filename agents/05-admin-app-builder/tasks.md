@@ -8,7 +8,7 @@ Before each task, search executed.md for the task ID: DONE = skip, PARTIAL = con
 ### ADM-01 - Scaffold and baseline run
 Needs gate: G1 Documentation complete
 Steps:
-1. Create niliqadmin as an Expo development-build app with a front screen (Lecturer, App admin).
+1. niliqadmin already exists (create-expo-app, SDK 58). Do NOT recreate it. Add expo-dev-client if missing and a front screen (Lecturer, App admin).
 2. Run tsc --noEmit; then build and open it on the physical phone (heavy job).
 Done when:
 - docs/evidence/G2/admin-tsc.log exit 0; docs/evidence/G3/admin-front-screen.png from the real phone.
@@ -55,7 +55,7 @@ Steps:
 Done when:
 - A student enrolled in this mode appears in the backend; no vector remains on the host phone (check saved).
 
-## Web views and queues
+## Web views
 
 ### ADM-07 - Records webview
 Needs gate: G9 Records and web verified
@@ -64,10 +64,11 @@ Steps:
 Done when:
 - Screenshot of records inside the app.
 
-### ADM-08 - Queue screens
+### ADM-08 - No queue screens in the app (queue admins use the web)
 Needs gate: G10 Queues verified
 Steps:
-1. Open queue management in a webview for queue admins following NH-006.
+1. Confirm the front screen offers only Lecturer and App admin and that niliqadmin has no queue admin sign-in and no queue screen.
+2. Add one line of help text on the front screen: queue admins sign in on the web frontend.
 Done when:
-- Screenshot of a live queue inside the app.
+- Screenshot of the front screen with only Lecturer and App admin; a search of the niliqadmin source for queue screens finds none (output saved).
 

@@ -10,3 +10,18 @@ EVIDENCE: path or output
 
 ---
 
+### RES-REQ-10-independent-reviewer-001 | 2026-11-30 | from: 10-independent-reviewer
+STATUS: DONE
+ANSWER: PASS. The G1 documentation set is complete for the requested review scope.
+EVIDENCE: Independently counted 17 on-disk campus-backend schema.json files and opened 10 source schemas for spot checks: admn-setting, attendance-record, country, course, lecture, otp-code, queue, room, staff-member, and student. backend-schema.md inventory matches the spot-checked fields and relations. snippet-patterns.md documents all 12 numbered patterns and all 10 known defects. gap-analysis.md covers the requested plan entities. index-check.txt reports missing_paths=0 and result=PASS. backend-environment.md accurately records the absent campus-backend/package.json and absent environment files; direct verification found PACKAGE_EXISTS=False and ENV_FILE_COUNT=0.
+
+### RES-G1 | 2026-11-29 | from: 10-independent-reviewer
+STATUS: DONE
+ANSWER: PASS
+EVIDENCE: All 17 on-disk campus-backend schema.json paths are present and documented by backend-schema.md; schema-file-count.txt reports 17. snippet-patterns.md has 12 numbered patterns, each with Purpose, ADOPT, ADAPT, and AVOID, and 10 known defects. gap-analysis.md contains all 21 section-5/entity-model rows, including Country, Town, University, Branch, Building, Room, Student, Student ID, Program, Course, Lecture, Absence reason, Queue, Queue entry, Face vector, Signature, Settings, Staff member, Device, OTP code, and Attendance record. index-check.txt reports listed_required_paths=19 and missing_paths=0. backend-environment.md marks DOC-02 blocked for absent campus-backend/package.json and explicitly leaves DEC-011 Strapi major version unverified; no package values are invented.
+
+### RES-DOC02-CORRECTION | 2026-11-30 | from: 10-independent-reviewer
+STATUS: DONE
+ANSWER: FAIL. The package facts and their line citations are accurate: @strapi/strapi is 5.64.0 at backend/package.json line 21, mysql2 is 3.20.0 at line 22, Node is >=22.0.0 <=26.x.x at line 35, npm is >=6.0.0 at line 36, and scripts 6-16 match the documentation. No environment variable values are copied: backend-environment.md lines 19 and 23 lists names only, and backend-env-names.txt says values omitted. However, DEC-011 is not confirmed in the canonical decisions record: docs/decisions.md line 15 still labels it an assumption and says only "assumed to be 5" with a requirement to confirm, without the exact 5.64.0 value.
+EVIDENCE: docs/project-documentation/backend-environment.md lines 9-13 and 19-27; docs/evidence/G1/backend-env-names.txt; backend/package.json lines 18-22 and 35-36; backend/README.md; docs/decisions.md line 15.
+

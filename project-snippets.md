@@ -11248,7 +11248,7 @@ export interface DeviceInfo {
     "react-native-worklets": "0.5.1",
     "socket.io-client": "^4.8.3"
   },
-  "devDependencies": {
+  "devDependencies": { 
     "@types/react": "~19.1.0",
     "babel-plugin-module-resolver": "^5.0.2",
     "babel-preset-expo": "^54.0.10",

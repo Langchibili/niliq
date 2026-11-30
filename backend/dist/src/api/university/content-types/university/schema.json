@@ -1,0 +1,55 @@
+{
+    "kind": "collectionType",
+    "collectionName": "universities",
+    "info": {
+        "singularName": "university",
+        "pluralName": "universities",
+        "displayName": "University"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "universityName": {
+            "type": "string",
+            "required": true
+        },
+        "universityShortName": {
+            "type": "string"
+        },
+        "universityType": {
+            "type": "enumeration",
+            "enum": [
+                "university",
+                "college",
+                "university_college",
+                "institute",
+                "other"
+            ],
+            "default": "university",
+            "required": true
+        },
+        "universityGeofence": {
+            "type": "json"
+        },
+        "universityCountry": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::country.country",
+            "inversedBy": "countryUniversities"
+        },
+        "universityBranches": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::branch.branch",
+            "mappedBy": "branchUniversity"
+        },
+        "universityPrograms": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::program.program",
+            "mappedBy": "programUniversity"
+        }
+    }
+}

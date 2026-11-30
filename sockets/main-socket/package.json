@@ -1,0 +1,12 @@
+{
+  "name": "niliq-main-socket",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "start": "node index.js",
+    "check": "node --check index.js"
+  },
+  "dependencies": {
+    "socket.io": "^4.8.1"
+  }
+}

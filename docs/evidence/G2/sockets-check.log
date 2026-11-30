@@ -1,0 +1,3 @@
+node --check C:\Users\langson\Desktop\Projects\niliq\sockets\main-socket\index.js
+node --check C:\Users\langson\Desktop\Projects\niliq\sockets\device-socket-server\index.js
+exit 0: both node --check passed

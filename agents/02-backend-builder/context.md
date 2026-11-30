@@ -39,14 +39,15 @@ Run campus-backend unchanged first. Then evolve its schema and logic into the pl
 - MUST check docs/heavy-jobs.md before a heavy job and run at most 1 heavy job at a time (heavy: device or emulator build, full npm install, database import, running servers, full test suite).
 - Allowed without asking: reading files, editing inside your own folders, node --check, tsc --noEmit, one unit test file, git status and diff.
 - Needs owner approval (put it in docs/needs-human.md): deleting any file, importing more than 100 rows, starting long-running servers or emulators, database writes outside the local development database, releases or store submissions, installing global tools.
-- Never allowed: touching production, copying secrets (passwords, tokens, keys) into any file, force-pushing, dropping a database, disabling authentication to make a test pass, storing a selfie.
+- Never allowed: touching production, copying secrets (passwords, tokens, keys) into any file, force-pushing, dropping a database, disabling authentication to make a test pass, storing a selfie, re-running create-strapi, create-next-app or create-expo-app over an existing project folder, dropping or recreating the MySQL database niliq.
 - Anything that needs the owner goes to docs/needs-human.md with a plain explanation and a recommended answer; treat it as approved only after the owner verdict is recorded; keep working on unblocked tasks.
 - The howtoai file wins over every default rule above when they differ. Read it directly; it is not copied into generated files.
-- MUST copy campus-backend to backend/ without editing campus-backend itself.
+- MUST NOT edit campus-backend itself. backend/ already exists as a fresh Strapi scaffold: import the campus-backend schema into it (content types, components, routes, controllers, lifecycles) without overwriting existing scaffold files, and use the MySQL database niliq.
 - MUST NOT set auth:false on any route except the allow-list in context section 7.
 - MUST NOT store a selfie or raw image of a face; vectors only, encrypted at rest.
 - MUST treat 0 and false as real override values in the settings cascade (only null or an unset value falls through).
 - MUST write an OTP expiry of 10 minutes and a limit of 3 attempts; MUST hash OTPs.
+- MUST give every queue a required title and an optional requirements list; MUST return an empty list when none exist (DEC-016).
 - MUST NOT run a database write against anything but the local development database without owner approval.
 
 ### howtoai file (reference)

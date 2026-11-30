@@ -1,0 +1,63 @@
+{
+    "kind": "collectionType",
+    "collectionName": "staff_members",
+    "info": {
+        "singularName": "staff-member",
+        "pluralName": "staff-members",
+        "displayName": "Staff Member"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "staffMemberFullName": {
+            "type": "string",
+            "required": true
+        },
+        "staffMemberEmail": {
+            "type": "email",
+            "required": true,
+            "unique": true
+        },
+        "staffMemberIsLecturer": {
+            "type": "boolean",
+            "default": false
+        },
+        "staffMemberIsQueueAdmin": {
+            "type": "boolean",
+            "default": false
+        },
+        "staffMemberIsAppAdmin": {
+            "type": "boolean",
+            "default": false
+        },
+        "staffMemberUser": {
+            "type": "relation",
+            "relation": "oneToOne",
+            "target": "plugin::users-permissions.user"
+        },
+        "staffMemberUniversity": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::university.university"
+        },
+        "staffMemberBranch": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::branch.branch"
+        },
+        "staffMemberCourses": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::course.course",
+            "mappedBy": "courseLecturer"
+        },
+        "staffMemberLectures": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::lecture.lecture",
+            "mappedBy": "lectureLecturer"
+        }
+    }
+}

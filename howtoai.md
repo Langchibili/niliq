@@ -173,3 +173,11 @@ Evidence
 Credentials
 - Never write any credential into project files, logs, commits or replies.
 - Use process.env.APIACCESSTOKEN for the backend; read it, but never read any other .env files.
+
+## Niliq agent workflow
+- Agents collaborate only through files (requests go to the other agent requested.md; answers to the requester response.md).
+- executed.md, requested.md, response.md, bug.md, error.md, the logs and docs/owner-requested-changes.txt are never overwritten.
+- No gate is passed without evidence; "not run" is written as "not run".
+- One heavy job at a time, tracked in docs/heavy-jobs.md.
+- Credentials are never copied into any file by any agent.
+- Run the baseline unchanged first; owner wishes wait in docs/owner-requested-changes.txt until the owner has seen it running.

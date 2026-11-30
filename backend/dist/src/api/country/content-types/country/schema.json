@@ -1,0 +1,40 @@
+{
+    "kind": "collectionType",
+    "collectionName": "countries",
+    "info": {
+        "singularName": "country",
+        "pluralName": "countries",
+        "displayName": "Country"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "countryName": {
+            "type": "string",
+            "required": true,
+            "unique": true
+        },
+        "countryCode": {
+            "type": "string",
+            "maxLength": 3,
+            "unique": true
+        },
+        "countryGeofence": {
+            "type": "json"
+        },
+        "countryTowns": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::town.town",
+            "mappedBy": "townCountry"
+        },
+        "countryUniversities": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::university.university",
+            "mappedBy": "universityCountry"
+        }
+    }
+}

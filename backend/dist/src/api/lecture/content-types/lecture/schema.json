@@ -1,0 +1,79 @@
+{
+    "kind": "collectionType",
+    "collectionName": "lectures",
+    "info": {
+        "singularName": "lecture",
+        "pluralName": "lectures",
+        "displayName": "Lecture"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "lectureNumber": {
+            "type": "integer",
+            "required": true,
+            "min": 1
+        },
+        "lectureCode": {
+            "type": "string"
+        },
+        "lectureTitle": {
+            "type": "string"
+        },
+        "lectureDate": {
+            "type": "date",
+            "required": true
+        },
+        "lectureSessionState": {
+            "type": "enumeration",
+            "enum": [
+                "scheduled",
+                "attendance_open",
+                "closed"
+            ],
+            "default": "scheduled",
+            "required": true
+        },
+        "lectureAttendanceOpenedAt": {
+            "type": "datetime"
+        },
+        "lectureAttendanceClosedAt": {
+            "type": "datetime"
+        },
+        "lectureCourse": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::course.course",
+            "inversedBy": "courseLectures"
+        },
+        "lectureLecturer": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::staff-member.staff-member",
+            "inversedBy": "staffMemberLectures"
+        },
+        "lectureRoom": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::room.room"
+        },
+        "lectureBuilding": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::building.building"
+        },
+        "lectureBranch": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::branch.branch"
+        },
+        "lectureAttendanceRecords": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::attendance-record.attendance-record",
+            "mappedBy": "attendanceRecordLecture"
+        }
+    }
+}

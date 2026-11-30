@@ -1,0 +1,53 @@
+{
+    "kind": "collectionType",
+    "collectionName": "queues",
+    "info": {
+        "singularName": "queue",
+        "pluralName": "queues",
+        "displayName": "Queue"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "queueName": {
+            "type": "string",
+            "required": true
+        },
+        "queueDate": {
+            "type": "date",
+            "required": true
+        },
+        "queueState": {
+            "type": "enumeration",
+            "enum": [
+                "open",
+                "paused",
+                "closed"
+            ],
+            "default": "open",
+            "required": true
+        },
+        "queueNoShowMinutes": {
+            "type": "decimal",
+            "min": 0
+        },
+        "queueBranch": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::branch.branch"
+        },
+        "queueCreatedBy": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::staff-member.staff-member"
+        },
+        "queueEntries": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::queue-entry.queue-entry",
+            "mappedBy": "queueEntryQueue"
+        }
+    }
+}

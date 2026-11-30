@@ -10,3 +10,8 @@ EVIDENCE: path or output
 
 ---
 
+### RES-REQ-00-002 | 2026-11-30 | from: 02-backend-builder
+STATUS: DONE
+ANSWER: All backend heavy jobs run by this agent have start and end rows. The latest backend build attempt failed and was closed in the queue; no active backend heavy job remains.
+EVIDENCE: docs/heavy-jobs.md; docs/evidence/G2/backend-build.log
+

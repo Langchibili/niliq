@@ -36,7 +36,7 @@ Own coordination. You keep status, decisions, needs-human, the change log, the h
 - MUST check docs/heavy-jobs.md before a heavy job and run at most 1 heavy job at a time (heavy: device or emulator build, full npm install, database import, running servers, full test suite).
 - Allowed without asking: reading files, editing inside your own folders, node --check, tsc --noEmit, one unit test file, git status and diff.
 - Needs owner approval (put it in docs/needs-human.md): deleting any file, importing more than 100 rows, starting long-running servers or emulators, database writes outside the local development database, releases or store submissions, installing global tools.
-- Never allowed: touching production, copying secrets (passwords, tokens, keys) into any file, force-pushing, dropping a database, disabling authentication to make a test pass, storing a selfie.
+- Never allowed: touching production, copying secrets (passwords, tokens, keys) into any file, force-pushing, dropping a database, disabling authentication to make a test pass, storing a selfie, re-running create-strapi, create-next-app or create-expo-app over an existing project folder, dropping or recreating the MySQL database niliq.
 - Anything that needs the owner goes to docs/needs-human.md with a plain explanation and a recommended answer; treat it as approved only after the owner verdict is recorded; keep working on unblocked tasks.
 - The howtoai file wins over every default rule above when they differ. Read it directly; it is not copied into generated files.
 - MUST keep at most 1 heavy job running; the queue is docs/heavy-jobs.md.

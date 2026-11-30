@@ -3,8 +3,8 @@ Owner: 00-orchestrator. Only this agent edits this file; others ask through requ
 
 | Gate | Name | Status | Evidence path | Reviewer response |
 |---|---|---|---|---|
-| G0 | Coordination ready | not run | none | none |
-| G1 | Documentation complete | not run | none | none |
+| G0 | Coordination ready | PASS | agents/00-orchestrator/executed.md | ORC-01..ORC-04 |
+| G1 | Documentation complete | PASS | docs/evidence/G1/schema-file-count.txt; docs/evidence/G1/campus-backend-files.txt; docs/evidence/G1/index-check.txt; docs/review-log.md | RES-G1 |
 | G2 | Baseline builds unchanged | not run | none | none |
 | G3 | Baseline runs on the real target device | not run | none | none |
 | G4 | Owner has observed the baseline | not run | none | none |

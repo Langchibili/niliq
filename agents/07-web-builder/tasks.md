@@ -8,16 +8,17 @@ Before each task, search executed.md for the task ID: DONE = skip, PARTIAL = con
 ### WEB-01 - Scaffold and baseline
 Needs gate: G1 Documentation complete
 Steps:
-1. Create the Next.js app in frontend/; run next build; open in a browser.
+1. frontend/ already exists (create-next-app). Do NOT recreate it. Run next build and open it in a browser.
 Done when:
 - docs/evidence/G2/web-build.log exit 0 and docs/evidence/G3/web-home.png.
 
 ### WEB-02 - Email OTP login and role choice
 Needs gate: G4 Owner has observed the baseline
 Steps:
-1. Login with email OTP; if the account has both roles show See lecture attendances and Manage queues.
+1. Login with email OTP for lecturers and app admins; queue admins sign in with email OTP plus full name and land directly on queue management.
+2. If the account has both roles show See lecture attendances and Manage queues.
 Done when:
-- Screenshots of both paths for a dual-role account.
+- Screenshots of both paths for a dual-role account, and of a queue-admin-only account (full name plus email OTP) landing on queue management.
 
 ## Screens
 
@@ -38,9 +39,10 @@ Done when:
 ### WEB-05 - Queue management
 Needs gate: G5 Foundation verified
 Steps:
-1. Create queues, see the live line, mark Done; show the no-show timer.
+1. Create queues with a title, see the live line, mark Done; show the no-show timer.
+2. The queue page shows the title and, only when requirements exist, a Requirements section listing them.
 Done when:
-- Screenshot sequence of create, join, Done, next.
+- Screenshot sequence of create with a title, join, Done, next.
 
 ### WEB-06 - Owner screens for courses and settings
 Needs gate: G5 Foundation verified
@@ -55,4 +57,15 @@ Steps:
 1. Routes that open cleanly inside the app webview and accept the session by message.
 Done when:
 - Screenshot inside both apps.
+
+### WEB-08 - Queue title and requirements form
+Needs gate: G5 Foundation verified
+Steps:
+1. In the queue create and edit form add a required Title field (example: Registration for first years) and a Requirements editor: add an item, remove an item, reorder items; quick-add suggestions such as NRC and result slip are examples only and are never saved unless the admin adds them.
+2. Validate as in BKD-17 (title 3-120, at most 20 items, 1-100 characters, no blanks or duplicates) with plain-language error messages.
+3. Show a preview exactly as a student sees it; with no requirements the preview shows no Requirements section and no heading.
+4. Only a queue admin or app admin can edit; a lecturer-only account sees the queue read-only.
+Done when:
+- Screenshots: a queue with 3 requirements, a queue with none (no section), and a queue where the last requirement is removed so the section disappears.
+- A lecturer-only account cannot edit (screenshot or 403 output saved).
 

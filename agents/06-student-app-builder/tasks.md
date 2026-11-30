@@ -8,7 +8,7 @@ Before each task, search executed.md for the task ID: DONE = skip, PARTIAL = con
 ### STU-01 - Scaffold and baseline run
 Needs gate: G1 Documentation complete
 Steps:
-1. Create niliqstudent as an Expo development-build app with a first screen.
+1. niliqstudent already exists (create-expo-app, SDK 58). Do NOT recreate it. Add expo-dev-client if missing and a first screen.
 2. Run tsc --noEmit; build and open on the physical phone (heavy job).
 Done when:
 - docs/evidence/G2/student-tsc.log exit 0; docs/evidence/G3/student-first-screen.png from the real phone.
@@ -83,7 +83,17 @@ Done when:
 ### STU-10 - Join queues
 Needs gate: G5 Foundation verified
 Steps:
-1. List the queues of the branch; join; show position and up-next notification.
+1. List the queues of the branch, each with its title; join; show position and up-next notification.
+2. On a queue that has requirements show a Requirements section listing them before the student joins; on a queue with none show nothing (no heading, no empty text).
 Done when:
-- Screenshot of a join and an up-next notice.
+- Screenshots of a queue with 3 requirements (section shown), a queue with none (no section), a join, and an up-next notice.
+
+### STU-11 - Home screen with two areas
+Needs gate: G5 Foundation verified
+Steps:
+1. After sign-in and onboarding the home screen shows exactly two items: Take attendance and Join queues.
+2. An account that is not onboarded goes to Set up attendance profile instead of the home screen.
+3. Own records, missed lectures and absence reasons open from inside Take attendance; there is no third home item.
+Done when:
+- Screenshot of the home screen with two items; a search of the niliqstudent navigation finds no third top-level item (output saved).
 

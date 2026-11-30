@@ -1,0 +1,44 @@
+{
+    "kind": "collectionType",
+    "collectionName": "branches",
+    "info": {
+        "singularName": "branch",
+        "pluralName": "branches",
+        "displayName": "Branch"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "branchName": {
+            "type": "string",
+            "required": true
+        },
+        "branchIsMain": {
+            "type": "boolean",
+            "default": false
+        },
+        "branchGeofence": {
+            "type": "json"
+        },
+        "branchUniversity": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::university.university",
+            "inversedBy": "universityBranches"
+        },
+        "branchTown": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::town.town",
+            "inversedBy": "townBranches"
+        },
+        "branchBuildings": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::building.building",
+            "mappedBy": "buildingBranch"
+        }
+    }
+}

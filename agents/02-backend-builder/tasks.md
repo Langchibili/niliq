@@ -8,8 +8,8 @@ Before each task, search executed.md for the task ID: DONE = skip, PARTIAL = con
 ### BKD-01 - Run campus-backend unchanged
 Needs gate: G1 Documentation complete
 Steps:
-1. If backend/ is missing copy campus-backend into it, leaving out node_modules, .env*, .tmp, dist, build, .cache. Never overwrite existing files.
-2. Create .env from the example file with local development values only; never copy secrets from anywhere.
+1. backend/ already exists (create-strapi scaffold). Do NOT recreate it. Copy the campus-backend schema files into it (src/api, components, plus any plugin config the schema needs), leaving out node_modules, .env*, .tmp, dist, build, .cache. Never overwrite an existing file without listing it first in executed.md.
+2. Check backend/.env points to the MySQL database niliq (variable names only in any report). Never copy secrets anywhere.
 3. Queue a heavy job, run npm install, start MySQL dev database and the Strapi develop command.
 4. Save the start log; call one public or admin endpoint that proves the server answers.
 Done when:
@@ -150,4 +150,15 @@ Steps:
 2. Never block a request on a socket failure.
 Done when:
 - Events appear in the main-socket log in a test (log saved).
+
+### BKD-17 - Queue title and requirements
+Needs gate: G5 Foundation verified
+Steps:
+1. Extend the queue content type: title (required string, 3-120 characters, trimmed) and a repeatable requirements component (text 1-100 characters, order number), at most 20 items, no blank or duplicate items. If BKD-14 is already DONE add these as a schema change and record it in executed.md.
+2. Create and update endpoints accept title and requirements; only the queue admin of that branch or an app admin may change them (explicit policy, not public). Students read them through the queue endpoints; return an empty list when none exist so clients show nothing.
+3. Include title and requirements in the queue payload and emit queue:updated when requirements change; send the payload change to agents/03-sockets-builder/requested.md.
+4. Document the fields and routes in docs/api-contract.md.
+Done when:
+- Tests (output saved): create with 3 requirements returns them in order; create with none returns an empty list; blank title, 21 items, a 101-character item and duplicate items are rejected; a lecturer-only account and a student get 403 on edit.
+- docs/api-contract.md lists the new fields and routes.
 

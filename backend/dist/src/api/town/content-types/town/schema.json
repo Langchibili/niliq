@@ -1,0 +1,34 @@
+{
+    "kind": "collectionType",
+    "collectionName": "towns",
+    "info": {
+        "singularName": "town",
+        "pluralName": "towns",
+        "displayName": "Town"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "townName": {
+            "type": "string",
+            "required": true
+        },
+        "townGeofence": {
+            "type": "json"
+        },
+        "townCountry": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::country.country",
+            "inversedBy": "countryTowns"
+        },
+        "townBranches": {
+            "type": "relation",
+            "relation": "oneToMany",
+            "target": "api::branch.branch",
+            "mappedBy": "branchTown"
+        }
+    }
+}

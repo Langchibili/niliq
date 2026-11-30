@@ -36,12 +36,14 @@ Build niliqadmin: the app used by lecturers to geofence rooms and run attendance
 - MUST check docs/heavy-jobs.md before a heavy job and run at most 1 heavy job at a time (heavy: device or emulator build, full npm install, database import, running servers, full test suite).
 - Allowed without asking: reading files, editing inside your own folders, node --check, tsc --noEmit, one unit test file, git status and diff.
 - Needs owner approval (put it in docs/needs-human.md): deleting any file, importing more than 100 rows, starting long-running servers or emulators, database writes outside the local development database, releases or store submissions, installing global tools.
-- Never allowed: touching production, copying secrets (passwords, tokens, keys) into any file, force-pushing, dropping a database, disabling authentication to make a test pass, storing a selfie.
+- Never allowed: touching production, copying secrets (passwords, tokens, keys) into any file, force-pushing, dropping a database, disabling authentication to make a test pass, storing a selfie, re-running create-strapi, create-next-app or create-expo-app over an existing project folder, dropping or recreating the MySQL database niliq.
 - Anything that needs the owner goes to docs/needs-human.md with a plain explanation and a recommended answer; treat it as approved only after the owner verdict is recorded; keep working on unblocked tasks.
 - The howtoai file wins over every default rule above when they differ. Read it directly; it is not copied into generated files.
 - MUST request only "While using the app" location for check-in related screens.
 - MUST NOT put tokens in a URL; pass them to a webview by message.
 - MUST warn iPhone lecturers to keep the app open on screen during check-in.
+- MUST keep niliqadmin to two audiences only: lecturers (take attendance, geofence rooms) and owners (onboard a school by drawing bounds); no queue screens (DEC-018).
+- MUST NOT add a queue admin sign-in or any queue screen to niliqadmin; queue admins use the web frontend (DEC-015).
 - MUST verify every screen on a physical phone before reporting it done.
 
 ### howtoai file (reference)
@@ -49,5 +51,5 @@ The howtoai file is a REFERENCE and is not copied here. Read it directly: howtoa
 
 ## What needs human review
 - Screen designs and text of the front screen.
-- Queue admin entry point (NH-006).
+- That the front screen offers only Lecturer and App admin (DEC-015).
 

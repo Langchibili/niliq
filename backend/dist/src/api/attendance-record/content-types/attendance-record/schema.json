@@ -1,0 +1,73 @@
+{
+    "kind": "collectionType",
+    "collectionName": "attendance_records",
+    "info": {
+        "singularName": "attendance-record",
+        "pluralName": "attendance-records",
+        "displayName": "Attendance Record"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "attendanceRecordOutcome": {
+            "type": "enumeration",
+            "enum": [
+                "present",
+                "absent"
+            ],
+            "default": "absent",
+            "required": true
+        },
+        "attendanceRecordMethod": {
+            "type": "enumeration",
+            "enum": [
+                "self",
+                "peer"
+            ]
+        },
+        "attendanceRecordCheckedInAt": {
+            "type": "datetime"
+        },
+        "attendanceRecordFaceScore": {
+            "type": "decimal"
+        },
+        "attendanceRecordLatitude": {
+            "type": "decimal"
+        },
+        "attendanceRecordLongitude": {
+            "type": "decimal"
+        },
+        "attendanceRecordBleVerified": {
+            "type": "boolean",
+            "default": false
+        },
+        "attendanceRecordDeviceId": {
+            "type": "string"
+        },
+        "attendanceRecordAbsenceReason": {
+            "type": "text"
+        },
+        "attendanceRecordAbsenceReasonAt": {
+            "type": "datetime"
+        },
+        "attendanceRecordLecture": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::lecture.lecture",
+            "inversedBy": "lectureAttendanceRecords"
+        },
+        "attendanceRecordStudent": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::student.student",
+            "inversedBy": "studentAttendanceRecords"
+        },
+        "attendanceRecordHostStudent": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::student.student"
+        }
+    }
+}

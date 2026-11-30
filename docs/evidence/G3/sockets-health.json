@@ -1,0 +1,13 @@
+{
+  "mainSocket": {
+    "url": "http://127.0.0.1:3005/health",
+    "status": "ok",
+    "service": "main-socket"
+  },
+  "deviceSocketServer": {
+    "url": "http://127.0.0.1:3008/health",
+    "status": "ok",
+    "service": "device-socket-server",
+    "mainSocketConnected": true
+  }
+}

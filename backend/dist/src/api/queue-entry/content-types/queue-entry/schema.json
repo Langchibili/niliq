@@ -1,0 +1,60 @@
+{
+    "kind": "collectionType",
+    "collectionName": "queue_entries",
+    "info": {
+        "singularName": "queue-entry",
+        "pluralName": "queue-entries",
+        "displayName": "Queue Entry"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "queueEntryPosition": {
+            "type": "integer",
+            "required": true
+        },
+        "queueEntryState": {
+            "type": "enumeration",
+            "enum": [
+                "waiting",
+                "called",
+                "done",
+                "skipped"
+            ],
+            "default": "waiting",
+            "required": true
+        },
+        "queueEntryJoinedAt": {
+            "type": "datetime"
+        },
+        "queueEntryCalledAt": {
+            "type": "datetime"
+        },
+        "queueEntryDoneAt": {
+            "type": "datetime"
+        },
+        "queueEntryRequeueCount": {
+            "type": "integer",
+            "default": 0
+        },
+        "queueEntryQueue": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::queue.queue",
+            "inversedBy": "queueEntries"
+        },
+        "queueEntryStudent": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::student.student",
+            "inversedBy": "studentQueueEntries"
+        },
+        "queueEntryServedBy": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "api::staff-member.staff-member"
+        }
+    }
+}

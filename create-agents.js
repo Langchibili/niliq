@@ -48,7 +48,11 @@ const DECISIONS = [
   ['DEC-011', 'assumption', 'Strapi major version is assumed to be 5 (snippets use the documents API). The documenter confirms it from campus-backend package.json and records the real version.', 'generator assumption'],
   ['DEC-012', 'decided', 'The MySQL database named niliq has already been created by the owner. backend must use it. Credentials stay in backend/.env and are NEVER copied into any file, log or document (variable names only).', 'owner message 2026-11-29'],
   ['DEC-013', 'decided', 'niliqstudent and niliqadmin use Expo SDK 58. The snippets were written for SDK 54 (expo-audio, expo-location, expo-notifications, expo-task-manager). Agents MUST check each API against the installed SDK 58 package versions and its documentation before copying a pattern.', 'owner message 2026-11-29'],
-  ['DEC-014', 'decided', 'Baseline = fresh scaffolds plus the campus-backend schema (src/api and components) copied into backend/ unchanged. Existing scaffold files are never overwritten without owner approval; the documenter records the real versions of Strapi, Next.js and Expo from each package.json.', 'owner message 2026-11-29']
+  ['DEC-014', 'decided', 'Baseline = fresh scaffolds plus the campus-backend schema (src/api and components) copied into backend/ unchanged. Existing scaffold files are never overwritten without owner approval; the documenter records the real versions of Strapi, Next.js and Expo from each package.json.', 'owner message 2026-11-29'],
+  ['DEC-015', 'decided', 'Queue admins sign in and run queues ONLY on the Next.js frontend (folder frontend), with email OTP plus full name. The same frontend is where lecturers read lecture attendance information. The niliqadmin front screen stays Lecturer and App admin only: it has no queue admin sign-in and no queue screens. This overrides the plan table row that lists the admin Expo app for queue admins.', 'owner message 2026-11-29 (answer to NH-006)'],
+  ['DEC-016', 'decided', 'Every queue has a required title (example: Registration for first years) and an optional list of requirements that the queue admin adds, edits and removes: short items a student must have to join and be served, such as NRC or result slip. A queue shows a Requirements section only when at least one requirement is listed; with none listed nothing is shown (no heading, no empty message). Requirements are informational: no upload and no verification. Initial limits: at most 20 items, 1-100 characters each, title 3-120 characters (generator assumption, see NH-016).', 'owner message 2026-11-30'],
+  ['DEC-017', 'decided', 'The student app, once the student is signed in and onboarded, has exactly two areas: Take attendance and Join queues. Own attendance records, missed lectures and absence reasons live inside the Take attendance area, not as a third home item.', 'owner message 2026-11-30'],
+  ['DEC-018', 'decided', 'The admin app (niliqadmin) has exactly two audiences: lecturers, who take attendance and may geofence rooms, and owners (the app owner or a member of the owner team), who onboard a school by drawing the bounds of countries, towns, universities, branches, buildings and rooms. Queues are managed on the web frontend only (DEC-015).', 'owner message 2026-11-30']
 ];
 
 const OPEN = [
@@ -57,7 +61,7 @@ const OPEN = [
   ['NH-003', 'Contradiction/gap: are there separate university-admin and branch-admin roles, or only app admins, lecturers and queue admins? The settings table in the plan lists a Branch admin and a University admin.', 'Add university-admin and branch-admin roles (scoped to their own university or branch) so the settings cascade has someone to set each level.', 'BKD-07'],
   ['NH-004', 'Contradiction: borrowed-phone sign-in uses an SMS OTP to the student own number, but enrollment verifies by email OTP and never says a phone number is collected. Another line says a not-logged-in student must enter the emailed OTP.', 'Collect and verify a phone number at enrollment (step after the email OTP). Borrowed phone: SMS OTP to that number. Own phone: email OTP. Also decide the SMS provider for Zambia and who pays.', 'BKD-06, STU-07'],
   ['NH-005', 'Contradiction: device binding (one account per phone) versus enrolling or signing in on borrowed phones.', 'Bind one device for normal check-in; the only exceptions are peer check-in and SMS sign-in on a borrowed phone. Binding can be changed only by the app admin.', 'BKD-06, STU-04'],
-  ['NH-006', 'Gap: the admin app front screen offers only Lecturer and App admin, but queue admins sign in with email OTP and full name only. Where does a queue admin sign in on the mobile app?', 'Queue admins use the Next.js web app (and a webview), and the mobile front screen stays as in the plan.', 'ADM-02, WEB-02'],
+  // NH-006 answered by the owner on 2026-11-29: see DEC-015.
   ['NH-007', 'Risk: Bluetooth is detected within 10-30 m, which can include the neighbouring room. Room-level proof depends on the signal strength cutoff.', 'Let the native agent measure RSSI at 5, 10, 20, 30 m in a real building (NAT-01) and propose a cutoff setting; the owner approves it in a tuning round.', 'NAT-01, NAT-07'],
   ['NH-008', 'Risk: tokens that do not expire for a year cannot be revoked if a phone is lost.', 'Keep 365 days but add server-side revocation (token version on the account) so the app admin can sign a user out.', 'BKD-06'],
   ['NH-009', 'The face vector is described as about 512 bytes, which means a 512-number vector squeezed to 1 byte each. A normal float vector is about 2048 bytes.', 'Let NAT-02 test int8 quantisation against accuracy and record the result as a decision.', 'NAT-02'],
@@ -66,7 +70,8 @@ const OPEN = [
   ['NH-012', 'Data retention: when are vectors and signatures deleted (graduation, withdrawal, request)? Is signature used only on printed sheets or also checked at check-in?', 'Delete on withdrawal or request within 30 days; signature printed on sheets only.', 'BKD-15, SEC-04'],
   ['NH-013', 'Legal review: data-protection requirements per launch country, starting with Zambia. The terms and consent screen need wording approved by a lawyer.', 'Book a legal review before the pilot; agents draft the consent text but do not claim it is compliant.', 'SEC-04'],
   ['NH-014', 'Face retry limit and the peer check-in cap per phone per session.', 'Face: 3 attempts then notify the lecturer. Peer cap: 3 per phone per session. Both stored as settings.', 'NAT-05, BKD-11'],
-  ['NH-015', 'Owner observation of the baseline (gate G4): after G3, run the baseline yourself, then fill docs/owner-requested-changes.txt (one wish per line) and record your verdict here.', 'Do this as soon as G3 is PASS; every wave-3 task waits for it.', 'ORC-06']
+  ['NH-015', 'Owner observation of the baseline (gate G4): after G3, run the baseline yourself, then fill docs/owner-requested-changes.txt (one wish per line) and record your verdict here.', 'Do this as soon as G3 is PASS; every wave-3 task waits for it.', 'ORC-06'],
+  ['NH-016', 'Queue requirements: are they informational only (listed text), or must the queue admin tick each requirement off per student before pressing Done? What limits apply (20 items, 100 characters each, title 3-120)?', 'Informational only for now; the admin checks documents by eye. Keep the limits as set. A tick-off step can be a later change request.', 'BKD-17, WEB-08, STU-10']
 ];
 
 const GATES = [
@@ -80,7 +85,7 @@ const GATES = [
   { id: 'G7', name: 'Attendance core verified on two real phones', needs: ['G6'], meaning: 'Lecturer phone starts a session; student phone passes GPS plus Bluetooth plus face; each single failing check (GPS off or mock, no Bluetooth, wrong face) is rejected; a Bluetooth token older than 2 rotation intervals is rejected; first tuning round for the face threshold is logged.', evidence: 'docs/evidence/G7/ logs with numbers, docs/tuning-log.md.' },
   { id: 'G8', name: 'Peer and shared-phone flows verified', needs: ['G7'], meaning: 'Peer check-in succeeds in class; a remote attempt is rejected; the per-phone cap is enforced at the configured number; SMS OTP sign-in tested (state real provider or stub); offline roster check-in syncs after reconnect; the guest vector is gone from memory after check-in.', evidence: 'docs/evidence/G8/.' },
   { id: 'G9', name: 'Records and web verified', needs: ['G7'], meaning: 'Lecture history keeps the original lecturer after a lecturer change; present, absent-with-reason (warning) and absent-without-reason (red) colours show; a printable sheet with signatures is produced; records open in the app webview.', evidence: 'docs/evidence/G9/ screenshots and print preview.' },
-  { id: 'G10', name: 'Queues verified', needs: ['G5'], meaning: 'Create, join, Done and next work; a no-show is moved to the end after the configured wait (0.5 min default, and a branch override of another value is honoured).', evidence: 'docs/evidence/G10/.' },
+  { id: 'G10', name: 'Queues verified', needs: ['G5'], meaning: 'Create a queue with a title and optional requirements, join, Done and next work; requirements show on the queue only when listed; a no-show is moved to the end after the configured wait (0.5 min default, and a branch override of another value is honoured).', evidence: 'docs/evidence/G10/.' },
   { id: 'G11', name: 'Owner changes applied and re-checked', needs: ['G4'], meaning: 'Every CHG item has its acceptance check evidence and the owner confirmation; regression checks re-run after each change.', evidence: 'docs/change-log.md rows with evidence paths.' },
   { id: 'G12', name: 'Security and privacy review passed', needs: ['G7', 'G8', 'G9', 'G10'], meaning: 'Security findings docs/security-findings.md have no open S1/S2 item; the threat table of the plan section 15 has a verified control per row; retention, consent and legal items have owner verdicts.', evidence: 'docs/security-findings.md, docs/evidence/G12/.' },
   { id: 'G13', name: 'Pilot readiness audit passed', needs: ['G8', 'G9', 'G10', 'G11', 'G12'], meaning: 'The independent reviewer re-checked every PASS row against its evidence; no required gate says "not run"; the pilot checklist for one university branch is complete.', evidence: 'docs/review-log.md final entry.' }
@@ -174,7 +179,7 @@ const ROLES = [
     owns: ['docs/api-contract.md', 'backend/ (code)'],
     reads: ['docs/project-documentation/backend-schema.md', 'docs/project-documentation/snippet-patterns.md', 'docs/project-documentation/gap-analysis.md', 'docs/api-contract.md'],
     knows: ['The settings resolver pattern (FIELD_MAP, null falls through to the next level) to be generalised to 4 levels.', 'The user lifecycle pattern that auto-creates related records, to be made atomic.', 'The defects of context section 11.'],
-    rules: ['MUST NOT edit campus-backend itself. backend/ already exists as a fresh Strapi scaffold: import the campus-backend schema into it (content types, components, routes, controllers, lifecycles) without overwriting existing scaffold files, and use the MySQL database niliq.', 'MUST NOT set auth:false on any route except the allow-list in context section 7.', 'MUST NOT store a selfie or raw image of a face; vectors only, encrypted at rest.', 'MUST treat 0 and false as real override values in the settings cascade (only null or an unset value falls through).', 'MUST write an OTP expiry of 10 minutes and a limit of 3 attempts; MUST hash OTPs.', 'MUST NOT run a database write against anything but the local development database without owner approval.'],
+    rules: ['MUST NOT edit campus-backend itself. backend/ already exists as a fresh Strapi scaffold: import the campus-backend schema into it (content types, components, routes, controllers, lifecycles) without overwriting existing scaffold files, and use the MySQL database niliq.', 'MUST NOT set auth:false on any route except the allow-list in context section 7.', 'MUST NOT store a selfie or raw image of a face; vectors only, encrypted at rest.', 'MUST treat 0 and false as real override values in the settings cascade (only null or an unset value falls through).', 'MUST write an OTP expiry of 10 minutes and a limit of 3 attempts; MUST hash OTPs.', 'MUST give every queue a required title and an optional requirements list; MUST return an empty list when none exist (DEC-016).', 'MUST NOT run a database write against anything but the local development database without owner approval.'],
     review: ['Role and permission matrix (NH-003).', 'Retention and deletion rules (NH-012).', 'Any production setting.'],
     sections: [
       S('Baseline (wave 2)', [
@@ -233,7 +238,10 @@ const ROLES = [
           ['A deletion removes the vector (query before/after saved).']),
         T('BKD-16', 'Emit events to the sockets', 'G5',
           ['Write the Strapi socket client service following docs/socket-events.md; emit session-started, check-in-accepted, queue-updated, queue-up-next.', 'Never block a request on a socket failure.'],
-          ['Events appear in the main-socket log in a test (log saved).'])
+          ['Events appear in the main-socket log in a test (log saved).']),
+        T('BKD-17', 'Queue title and requirements', 'G5',
+          ['Extend the queue content type: title (required string, 3-120 characters, trimmed) and a repeatable requirements component (text 1-100 characters, order number), at most 20 items, no blank or duplicate items. If BKD-14 is already DONE add these as a schema change and record it in executed.md.', 'Create and update endpoints accept title and requirements; only the queue admin of that branch or an app admin may change them (explicit policy, not public). Students read them through the queue endpoints; return an empty list when none exist so clients show nothing.', 'Include title and requirements in the queue payload and emit queue:updated when requirements change; send the payload change to agents/03-sockets-builder/requested.md.', 'Document the fields and routes in docs/api-contract.md.'],
+          ['Tests (output saved): create with 3 requirements returns them in order; create with none returns an empty list; blank title, 21 items, a 101-character item and duplicate items are rejected; a lecturer-only account and a student get 403 on edit.', 'docs/api-contract.md lists the new fields and routes.'])
       ])
     ]
   },
@@ -310,8 +318,8 @@ const ROLES = [
     owns: ['docs/admin-app-spec.md', 'niliqadmin/ (code)'],
     reads: ['docs/project-documentation/snippet-patterns.md', 'docs/admin-app-spec.md'],
     knows: ['The WebView bridge pattern from the snippets (requestId messages) and the permission manager (adapt: always allow the user to cancel).', 'Front screen offers Lecturer and App admin; both send an email OTP.'],
-    rules: ['MUST request only "While using the app" location for check-in related screens.', 'MUST NOT put tokens in a URL; pass them to a webview by message.', 'MUST warn iPhone lecturers to keep the app open on screen during check-in.', 'MUST verify every screen on a physical phone before reporting it done.'],
-    review: ['Screen designs and text of the front screen.', 'Queue admin entry point (NH-006).'],
+    rules: ['MUST request only "While using the app" location for check-in related screens.', 'MUST NOT put tokens in a URL; pass them to a webview by message.', 'MUST warn iPhone lecturers to keep the app open on screen during check-in.', 'MUST keep niliqadmin to two audiences only: lecturers (take attendance, geofence rooms) and owners (onboard a school by drawing bounds); no queue screens (DEC-018).', 'MUST NOT add a queue admin sign-in or any queue screen to niliqadmin; queue admins use the web frontend (DEC-015).', 'MUST verify every screen on a physical phone before reporting it done.'],
+    review: ['Screen designs and text of the front screen.', 'That the front screen offers only Lecturer and App admin (DEC-015).'],
     sections: [
       S('Baseline and login', [
         T('ADM-01', 'Scaffold and baseline run', 'G1',
@@ -335,13 +343,13 @@ const ROLES = [
           ['Mode for a class rep, department admin or lecturer to enroll students without smartphones on the host phone.', 'Clear everything from memory after each student.'],
           ['A student enrolled in this mode appears in the backend; no vector remains on the host phone (check saved).'])
       ]),
-      S('Web views and queues', [
+      S('Web views', [
         T('ADM-07', 'Records webview', 'G9',
           ['Open the web attendance views in a webview; hand over the session by message, not URL.'],
           ['Screenshot of records inside the app.']),
-        T('ADM-08', 'Queue screens', 'G10',
-          ['Open queue management in a webview for queue admins following NH-006.'],
-          ['Screenshot of a live queue inside the app.'])
+        T('ADM-08', 'No queue screens in the app (queue admins use the web)', 'G10',
+          ['Confirm the front screen offers only Lecturer and App admin and that niliqadmin has no queue admin sign-in and no queue screen.', 'Add one line of help text on the front screen: queue admins sign in on the web frontend.'],
+          ['Screenshot of the front screen with only Lecturer and App admin; a search of the niliqadmin source for queue screens finds none (output saved).'])
       ])
     ]
   },
@@ -352,7 +360,7 @@ const ROLES = [
     owns: ['docs/student-app-spec.md', 'niliqstudent/ (code)'],
     reads: ['docs/project-documentation/snippet-patterns.md', 'docs/student-app-spec.md'],
     knows: ['An account exists only if the face vector is stored.', 'Select another university and Select another campus must always be visible.', 'Borrowed-phone check-in is the controlled exception.'],
-    rules: ['MUST NOT keep a selfie after the vector is built.', 'MUST NOT keep a peer guest vector after the check-in (seconds only).', 'MUST show a consent screen before the face capture.', 'MUST verify on a physical phone before reporting done.'],
+    rules: ['MUST NOT keep a selfie after the vector is built.', 'MUST NOT keep a peer guest vector after the check-in (seconds only).', 'MUST show a consent screen before the face capture.', 'MUST keep the signed-in home screen to exactly two items, Take attendance and Join queues (DEC-017).', 'MUST show a queue Requirements section only when the queue has at least one requirement; with none show nothing (DEC-016).', 'MUST verify on a physical phone before reporting done.'],
     review: ['Consent screen and terms text.', 'Wording of error messages in poor connectivity.'],
     sections: [
       S('Baseline and detection', [
@@ -390,8 +398,11 @@ const ROLES = [
       ]),
       S('Queues', [
         T('STU-10', 'Join queues', 'G5',
-          ['List the queues of the branch; join; show position and up-next notification.'],
-          ['Screenshot of a join and an up-next notice.'])
+          ['List the queues of the branch, each with its title; join; show position and up-next notification.', 'On a queue that has requirements show a Requirements section listing them before the student joins; on a queue with none show nothing (no heading, no empty text).'],
+          ['Screenshots of a queue with 3 requirements (section shown), a queue with none (no section), a join, and an up-next notice.']),
+        T('STU-11', 'Home screen with two areas', 'G5',
+          ['After sign-in and onboarding the home screen shows exactly two items: Take attendance and Join queues.', 'An account that is not onboarded goes to Set up attendance profile instead of the home screen.', 'Own records, missed lectures and absence reasons open from inside Take attendance; there is no third home item.'],
+          ['Screenshot of the home screen with two items; a search of the niliqstudent navigation finds no third top-level item (output saved).'])
       ])
     ]
   },
@@ -401,7 +412,7 @@ const ROLES = [
     from: '00-orchestrator, 02-backend-builder', to: '02, 05, 06, 08-qa',
     owns: ['docs/web-spec.md', 'frontend/ (code)'],
     reads: ['docs/web-spec.md'],
-    knows: ['Users with both roles choose See lecture attendances or Manage queues after sign-in.', 'Webview pages must receive the session by message, not in the URL.'],
+    knows: ['The web frontend is the ONLY place queue admins sign in and run queues, and the place lecturers read lecture attendance (DEC-015).', 'Users with both roles choose See lecture attendances or Manage queues after sign-in.', 'Webview pages must receive the session by message, not in the URL.'],
     rules: ['MUST NOT put tokens or student data in URLs or logs.', 'MUST colour statuses: present normal, absent with reason warning, absent without reason red.', 'MUST check every page in a real browser and save a screenshot.'],
     review: ['Print layout of the attendance sheet.', 'Wording of the role choice screen.'],
     sections: [
@@ -410,8 +421,8 @@ const ROLES = [
           ['frontend/ already exists (create-next-app). Do NOT recreate it. Run next build and open it in a browser.'],
           ['docs/evidence/G2/web-build.log exit 0 and docs/evidence/G3/web-home.png.']),
         T('WEB-02', 'Email OTP login and role choice', 'G4',
-          ['Login with email OTP; if the account has both roles show See lecture attendances and Manage queues.'],
-          ['Screenshots of both paths for a dual-role account.'])
+          ['Login with email OTP for lecturers and app admins; queue admins sign in with email OTP plus full name and land directly on queue management.', 'If the account has both roles show See lecture attendances and Manage queues.'],
+          ['Screenshots of both paths for a dual-role account, and of a queue-admin-only account (full name plus email OTP) landing on queue management.'])
       ]),
       S('Screens', [
         T('WEB-03', 'Attendance browsing', 'G7',
@@ -421,14 +432,17 @@ const ROLES = [
           ['A print layout per lecture with each captured signature; signatures served only to authorised users.'],
           ['Print preview saved as PDF and a check that an unauthorised request gets 403.']),
         T('WEB-05', 'Queue management', 'G5',
-          ['Create queues, see the live line, mark Done; show the no-show timer.'],
-          ['Screenshot sequence of create, join, Done, next.']),
+          ['Create queues with a title, see the live line, mark Done; show the no-show timer.', 'The queue page shows the title and, only when requirements exist, a Requirements section listing them.'],
+          ['Screenshot sequence of create with a title, join, Done, next.']),
         T('WEB-06', 'Owner screens for courses and settings', 'G5',
           ['Course codes and entries (edit for app admin only); settings editor per level showing the effective value.'],
           ['A lecturer cannot edit; an override at branch level is shown as effective.']),
         T('WEB-07', 'Webview-ready pages', 'G7',
           ['Routes that open cleanly inside the app webview and accept the session by message.'],
-          ['Screenshot inside both apps.'])
+          ['Screenshot inside both apps.']),
+        T('WEB-08', 'Queue title and requirements form', 'G5',
+          ['In the queue create and edit form add a required Title field (example: Registration for first years) and a Requirements editor: add an item, remove an item, reorder items; quick-add suggestions such as NRC and result slip are examples only and are never saved unless the admin adds them.', 'Validate as in BKD-17 (title 3-120, at most 20 items, 1-100 characters, no blanks or duplicates) with plain-language error messages.', 'Show a preview exactly as a student sees it; with no requirements the preview shows no Requirements section and no heading.', 'Only a queue admin or app admin can edit; a lecturer-only account sees the queue read-only.'],
+          ['Screenshots: a queue with 3 requirements, a queue with none (no section), and a queue where the last requirement is removed so the section disappears.', 'A lecturer-only account cannot edit (screenshot or 403 output saved).'])
       ])
     ]
   },
@@ -624,7 +638,8 @@ function rootContext() {
     '## 2. Repository layout and ports (DEC-001, DEC-010)',
     '- ' + ROOT + ' is the project root. backend (Strapi on the MySQL database niliq, port 1343), frontend (Next.js, 3000), niliqstudent (Expo SDK 58), niliqadmin (Expo SDK 58), sockets/main-socket (3005), sockets/device-socket-server (3008). The first four are existing scaffolds; only the sockets folders are still to be created.',
     '- campus-backend is READ-ONLY reference and starting schema. The snippets in docs/project-documentation/snippet-patterns.md are inspiration, not copy-paste.',
-    '- Native apps reach the main socket only through the device-socket server; the web app connects to the main socket directly.', '',
+    '- Native apps reach the main socket only through the device-socket server; the web app connects to the main socket directly.',
+    '- App scope: niliqstudent has two areas after sign-in and onboarding (Take attendance, Join queues). niliqadmin serves lecturers (attendance) and owners (onboard schools by drawing bounds). Queues are run on the web frontend (DEC-015, DEC-017, DEC-018).', '',
     '## 3. Stack',
     '- Strapi (assumed 5), MySQL, Next.js, Expo development builds (DEC-008), socket.io, Google ML Kit plus TFLite MobileFaceNet-class model, Bluetooth advertise (lecturer) and scan (student).', '',
     '## 4. Hard constraints (MUST / MUST NOT)',
@@ -636,21 +651,22 @@ function rootContext() {
     '- Peer check-in: guest vector in memory for seconds only, cap per phone per session default 3 (range 3-5), GPS and Bluetooth re-verified at selfie time.',
     '- Sessions last 365 days with server-side revocation (NH-008). OTP: 6 digits, 10 minutes, 3 attempts, hashed, crypto random.',
     '- Check-in location permission: "While using the app" only. No background tracking.',
-    '- Queue no-show wait default 0.5 min in "admn settings", overridable at country, university, branch.', '',
+    '- Queue no-show wait default 0.5 min in "admn settings", overridable at country, university, branch.',
+    '- Queue: required title; optional requirements list added by the queue admin on the web frontend; students see a Requirements section only if the list is not empty (DEC-016).', '',
     '## 5. Machine safety',
     bullets(COMMON_RULES.slice(6, 10)), '',
     '## 6. Attendance flow',
     '- Lecturer: choose or geofence room, enter lecture code or title, tap Start attendance taking (opens the window), phone advertises the rotating token (iPhone: app stays open on screen).',
     '- Student: notification, GPS in boundary, token detected (about 10-30 m, see NH-007), liveness (blink twice) plus selfie, on-device vector matches enrolled vector, record logged. Each lecture stores numbered id, date, time attendance was taken, room, building, branch, lecturer.', '',
     '## 7. Authentication and route policy',
-    '- Student own phone: student ID plus email OTP. Borrowed phone: SMS OTP (NH-004). Lecturer and app admin: email OTP. Queue admin: email OTP plus full name. Same email = one account with both roles.',
+    '- Student own phone: student ID plus email OTP. Borrowed phone: SMS OTP (NH-004). Lecturer and app admin: email OTP. Queue admin: email OTP plus full name, on the Next.js frontend ONLY (DEC-015). Same email = one account with both roles.',
     '- Public (auth:false) allow-list only: OTP request, OTP verify, place detection (rate-limited), health. Every other route has an explicit policy.', '',
     '## 8. Settings cascade (DEC-006)',
     '- Order, most local wins: branch, university, country, "admn settings" (exact spelling). null or an unset value falls through; 0 and false are real values.', '',
     '## 9. Data model summary',
     '- Place chain: country, town, university (type: university default, college, university college, institute, other), branch (town relation, "<name> campus"), building, room (polygon, reusable).',
     '- Academic chain: program, course (year-specific code such as P310 or DS210, program, lecturer), lecture (numbered 1, 2, 3 per course; keeps original lecturer; lecturesByLecturer JSON).',
-    '- Student (university, branch, student ID, program, subscribed courses, face vector, signature), attendance record, absence reason (student, lecture), queue (branch, date, name, no-show wait), queue entry, settings levels, device, OTP.', '',
+    '- Student (university, branch, student ID, program, subscribed courses, face vector, signature), attendance record, absence reason (student, lecture), queue (title, branch or campus, date, no-show wait, requirements list of text items), queue entry, settings levels, device, OTP.', '',
     '## 10. Anti-cheating controls (plan section 15)',
     '- Fake GPS: Bluetooth proof plus mock-location detection. Replay: rotating token. Friend check-in: face plus liveness. Photo: active liveness. Remote peer: re-verify at selfie time plus cap. Two phones: device binding. Leaked face data: vectors only, encrypted, wiped.', '',
     '## 11. Known defects in the snippets (do NOT copy)',
@@ -750,7 +766,39 @@ function renderReadme() {
 }
 
 function firstPrompt(r) {
-  return 'You are agent ' + r.slug + ' (' + r.name + ') of the Niliq project. Open agents/' + r.slug + '/context.md and follow its read-first list. Then open agents/' + r.slug + '/tasks.md and do the first task whose gate is PASS in docs/status.md and whose ID is not DONE in your executed.md. Search executed.md for the ID before each task. Work only through files. Stop when the next task needs a gate that is not PASS, and say which.';
+  const howto = INPUTS.how ? INPUTS.how : '(howtoai file not found: ask the owner)';
+  const rootCtx = path.join(ROOT, 'context.md');
+  const dir = path.join(ROOT, 'agents', r.slug);
+  return [
+    'In case you had paused, or we were interrupted and you are resuming our session, proceed as follows:',
+    'You are the agent ' + r.slug + '. Resume your work. Read ' + howto + ', ' + rootCtx + ',',
+    'then agents/' + r.slug + '/context.md, tasks.md, executed.md, response.md and requested.md.',
+    'Answer any new requests first, then continue with the next unfinished task.',
+    '',
+    'If this is the first time we are chatting in this session:',
+    'Then know that:',
+    'You are the agent ' + r.slug + ' (' + r.name + ') on the NILIQ campus attendance and queue project.',
+    'Your folder: ' + dir,
+    '',
+    'The project root is ' + ROOT + '. The folders backend, frontend, niliqstudent and niliqadmin already exist as scaffolds: never re-run create-strapi, create-next-app or create-expo-app over them.',
+    '',
+    'Read these in this exact order, before doing anything else:',
+    '1. ' + howto + '  (machine safety rules; they override everything)',
+    '2. ' + rootCtx + '  (root context)',
+    '3. agents/' + r.slug + '/context.md  (your role and where to look)',
+    '4. agents/' + r.slug + '/tasks.md  (your task list)',
+    '5. agents/' + r.slug + '/executed.md  (check it before every task)',
+    '6. agents/' + r.slug + '/response.md and requested.md',
+    '',
+    'Then work the tasks in order. Skip tasks recorded DONE in executed.md and',
+    'continue any marked PARTIAL. Do not start a task whose gate is not PASS in docs/status.md.',
+    'Do not run builds or services until you have checked the howtoai file, docs/heavy-jobs.md and what is already running.',
+    '',
+    'Work on one task section, then stop and give me a short summary: what changed,',
+    'what you verified (with evidence paths), and what needs a human decision.',
+    'Append everything to executed.md. Do not edit other agents files except by',
+    'appending requests or responses.'
+  ].join('\n');
 }
 
 function ownerReadme() {

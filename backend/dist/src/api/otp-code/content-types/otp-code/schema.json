@@ -1,0 +1,52 @@
+{
+    "kind": "collectionType",
+    "collectionName": "otp_codes",
+    "info": {
+        "singularName": "otp-code",
+        "pluralName": "otp-codes",
+        "displayName": "OTP Code"
+    },
+    "options": {
+        "draftAndPublish": false
+    },
+    "pluginOptions": {},
+    "attributes": {
+        "otpCodeChannel": {
+            "type": "enumeration",
+            "enum": [
+                "email",
+                "sms"
+            ],
+            "required": true
+        },
+        "otpCodePurpose": {
+            "type": "enumeration",
+            "enum": [
+                "student_login",
+                "staff_login",
+                "peer_login",
+                "enrollment"
+            ],
+            "required": true
+        },
+        "otpCodeTarget": {
+            "type": "string",
+            "required": true
+        },
+        "otpCodeHash": {
+            "type": "string",
+            "required": true,
+            "private": true
+        },
+        "otpCodeExpiresAt": {
+            "type": "datetime"
+        },
+        "otpCodeConsumedAt": {
+            "type": "datetime"
+        },
+        "otpCodeAttempts": {
+            "type": "integer",
+            "default": 0
+        }
+    }
+}

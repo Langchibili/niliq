@@ -1,0 +1,33 @@
+{
+  "kind": "collectionType",
+  "collectionName": "face_templates",
+  "info": {
+    "singularName": "face-template",
+    "pluralName": "face-templates",
+    "displayName": "Face Template"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "faceTemplateVector": {
+      "type": "json",
+      "required": true,
+      "private": true
+    },
+    "faceTemplateModel": {
+      "type": "string"
+    },
+    "faceTemplateVersion": {
+      "type": "integer",
+      "default": 1
+    },
+    "faceTemplateStudent": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::student.student",
+      "inversedBy": "studentFaceTemplate"
+    }
+  }
+}

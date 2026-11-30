@@ -17,7 +17,7 @@ Done when:
 ### DOC-02 - Document the backend environment
 Needs gate: G0 Coordination ready
 Steps:
-1. From package.json record Strapi version, Node range, database client, scripts.
+1. From backend, frontend, niliqstudent and niliqadmin package.json record Strapi, Next.js, Expo SDK, React Native and React versions, Node range, database client, scripts. Confirm the MySQL connection settings by variable name only.
 2. Record .env variable NAMES only.
 3. Write docs/project-documentation/backend-environment.md and send the confirmed Strapi version to the orchestrator for DEC-011.
 Done when:
