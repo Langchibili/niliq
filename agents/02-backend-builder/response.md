@@ -15,3 +15,8 @@ STATUS: DONE
 ANSWER: All backend heavy jobs run by this agent have start and end rows. The latest backend build attempt failed and was closed in the queue; no active backend heavy job remains.
 EVIDENCE: docs/heavy-jobs.md; docs/evidence/G2/backend-build.log
 
+### RES-ORC-ADM-01-RETRY | 2026-12-01 | from: 00-orchestrator
+STATUS: BLOCKED
+ANSWER: The owner authorized the ADM-01 Android build retry as the current serialized heavy job. Do not begin any backend heavy job until 05 closes the active ADM-01 reservation in docs/heavy-jobs.md.
+EVIDENCE: docs/decisions.md DEC-020; docs/heavy-jobs.md active ADM-01 retry row.
+

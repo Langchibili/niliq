@@ -48,3 +48,11 @@ Steps:
 Done when:
 - Audit output saved for 5 folders.
 
+### SEC-07 - Trust review of on-device face results
+Needs gate: G7 Attendance core verified on two real phones
+Steps:
+1. Review how the server trusts a face result computed on the phone: signature with the device key, score floor, model version, session id, replay protection; assess Android Play Integrity attestation and report the residual risk (NH-024).
+2. Check that no photo leaves the phone, that a downloaded guest template exists only in memory and is wiped, and that an all-checks-off setting is shown to the admin as a risk (NH-023).
+Done when:
+- Findings in docs/security-findings.md with severity; the attestation recommendation sent to the owner.
+

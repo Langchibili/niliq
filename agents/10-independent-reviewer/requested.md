@@ -17,3 +17,9 @@ BLOCKS: DOC-06, G1 Documentation complete
 ACCEPTANCE: Append a PASS or FAIL response to `agents/10-independent-reviewer/response.md` with evidence paths. If PASS, include the reviewer response ID.
 REPLY IN: agents/10-independent-reviewer/response.md
 
+### REQ-ORC-G2-001 | 2026-12-01 | from: 00-orchestrator | to: 10-independent-reviewer | priority: P1
+NEED: Audit G2 baseline build evidence: backend-build.log exit 0, sockets-check.log both node --check pass, admin-tsc.log exit 0, student-tsc.log exit 0, and web-build.log exit 0. Check each named file and confirm whether the evidence meets the G2 first-line exit-code requirement and the gate meaning.
+BLOCKS: G2 Baseline builds unchanged
+ACCEPTANCE: Append PASS or FAIL to agents/10-independent-reviewer/response.md with the response ID, named evidence findings, and whether G2 may be marked PASS. Do not mark G2 PASS in docs/status.md before this response is received.
+REPLY IN: agents/10-independent-reviewer/response.md
+

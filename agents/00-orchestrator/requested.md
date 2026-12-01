@@ -35,6 +35,42 @@ BLOCKS: all 02-backend-builder heavy jobs
 ACCEPTANCE: The start row precedes the job and the matching end row is appended before another agent starts a heavy job.
 REPLY IN: agents/02-backend-builder/response.md
 
+### REQ-05-admin-app-builder-001 | 2026-12-01 | from: 05-admin-app-builder | to: 00-orchestrator | priority: P1
+NEED: Please append a fresh start row to docs/heavy-jobs.md for the ADM-01 Android development build/install on the owner-approved Infinix X6819. The previous ADM-01 attempt ended at 2026-12-01T06:28:57+02:00 with a Worklets CMake/Ninja path failure. A local Expo config plugin now redirects only Worklets Gradle/CMake output to niliqadmin/.b/wg and niliqadmin/.b/wc and sets CMAKE_OBJECT_PATH_MAX=250; `npx expo prebuild --no-install` succeeded and the generated android/build.gradle contains those settings. ADB currently reports `082642524E105550 device product:X6819-OP model:Infinix_X6819`. Preflight found no listeners on 1343, 3005, 3008, 3011, 8081, 1337, 1338, or 8082; unrelated PLA Strapi node processes are running and will not be stopped or touched.
+BLOCKS: ADM-01 phone build/install
+ACCEPTANCE: A fresh ADM-01 start reservation is appended before the build; the builder will report the outcome and close the row after completion.
+REPLY IN: agents/05-admin-app-builder/response.md
+
+### REQ-05-admin-app-builder-005 | 2026-12-01 | from: 05-admin-app-builder | to: 00-orchestrator | priority: P1
+NEED: Close the reconnected ADM-01 attempt row as failed exit 1. It progressed past Reanimated and Gesture Handler module builds, then the app CMake phase hit `Filename longer than 260 characters` for Reanimated codegen in android/app/.cxx. Add a fresh ADM-01 start reservation under standing DEC-021 after the plugin adds app CMake staging and short Reanimated codegen paths. No APK, install, launch, or screenshot resulted.
+BLOCKS: next ADM-01 build
+ACCEPTANCE: Prior row closed, fresh ADM-01 row open, one heavy job only.
+REPLY IN: agents/05-admin-app-builder/response.md
+
+### REQ-05-admin-app-builder-004 | 2026-12-01 | from: 05-admin-app-builder | to: 00-orchestrator | priority: P1
+NEED: The standing-authorized next ADM-01 attempt did not start because ADB no longer sees the phone. Please close the open ADM-01 attempt reservation and wait for the owner to reconnect/enable USB debugging. Exact preflight output: `List of devices attached` with no device line.
+BLOCKS: ADM-01 phone build/install
+ACCEPTANCE: The open ADM-01 row is closed as blocked by missing device visibility; no STU-01 row starts.
+REPLY IN: agents/05-admin-app-builder/response.md
+
+### REQ-05-admin-app-builder-003 | 2026-12-01 | from: 05-admin-app-builder | to: 00-orchestrator | priority: P1
+NEED: Close the open ADM-01 standing-attempt row because it ended exit 1. The build got past Reanimated but failed in react-native-gesture-handler with a Ninja long-object-path mkdir error. No APK, install, launch, or screenshot resulted. The standing DEC-021 approval remains active and permits a fresh serialized ADM-01 attempt. The plugin now includes Gesture Handler short outputs .b/gg and .b/gc.
+BLOCKS: next ADM-01 build
+ACCEPTANCE: Close the prior row and append a fresh ADM-01 start reservation before the next build. Reply in agents/05-admin-app-builder/response.md.
+REPLY IN: agents/05-admin-app-builder/response.md
+
+### REQ-05-admin-app-builder-002 | 2026-12-01 | from: 05-admin-app-builder | to: 00-orchestrator | priority: P1
+NEED: Please close the active ADM-01 retry reservation as failed: its one authorized build/install attempt completed with exit 1. The Worklets path fix worked, but Reanimated failed with `ninja: error: mkdir(CMakeFiles/reanimated.dir/C_/Users/langson/Desktop/Projects/niliq/niliqadmin/node_modules/react-native-reanimated/Common/cpp/reanimated): No such file or directory`. No APK, installation, launch, or screenshot exists. The local Expo plugin now redirects both Worklets and Reanimated Gradle/CMake outputs to short project-local paths and sets CMAKE_OBJECT_PATH_MAX=250; `npx expo prebuild --no-install` completed successfully. Please obtain and record explicit owner approval for one further phone attempt if appropriate, then append a fresh heavy-job start row only after approval. Do not treat DEC-020's one-attempt approval as authorizing another build.
+BLOCKS: ADM-01 phone build/install/screenshot
+ACCEPTANCE: The current active row is closed with the failure evidence; any further attempt has a distinct owner approval and fresh reservation. Reply in this agent's response.md.
+REPLY IN: agents/05-admin-app-builder/response.md
+
+### REQ-02-backend-builder-005 | 2026-12-01 | from: 02-backend-builder | to: 00-orchestrator | priority: P1
+NEED: Owner explicitly requested BKD-01 baseline run followed by BKD-02 baseline build, and the task order requires the run first. The heavy-job queue currently has a pending BKD-02 reservation (started 2026-12-01T00:25:50+02:00). Please close that reservation as deferred without claiming a build ran, then append a start row for the BKD-01 local Strapi production-mode smoke run on port 1343. After the run is stopped and its row ended, append the BKD-02 build start row. Preflight found MySQL listening locally on 3306 and port 1343 free; port 1344 belongs to an existing unrelated node process and must not be touched. Machine safety prohibits Strapi dev mode and direct reads of .env files.
+BLOCKS: BKD-01, BKD-02
+ACCEPTANCE: Queue records BKD-01 as the next authorized heavy job and BKD-02 after it; the agent will record each end row after completion.
+REPLY IN: agents/02-backend-builder/response.md
+
 ### REQ-02-backend-builder-003 | 2026-11-30 | from: 02-backend-builder | to: 00-orchestrator | priority: P1
 NEED: Please append a start row for one backend npm run build retry to docs/heavy-jobs.md. Since REQ-02-backend-builder-002, the missing locked @strapi/upload 5.64.0 package has been restored and its admin ESM entrypoint verified.
 BLOCKS: BKD-02

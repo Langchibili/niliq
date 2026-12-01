@@ -48,6 +48,7 @@ Done when:
 Needs gate: G5 Foundation verified
 Steps:
 1. Course codes and entries (edit for app admin only); settings editor per level showing the effective value.
+2. The settings editor lists the five policy settings with the effective value and the level it comes from; a university or branch admin sees and edits only their own scope.
 Done when:
 - A lecturer cannot edit; an override at branch level is shown as effective.
 

@@ -47,3 +47,12 @@ Steps:
 Done when:
 - Each CHG row has a re-check result.
 
+### QA-07 - Policy matrix tests
+Needs gate: G7 Attendance core verified on two real phones
+Steps:
+1. With allowAttendanceTaking true, run the 8-combination matrix of BKD-19 on two phones with a real lecturer session; also test allowAttendanceTaking false and allowQueueManagement false.
+2. Test the borrowed-phone guest in every combination: the face check is always required.
+3. Test the strictness switches by a branch admin, by a university admin, and by the wrong admin.
+Done when:
+- Table of scenario, result and evidence path, with phone models.
+

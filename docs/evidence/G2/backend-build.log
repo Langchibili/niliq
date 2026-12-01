@@ -1,22 +1,19 @@
-﻿Exit code: 1
+﻿Exit code: 0
 
 > backend@0.1.0 build
 > strapi build
 
-node.exe : - Compiling TS
-At line:1 char:1
-+ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
-+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+npm.cmd : - Compiling TS
+At line:2 char:457
++ ... n (Join-Path $project 'backend'); & npm.cmd run build *> $raw; $exitC ...
++                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (- Compiling TS:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
-√ Compiling TS (7871ms)
+√ Compiling TS (9281ms)
 - Building build context
 
-√ Building build context (1036ms)
+√ Building build context (1496ms)
 - Building admin panel
 
-× Building admin panel
-[ERROR]  There seems to be an unexpected error, try again with --debug for more information 
-
-┌──────────────────────────────────────────────────────────────────────────────┐│                                                                              ││   [31m[vite]: Rollup failed to resolve import "@strapi/upload/strapi-admin"[39m      ││   [31mfrom "C:/Users/langson/Desktop/Projects/niliq/backend/node_modules/@stra[39m   ││   [31mpi/strapi/dist/admin.mjs".                                                 ││   This is most likely unintended because it can break your application at    ││   runtime.                                                                   ││   If you do want to externalize this module explicitly add it to             ││   `build.rollupOptions.external`[39m                                             ││   at viteLog (file:///C:/Users/langson/Desktop/Projects/niliq/backend/node   ││   _modules/vite/dist/node/chunks/dep-CkSfqg8D.js:46692:15)                   ││   at file:///C:/Users/langson/Desktop/Projects/niliq/backend/node_modules/   ││   vite/dist/node/chunks/dep-CkSfqg8D.js:46750:18                             ││   at onwarn (file:///C:/Users/langson/Desktop/Projects/niliq/backend/node_   ││   modules/@vitejs/plugin-react-swc/index.js:90:7)                            ││   at file:///C:/Users/langson/Desktop/Projects/niliq/backend/node_modules/   ││   vite/dist/node/chunks/dep-CkSfqg8D.js:46748:7                              ││   at onRollupLog (file:///C:/Users/langson/Desktop/Projects/niliq/backend/   ││   node_modules/vite/dist/node/chunks/dep-CkSfqg8D.js:46740:5)                ││   at onLog (file:///C:/Users/langson/Desktop/Projects/niliq/backend/node_m   ││   odules/vite/dist/node/chunks/dep-CkSfqg8D.js:46390:7)                      ││   at file:///C:/Users/langson/Desktop/Projects/niliq/backend/node_modules/   ││   rollup/dist/es/shared/node-entry.js:22968:32                               ││   at Object.logger [as onLog] (file:///C:/Users/langson/Desktop/Projects/n   ││   iliq/backend/node_modules/rollup/dist/es/shared/node-entry.js:24965:9)     ││   at ModuleLoader.handleInvalidResolvedId                                    ││   (file:///C:/Users/langson/Desktop/Projects/niliq/backend/node_modules/ro   ││   llup/dist/es/shared/node-entry.js:23707:26)                                ││   at file:///C:/Users/langson/Desktop/Projects/niliq/backend/node_modules/   ││   rollup/dist/es/shared/node-entry.js:23665:26                               ││                                                                              │└──────────────────────────────────────────────────────────────────────────────┘
+√ Building admin panel (104918ms)

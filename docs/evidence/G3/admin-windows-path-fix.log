@@ -1,0 +1,23 @@
+ADM-01 Worklets Windows path fix validation
+
+node --check .\plugins\with-worklets-windows-path-fix.js
+Exit code: 0
+
+npx expo config --type prebuild
+Exit code: 0; config resolved the local Worklets path-fix plugin.
+
+npx expo prebuild --no-install
+Exit code: 0; native project regenerated.
+
+Generated android\build.gradle inspection (rg exit code 0):
+28:// NILIQ Worklets Windows path fix
+30:  if (subproject.name == 'react-native-worklets') {
+33:      subproject.layout.buildDirectory.set(subproject.rootProject.file('../.b/wg'))
+34:      androidExtension.externalNativeBuild.cmake.buildStagingDirectory =
+35:        subproject.rootProject.file('../.b/wc')
+38:      def objectPathLimit = '-DCMAKE_OBJECT_PATH_MAX=250'
+
+adb devices -l
+Exit code: 0; 082642524E105550 device product:X6819-OP model:Infinix_X6819
+
+Phone build not run: fresh heavy-job reservation requested from 00-orchestrator in agents/00-orchestrator/requested.md.

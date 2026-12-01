@@ -1,0 +1,22 @@
+﻿Exit code: 1
+
+> backend@0.1.0 build
+> strapi build
+
+npm.cmd : - Compiling TS
+At line:2 char:445
++ ... n (Join-Path $project 'backend'); & npm.cmd run build *> $raw; $exitC ...
++                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (- Compiling TS:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+√ Compiling TS (24946ms)
+- Building build context
+
+√ Building build context (4906ms)
+- Building admin panel
+
+× Building admin panel
+[ERROR]  There seems to be an unexpected error, try again with --debug for more information 
+
+┌──────────────────────────────────────────────────────────────────────────────┐│                                                                              ││   [31mCould not resolve "./translations/zh-Hans.json.mjs" from[39m                   ││   [31m"node_modules/@strapi/review-workflows/dist/admin/index.mjs"[39m               ││   file: [36mC:/Users/langson/Desktop/Projects/niliq/backend/node_modules/@stra[39m   ││   [36mpi/review-workflows/dist/admin/index.mjs[39m                                   ││   at getRollupError (file:///C:/Users/langson/Desktop/Projects/niliq/backe   ││   nd/node_modules/rollup/dist/es/shared/parseAst.js:355:41)                  ││   at error (file:///C:/Users/langson/Desktop/Projects/niliq/backend/node_m   ││   odules/rollup/dist/es/shared/parseAst.js:351:42)                           ││   at ModuleLoader.handleInvalidResolvedId                                    ││   (file:///C:/Users/langson/Desktop/Projects/niliq/backend/node_modules/ro   ││   llup/dist/es/shared/node-entry.js:23705:24)                                ││   at ModuleLoader.resolveDynamicImport                                       ││   (file:///C:/Users/langson/Desktop/Projects/niliq/backend/node_modules/ro   ││   llup/dist/es/shared/node-entry.js:23767:58)                                ││   at async file:///C:/Users/langson/Desktop/Projects/niliq/backend/node_mo   ││   dules/rollup/dist/es/shared/node-entry.js:23649:32                         ││                                                                              │└──────────────────────────────────────────────────────────────────────────────┘

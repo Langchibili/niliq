@@ -49,6 +49,7 @@ Run campus-backend unchanged first. Then evolve its schema and logic into the pl
 - MUST write an OTP expiry of 10 minutes and a limit of 3 attempts; MUST hash OTPs.
 - MUST give every queue a required title and an optional requirements list; MUST return an empty list when none exist (DEC-016).
 - MUST NOT run a database write against anything but the local development database without owner approval.
+- MUST decide the required checks on the server from the effective settings, never from the client; MUST reject a face result below 85 percent; MUST NOT allow a threshold below 85 (DEC-019 to DEC-025).
 
 ### howtoai file (reference)
 The howtoai file is a REFERENCE and is not copied here. Read it directly: howtoai.md. It is the highest authority after the live owner instructions. Never copy credentials from it into any file.

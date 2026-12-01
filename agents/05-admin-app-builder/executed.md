@@ -11,3 +11,45 @@ FILES CHANGED: paths
 
 ---
 
+### ADM-01 | 2026-12-01 | STATUS: PARTIAL
+ASKED: Add expo-dev-client if missing and a front screen offering Lecturer and App admin; run tsc --noEmit, build, and open on a physical phone.
+DONE: Added expo-dev-client 58.0.22, replaced the Expo starter Home/Explore shell with an NILIQ front screen containing only Lecturer and App admin, removed tab-shell usage from the root layout, and added the CSS module declaration plus a baseline web-tab compile fix. Re-ran npx tsc --noEmit successfully.
+EVIDENCE: npx tsc --noEmit exit 0; docs/evidence/G2/admin-tsc.log; front-screen source at niliqadmin/src/app/index.tsx; dev-client manifest entry in niliqadmin/package.json.
+FILES CHANGED: niliqadmin/package.json, niliqadmin/package-lock.json, niliqadmin/src/app/index.tsx, niliqadmin/src/app/_layout.tsx, niliqadmin/src/components/app-tabs.web.tsx, niliqadmin/src/types.css.d.ts, docs/heavy-jobs.md, docs/evidence/G2/admin-tsc.log
+
+### ADM-01 | 2026-12-01 | STATUS: PARTIAL
+ASKED: Build and install the development build on the approved USB Android phone, launch the two-role front screen, save docs/evidence/G3/admin-front-screen.png, record phone model/OS, and close the heavy-job reservation.
+DONE: ADB detected device 082642524E105550, model Infinix X6819, Android 12 (API 31). The first build attempt failed because ANDROID_HOME was unset; retrying with the SDK path configured reached Worklets CMake but failed with Ninja mkdir error on the overlong absolute object path. A shortened-drive retry reproduced the same C:/ path and failure. No APK was produced or installed, and the requested screenshot was not created. Stopped the Gradle/Kotlin processes started by this task, verified no Metro listener or temporary P: mapping remained, and closed the heavy-job row as failed.
+EVIDENCE: ADB `devices -l` showed `082642524E105550 device product:X6819-OP model:Infinix_X6819`; `getprop` returned model `Infinix X6819`, release `12`, SDK `31`; docs/evidence/G3/admin-device.txt; `npx expo run:android --device 082642524E105550` first attempt failed with `SDK location not found`; configured-SDK retry exit 1 and shortened-path retry exit 1 are recorded in docs/evidence/G3/admin-run-android.log and docs/evidence/G3/admin-run-android-shortpath.log. `pm path com.langson.niliqadmin` returned no package path; docs/evidence/G3/admin-front-screen.png not created because build failed before install/launch.
+FILES CHANGED: docs/heavy-jobs.md, agents/05-admin-app-builder/executed.md, docs/evidence/G3/admin-device.txt, docs/evidence/G3/admin-run-android.log, docs/evidence/G3/admin-run-android-shortpath.log
+
+### ADM-01 | 2026-12-01 | STATUS: PARTIAL
+ASKED: Continue the owner-approved ADM-01 phone step after the Windows Worklets CMake/Ninja path failure, using the supplied short-build-path config-plugin approach.
+DONE: Added a local Expo config plugin that redirects only react-native-worklets Gradle and CMake output to niliqadmin/.b/wg and niliqadmin/.b/wc and sets CMAKE_OBJECT_PATH_MAX=250. Added the plugin to app.json and ignored its generated output directory. Expo config resolution and native prebuild succeeded; generated android/build.gradle contains the expected Worklets settings. ADB still detects the approved Infinix X6819. Requested a new heavy-job reservation from 00-orchestrator; did not run another device build before the queue owner provides the required start row.
+EVIDENCE: docs/evidence/G3/admin-windows-path-fix.log; `node --check` exit 0; `npx expo config --type prebuild` exit 0; `npx expo prebuild --no-install` exit 0; generated Gradle lines 28-42 verified; ADB output `082642524E105550 device product:X6819-OP model:Infinix_X6819`; reservation request appended to agents/00-orchestrator/requested.md.
+FILES CHANGED: niliqadmin/.gitignore, niliqadmin/app.json, niliqadmin/plugins/with-worklets-windows-path-fix.js, docs/evidence/G3/admin-windows-path-fix.log, agents/05-admin-app-builder/executed.md, agents/00-orchestrator/requested.md
+
+### ADM-01 | 2026-12-01 | STATUS: PARTIAL
+ASKED: Proceed with the owner-authorized single retry using shortened native build paths, then install, launch, and capture the front screen on the Infinix phone.
+DONE: The canonical-path Android build ran against device 082642524E105550. The Worklets CMake failure was resolved and Worklets native build/package tasks completed, but Reanimated failed with the same Ninja long-object-path mkdir error. No APK was produced, installed, or launched; no screenshot was created. Stopped the build-owned Gradle daemon PID 17692 and Kotlin daemon PID 35232; verified no Metro listener. Extended the local Expo plugin to redirect Worklets and Reanimated outputs to short .b paths, set CMAKE_OBJECT_PATH_MAX=250 for each, and successfully resolved Expo config and regenerated Android native config. The DEC-020 authorization was for one attempt only, so no additional device build was run. Requested the orchestrator close the failed row and obtain fresh authorization/reservation before another attempt.
+EVIDENCE: docs/evidence/G3/admin-run-android-pathfix.log (build command, Gradle failure, BUILD_EXIT_CODE=1); docs/evidence/G3/admin-run-android-pathfix-reanimated.txt (failure and post-build checks); `app-debug.apk` absent; `adb shell pm path com.langson.niliqadmin` returned no package path; docs/evidence/G3/admin-front-screen.png absent; `node --check` exit 0; `npx expo config --type prebuild` exit 0; `npx expo prebuild --no-install` exit 0; generated android/build.gradle lines 28-47 inspected; ADB reports Infinix X6819, Android 12/API 31; relevant task-owned PIDs stopped and port 8081 has no listener.
+FILES CHANGED: niliqadmin/app.json, niliqadmin/plugins/with-windows-native-build-paths.js, docs/evidence/G3/admin-run-android-pathfix-reanimated.txt, agents/05-admin-app-builder/executed.md, agents/00-orchestrator/requested.md
+
+### ADM-01 | 2026-12-01 | STATUS: PARTIAL
+ASKED: Continue repeated serialized ADM-01 phone build/install attempts under the standing DEC-021 approval until niliqadmin builds and opens.
+DONE: A fresh standing-authorized attempt reached native compilation successfully past Reanimated, then failed in react-native-gesture-handler with the Windows Ninja mkdir error for a long CMake object path. No APK, install, launch, or screenshot resulted. Extended the local Expo plugin to redirect react-native-gesture-handler Gradle/CMake output to .b/gg and .b/gc and preserve CMAKE_OBJECT_PATH_MAX=250.
+EVIDENCE: docs/evidence/G3/admin-run-android-standing.log; docs/evidence/G3/admin-gesture-handler-path-fix.txt; exact error recorded: `ninja: error: mkdir(CMakeFiles/gesturehandler.dir/C_/Users/langson/Desktop/Projects/niliq/niliqadmin/node_modules/react-native-gesture-handler/shared): No such file or directory`; BUILD_EXIT_CODE=1; no app-debug.apk found.
+FILES CHANGED: niliqadmin/plugins/with-windows-native-build-paths.js, docs/evidence/G3/admin-gesture-handler-path-fix.txt, agents/05-admin-app-builder/executed.md
+
+### ADM-01 | 2026-12-01 | STATUS: BLOCKED
+ASKED: Continue the standing-authorized serialized ADM-01 build/install attempt after adding Gesture Handler short native output paths.
+DONE: Added react-native-gesture-handler mappings `.b/gg` and `.b/gc` with `CMAKE_OBJECT_PATH_MAX=250`, then validated the plugin and regenerated Android native config. An immediate ADB preflight before the next build did not see the phone. Stopped; no new build, APK, install, launch, or screenshot attempt was started.
+EVIDENCE: Exact `adb devices -l` output: `List of devices attached` followed by no device lines. `npx expo prebuild --no-install` exit 0; generated android/build.gradle contains Worklets, Reanimated, and Gesture Handler mappings; no build or Metro process listener was found.
+FILES CHANGED: niliqadmin/plugins/with-windows-native-build-paths.js, niliqadmin/android/build.gradle, agents/05-admin-app-builder/executed.md
+
+### ADM-01 | 2026-12-01 | STATUS: PARTIAL
+ASKED: Fix the app-level Reanimated codegen CMake object-path failure and continue the standing-authorized serialized phone build.
+DONE: A reconnected standing-authorized attempt passed the module CMake stages but failed at the app CMake stage because Reanimated codegen object filename exceeded 260 characters. Added app CMake staging `.b/a`, app CMake `CMAKE_OBJECT_PATH_MAX=250`, and Reanimated codegen redirection to `.b/rg/generated/source/codegen/jni`. Regenerated native Android config successfully and verified the app and project Gradle files contain these settings.
+EVIDENCE: docs/evidence/G3/admin-run-android-reconnected.log; exact app CMake error `Filename longer than 260 characters` for `react_codegen_rnreanimated...ComponentDescriptors.cpp.o`; `npx expo prebuild --no-install` exit 0; generated android/app/build.gradle lines 84-102 and 196-205 contain the app fix; generated android/build.gradle maps Worklets, Reanimated, and Gesture Handler to short directories.
+FILES CHANGED: niliqadmin/plugins/with-windows-native-build-paths.js, niliqadmin/android/app/build.gradle, niliqadmin/android/build.gradle, agents/05-admin-app-builder/executed.md
+

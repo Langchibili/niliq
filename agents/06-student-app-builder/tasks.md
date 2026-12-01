@@ -28,13 +28,14 @@ Steps:
 1. Steps: location, student ID, email OTP, face capture (with consent), signature canvas, program, courses.
 2. Interruption before the vector means no account and a "Set up attendance profile" resume.
 3. Retry with lighting guidance on failed capture.
+4. Face capture, template creation (stored encrypted on the phone and on the server) and campus location detection ALWAYS happen at onboarding, whatever the institution settings; no photo is kept (DEC-024).
 Done when:
 - Screenshots per step; killing the app at each step leaves 0 accounts (SQL count).
 
 ### STU-04 - Sign-in and device binding
 Needs gate: G5 Foundation verified
 Steps:
-1. Student ID plus email OTP; bind the account to this device per NH-005.
+1. Student ID plus email OTP; bind the account to this device with the binding id universityId-branchId-studentId and a device key pair (DEC-023, BKD-20).
 Done when:
 - A second phone is refused for normal check-in (screenshot).
 
@@ -43,7 +44,7 @@ Done when:
 ### STU-05 - Check-in
 Needs gate: G6 Enrollment verified on a real device
 Steps:
-1. Receive the start notification; check GPS, Bluetooth token, then liveness plus selfie; log to the backend.
+1. Receive the start notification; run only the checks the effective settings require: GPS in the boundary, Bluetooth token, then liveness plus an on-device face match of at least 85 percent; send the signed result to the backend; with no check required confirm and send.
 2. Explain missing permissions in plain words.
 Done when:
 - Two-phone test log with pass and one failure per check.
@@ -51,7 +52,7 @@ Done when:
 ### STU-06 - Peer check-in (host and guest)
 Needs gate: G7 Attendance core verified on two real phones
 Steps:
-1. Host taps Check in a classmate; guest enters student ID, fetches only that vector, does liveness; re-verify GPS and token at selfie time; show the cap.
+1. Host taps Check in a classmate; the phone must be online; the guest enters the student ID; the guest enrolled template (vector, never a photo) is downloaded into memory; the match runs locally and the face check is ALWAYS required, whatever the settings; re-verify the proximity checks the settings require at selfie time; show the cap; sync the result; wipe the template.
 2. Clear the guest vector.
 Done when:
 - Success case and a remote-attempt rejection with logs.
@@ -71,12 +72,22 @@ Steps:
 Done when:
 - Screenshots; the reason appears on the lecturer view with the warning colour.
 
-### STU-09 - Offline roster and log sync
+### STU-09 - Own-phone offline check-in log sync
 Needs gate: G7 Attendance core verified on two real phones
 Steps:
-1. Download the encrypted roster on campus Wi-Fi; check in offline; sync logs when online.
+1. Own-phone check-in whose required checks can run on the phone works offline: queue the signed result on the device and sync when online.
+2. Guest check-in on another phone always needs internet (DEC-026); show a clear message when offline.
 Done when:
-- Airplane-mode test log and the synced record.
+- Airplane-mode test log and the synced record; an offline guest attempt is refused (screenshot).
+
+### STU-12 - Policy-aware home screen and checks
+Needs gate: G5 Foundation verified
+Steps:
+1. After sign-in and onboarding fetch the effective settings of the student branch. Show Take attendance only if allowAttendanceTaking is true and Join queues only if allowQueueManagement is true.
+2. If neither is allowed show one plain message that this school has not switched on attendance or queues yet.
+3. During a check-in run only the checks the settings require: proximity checks first, then face. Cache the settings but refresh them when a session starts.
+Done when:
+- Screenshots of 4 combinations on the phone: both, only attendance, only queues, neither.
 
 ## Queues
 

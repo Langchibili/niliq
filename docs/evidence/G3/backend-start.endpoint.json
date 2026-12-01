@@ -1,0 +1,11 @@
+﻿{
+    "url":  "http://127.0.0.1:1343/admin/init",
+    "httpStatus":  null,
+    "curlExitCodes":  [
+                          28,
+                          7,
+                          28
+                      ],
+    "result":  "No HTTP response; process never listened on port 1343",
+    "strapiPid":  33604
+}

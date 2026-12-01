@@ -59,6 +59,7 @@ backend/.strapi-updater.json
 backend/build
 backend/.env
 backend/config-old
+backend/dist
 
 yarn-error.log
 

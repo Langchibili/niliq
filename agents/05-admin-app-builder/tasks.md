@@ -36,6 +36,7 @@ Needs gate: G5 Foundation verified
 Steps:
 1. Screens for the app admin to draw countries, towns, universities, branches, buildings.
 2. Show the "<branch or city name> campus" naming.
+3. Geofence drawing works at every level even when the geofence check is switched off for that place (DEC-024).
 Done when:
 - One university with 2 branches drawn on the phone and visible in the backend.
 
@@ -44,6 +45,7 @@ Needs gate: G6 Enrollment verified on a real device
 Steps:
 1. Choose or geofence the room, enter the lecture code or title, tap Start attendance taking.
 2. Broadcast the rotating token through the native module; show the live count of check-ins.
+3. If the effective settings do not require Bluetooth, do not advertise and say so on screen; if attendance taking is not allowed for this branch, refuse to start and explain.
 Done when:
 - Two-phone test log shows the student phone detecting the token and the check-in count rising.
 
@@ -54,6 +56,14 @@ Steps:
 2. Clear everything from memory after each student.
 Done when:
 - A student enrolled in this mode appears in the backend; no vector remains on the host phone (check saved).
+
+### ADM-09 - School admin strictness screen
+Needs gate: G5 Foundation verified
+Steps:
+1. Add a third audience to niliqadmin: school admins (university admin or branch admin). After email OTP they see one screen with switches for allow attendance taking and for the three checks (geofence, Bluetooth, facial recognition) for their own university or branch, each showing the effective value and the level it comes from.
+2. Show a plain warning before a check is switched off (for example: students will no longer be checked by location) and a note that the change applies to sessions started afterwards (NH-022, NH-023).
+Done when:
+- Screenshots on the physical phone: the switches, the warning, and a changed value; the backend shows the audit row (query output saved).
 
 ## Web views
 

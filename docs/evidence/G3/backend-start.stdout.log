@@ -1,0 +1,121 @@
+[2026-12-01 02:28:51.565] [32minfo[39m: [internal migration]: migrating 5.0.0-rename-identifiers-longer-than-max-length
+[2026-12-01 02:28:51.777] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:51.909] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:52.017] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:52.260] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:52.318] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:52.525] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:52.548] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:52.572] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:52.709] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:52.766] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:52.889] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:53.219] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:53.291] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:53.299] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:53.337] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:53.354] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:53.412] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:53.419] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:53.646] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:53.719] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:53.727] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:53.843] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:53.985] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:53.990] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:54.046] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:54.070] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:54.123] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:54.133] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:54.154] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:54.265] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:54.421] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:54.497] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:54.503] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:54.510] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:54.518] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:54.620] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:54.643] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:54.680] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:54.727] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:54.734] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:54.744] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:54.752] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:54.778] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:54.784] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:54.796] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:54.811] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:54.827] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.031] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.085] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.093] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.142] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.201] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.324] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.390] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.397] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.407] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.414] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.421] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.428] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.483] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.496] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.581] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.620] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.629] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.635] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.659] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.707] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.713] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.718] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.726] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.731] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.745] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.858] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.863] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.885] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.898] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.903] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.927] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.934] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:55.976] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:56.036] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:56.718] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:56.823] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:56.922] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:56.927] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:56.958] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:56.964] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:56.970] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:56.976] [33mwarn[39m: [database] knex: Transaction was implicitly committed, do not mix transactions and DDL with MySQL (#805)
+[2026-12-01 02:28:57.790] [32minfo[39m: [internal migration]: migrated 5.0.0-rename-identifiers-longer-than-max-length (6.234s)
+[2026-12-01 02:28:57.792] [32minfo[39m: [internal migration]: migrating 5.0.0-02-created-document-id
+[2026-12-01 02:28:58.731] [32minfo[39m: [internal migration]: migrated 5.0.0-02-created-document-id (0.939s)
+[2026-12-01 02:28:58.733] [32minfo[39m: [internal migration]: migrating 5.0.0-03-created-locale
+[2026-12-01 02:28:59.362] [32minfo[39m: [internal migration]: migrated 5.0.0-03-created-locale (0.629s)
+[2026-12-01 02:28:59.446] [32minfo[39m: [internal migration]: migrating 5.0.0-04-created-published-at
+[2026-12-01 02:29:00.056] [32minfo[39m: [internal migration]: migrated 5.0.0-04-created-published-at (0.610s)
+[2026-12-01 02:29:00.107] [32minfo[39m: [internal migration]: migrating 5.0.0-05-drop-slug-fields-index
+[2026-12-01 02:29:01.380] [32minfo[39m: [internal migration]: migrated 5.0.0-05-drop-slug-fields-index (1.272s)
+[2026-12-01 02:29:01.441] [32minfo[39m: [internal migration]: migrating 5.0.0-06-add-document-id-indexes
+[2026-12-01 02:29:01.649] [32minfo[39m: [internal migration]: migrated 5.0.0-06-add-document-id-indexes (0.208s)
+[2026-12-01 02:29:01.689] [32minfo[39m: [internal migration]: migrating core::5.0.0-discard-drafts
+[2026-12-01 02:29:01.694] [32minfo[39m: [discard-drafts] Migration started
+[2026-12-01 02:29:02.051] [32minfo[39m: [discard-drafts] Stage 1/5 – cloning published entries into draft rows
+[2026-12-01 02:29:02.052] [32minfo[39m: [discard-drafts] Stage 1/5 complete
+[2026-12-01 02:29:02.053] [32minfo[39m: [discard-drafts] Stage 2/5 – copying relations and components to drafts
+[2026-12-01 02:29:02.055] [32minfo[39m: [discard-drafts] Stage 2/5 complete
+[2026-12-01 02:29:02.056] [32minfo[39m: [discard-drafts] Stage 3/5 – fixing existing draft relations
+[2026-12-01 02:29:02.057] [32minfo[39m: [discard-drafts] Stage 3/5 complete
+[2026-12-01 02:29:02.058] [32minfo[39m: [discard-drafts] Stage 4/5 – fixing existing draft component relations
+[2026-12-01 02:29:02.059] [32minfo[39m: [discard-drafts] Stage 4/5 complete
+[2026-12-01 02:29:02.060] [32minfo[39m: [discard-drafts] Stage 4b/5 – fixing published component relations to published targets
+[2026-12-01 02:29:02.061] [32minfo[39m: [discard-drafts] Stage 4b/5 complete
+[2026-12-01 02:29:02.063] [32minfo[39m: [discard-drafts] Stage 5/5 – updating foreign key references to draft targets
+[2026-12-01 02:29:02.064] [32minfo[39m: [discard-drafts] Stage 5/5 complete
+[2026-12-01 02:29:02.066] [32minfo[39m: [discard-drafts] Migration completed successfully
+[2026-12-01 02:29:02.288] [32minfo[39m: [internal migration]: migrated core::5.0.0-discard-drafts (0.599s)
+[2026-12-01 02:29:02.330] [32minfo[39m: [internal migration]: migrating admin::migrate-prefered-language-dk-to-da
+[2026-12-01 02:29:02.567] [32minfo[39m: [internal migration]: migrated admin::migrate-prefered-language-dk-to-da (0.237s)
+[2026-12-01 02:29:02.596] [32minfo[39m: [internal migration]: migrating upload::unsign-richtext-and-blocks-urls
+[2026-12-01 02:29:02.759] [32minfo[39m: [internal migration]: migrated upload::unsign-richtext-and-blocks-urls (0.163s)

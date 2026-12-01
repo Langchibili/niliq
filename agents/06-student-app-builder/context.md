@@ -43,7 +43,7 @@ Build niliqstudent: detection of university and campus, enrollment, sign-in, thr
 - MUST NOT keep a selfie after the vector is built.
 - MUST NOT keep a peer guest vector after the check-in (seconds only).
 - MUST show a consent screen before the face capture.
-- MUST keep the signed-in home screen to exactly two items, Take attendance and Join queues (DEC-017).
+- MUST show Take attendance only when allowAttendanceTaking is true and Join queues only when allowQueueManagement is true; never a third home item (DEC-017, DEC-019).
 - MUST show a queue Requirements section only when the queue has at least one requirement; with none show nothing (DEC-016).
 - MUST verify on a physical phone before reporting done.
 

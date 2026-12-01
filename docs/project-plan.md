@@ -306,3 +306,6 @@ Build the data foundation and geofencing first, then attendance, then queues, be
 **Future features (not in the MVP)**
 
 - Ongoing attendance taking that calculates the hours a student spends in each lecture.
+
+
+> UPDATE 2026-12-01: attendance policy settings and flow changed. Read docs/project-plan-update-2026-12-01.md; where it differs from this plan, the update wins.

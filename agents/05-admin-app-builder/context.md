@@ -42,7 +42,7 @@ Build niliqadmin: the app used by lecturers to geofence rooms and run attendance
 - MUST request only "While using the app" location for check-in related screens.
 - MUST NOT put tokens in a URL; pass them to a webview by message.
 - MUST warn iPhone lecturers to keep the app open on screen during check-in.
-- MUST keep niliqadmin to two audiences only: lecturers (take attendance, geofence rooms) and owners (onboard a school by drawing bounds); no queue screens (DEC-018).
+- MUST keep niliqadmin to three audiences only: lecturers (take attendance, geofence rooms), owners (onboard a school by drawing bounds) and school admins (strictness switches); no queue screens (DEC-018, DEC-022).
 - MUST NOT add a queue admin sign-in or any queue screen to niliqadmin; queue admins use the web frontend (DEC-015).
 - MUST verify every screen on a physical phone before reporting it done.
 

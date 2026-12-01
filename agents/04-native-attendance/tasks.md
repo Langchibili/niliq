@@ -17,11 +17,13 @@ Done when:
 ### NAT-02 - Face spike
 Needs gate: G2 Baseline builds unchanged
 Steps:
-1. Run detection, blink-twice liveness and vector creation on a phone.
+1. Run face detection with MediaPipe (BlazeFace based) or BlazeFace, blink liveness from face landmarks, and vector creation with MobileFaceNet (TFLite) on a phone; prove each library on Expo SDK 58 as a local Expo module (DEC-013, DEC-025).
 2. With at least 5 volunteers, record same-person and different-person similarity numbers; test int8 quantisation against float (NH-009).
 3. Record low-light and glasses results.
+4. Measure on the volunteer data whether the 85 percent minimum similarity gives an acceptable false accept and false reject rate; report both numbers and the similarity metric used (NH-020).
 Done when:
 - docs/native-spikes.md has the similarity table and a proposed starting threshold with reasoning.
+- The table states the similarity metric and the false accept and false reject counts at 85 percent.
 
 ### NAT-03 - Mock location and integrity spike
 Needs gate: G2 Baseline builds unchanged
@@ -44,7 +46,7 @@ Done when:
 ### NAT-05 - Face module
 Needs gate: G4 Owner has observed the baseline
 Steps:
-1. Detect, liveness, vector, compare with the threshold and retry limit from settings.
+1. Detect (MediaPipe or BlazeFace), liveness, vector (MobileFaceNet), and compare with the effective threshold, never below 85 percent, and the retry limit from settings; everything runs on the phone.
 2. Expose results only as pass/fail plus score; never return the image.
 Done when:
 - A same-person pass and a different-person fail are logged with scores.
@@ -52,7 +54,7 @@ Done when:
 ### NAT-06 - Secure vector handling
 Needs gate: G5 Foundation verified
 Steps:
-1. Encrypt the roster cache with a key in secure storage; delete after the period from NH-011.
+1. Store the own face template locally, encrypted with a key in secure storage. No roster of other students is cached (DEC-026).
 2. Peer guest vector lives in memory only and is cleared after use; verify by test.
 3. List the app files after enrollment and a check-in and confirm no image remains.
 Done when:
@@ -65,4 +67,12 @@ Steps:
 2. Lock approved values as baseline in docs/tuning-log.md.
 Done when:
 - Each round has all five parts; no default setting changed without an owner verdict.
+
+### NAT-08 - Guest template download and local match
+Needs gate: G6 Enrollment verified on a real device
+Steps:
+1. Online-only guest flow: the host phone downloads the guest enrolled template (vector, never a photo), keeps it in memory only, runs the match locally, sends the signed result, then wipes the memory (DEC-026, NH-021).
+2. When the phone is offline refuse the guest check-in with a clear message.
+Done when:
+- Log showing download, local match, result sync and memory cleared; an offline attempt is refused.
 

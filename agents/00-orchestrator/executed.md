@@ -53,6 +53,30 @@ DONE: Added G1/G2 evidence, project-documentation, and existing docs inventory e
 EVIDENCE: docs/INDEX.md has 32 file rows; docs/evidence/ORC-08-index-comparison.txt.
 FILES CHANGED: docs/INDEX.md; docs/evidence/ORC-08-index-comparison.txt
 
+### ORC-03 | 2026-12-01 | STATUS: PARTIAL
+ASKED: Update the heavy-job queue after the backend builder restored the upload package and requested the next BKD-02 build retry.
+DONE: Added a queued BKD-02 upload-package-restoration build-retry row to docs/heavy-jobs.md. The row identifies the 02-backend-builder owner and leaves the end state pending. No build or service was run by the orchestrator.
+EVIDENCE: docs/heavy-jobs.md row `BKD-02 upload-package restoration build retry`; agents/02-backend-builder/executed.md notes the upload package and resolve-uri entrypoints restored and records the retry as waiting for the orchestrator.
+FILES CHANGED: docs/heavy-jobs.md
+
+### ORC-05 | 2026-12-01 | STATUS: PARTIAL
+ASKED: Audit G2 evidence, close the ADM-01 heavy-job pause, notify 05 and 06, and request independent review.
+DONE: Opened all five G2 logs. backend-build.log starts with Exit code: 0; sockets-check.log records exit 0 for both node --check commands on line 3; admin-tsc.log records exit: 0 on line 2; student-tsc.log records EXIT_CODE=0 on line 2; web-build.log records EXIT_CODE=0 on its final line. No NILIQ process or listener remained at ports 1343, 3005, 3008, 3011 or 8081, so the ADM-01 physical-phone pause was closed and 05/06 were notified. Sent REQ-ORC-G2-001 to 10-independent-reviewer. G2 was left not run until the reviewer responds.
+EVIDENCE: docs/evidence/G2/backend-build.log; docs/evidence/G2/sockets-check.log; docs/evidence/G2/admin-tsc.log; docs/evidence/G2/student-tsc.log; docs/evidence/G2/web-build.log; docs/heavy-jobs.md; agents/05-admin-app-builder/response.md; agents/06-student-app-builder/response.md; agents/10-independent-reviewer/requested.md REQ-ORC-G2-001.
+FILES CHANGED: docs/heavy-jobs.md; agents/05-admin-app-builder/response.md; agents/06-student-app-builder/response.md; agents/10-independent-reviewer/requested.md; agents/00-orchestrator/executed.md
+
+### ORC-05-G2-RESPONSE | 2026-12-01 | STATUS: DONE
+ASKED: Recheck the independent reviewer answer and record G2 PASS only if the PASS condition is satisfied.
+DONE: Reviewer response RES-REQ-ORC-G2-001 explicitly reported FAIL/NOT VERIFIED and said G2 must NOT be marked PASS. The five canonical evidence files exist, but the required first-line command-and-exit format is not met and student-tsc.log does not verify tsc --noEmit. G2 remains not run in docs/status.md; no PASS was recorded.
+EVIDENCE: agents/10-independent-reviewer/response.md RES-REQ-ORC-G2-001; docs/review-log.md REV-02 G2; docs/status.md G2 row remains not run; docs/evidence/G2 five canonical logs exist.
+FILES CHANGED: agents/00-orchestrator/executed.md
+
+### ORC-02 | 2026-12-01 | STATUS: PARTIAL
+ASKED: Record the owner's Android phone build approval and resolve the answered portion of NH-002.
+DONE: Added DEC-019 with the G3-only approval and restrictions. Updated NH-002 to reflect the partial answer while leaving it OPEN for unfilled device and PC details. Queued ADM-01 first and STU-01 second, both gated on G2 PASS and serialized. Notified both app agents not to proceed until G2 is PASS; the prior independent audit found G2 evidence insufficient, so no build was started.
+EVIDENCE: docs/decisions.md DEC-019; docs/needs-human.md NH-002; docs/heavy-jobs.md ADM-01/STU-01 queued rows; agents/05-admin-app-builder/response.md and agents/06-student-app-builder/response.md owner approval responses; docs/status.md G2 remains not run.
+FILES CHANGED: docs/decisions.md; docs/needs-human.md; docs/heavy-jobs.md; agents/05-admin-app-builder/response.md; agents/06-student-app-builder/response.md; agents/00-orchestrator/executed.md
+
 ### ORC-03 | 2026-11-29 | STATUS: DONE
 ASKED: Open the heavy-job queue and tell all other agents to append start/end rows.
 DONE: Added the heavy-job definition and serialisation rule to docs/heavy-jobs.md. Appended 10 P1 requests, one for each other agent folder 01 through 10.
@@ -64,4 +88,16 @@ ASKED: Record G0 after ORC-01 through ORC-03 are DONE.
 DONE: Verified ORC-01, ORC-02 and ORC-03 entries as DONE and set G0 Coordination ready to PASS with evidence paths.
 EVIDENCE: agents/00-orchestrator/executed.md entries ORC-01, ORC-02 and ORC-03; docs/decisions.md DEC-001 through DEC-011; docs/needs-human.md NH-001 through NH-015; docs/status.md 14 gate rows.
 FILES CHANGED: C:\Users\langson\Desktop\Projects\niliq\docs\status.md
+
+### ADM-01-OWNER-RETRY | 2026-12-01 | STATUS: DONE
+ASKED: Grant the admin app builder permission to proceed with the requested physical Android development build.
+DONE: Recorded the owner's explicit one-attempt override to the earlier G2 prerequisite as DEC-020. Confirmed no niliq-owned build process or relevant listener was active, opened a serialized ADM-01 retry reservation, and notified 05 that it may proceed. Notified 06 and 02 to wait while ADM-01 owns the heavy-job slot. G2 remains not run; this authorization does not imply gate completion.
+EVIDENCE: Process/port preflight: no niliq build process; ports 1343, 3005, 3008, 3011, 8081, 1337, 1338 and 8082 free. docs/heavy-jobs.md active ADM-01 reservation. docs/decisions.md DEC-020. docs/status.md G2 not run. Agent responses in agents/05-admin-app-builder/response.md, agents/06-student-app-builder/response.md and agents/02-backend-builder/response.md.
+FILES CHANGED: docs/decisions.md; docs/heavy-jobs.md; agents/05-admin-app-builder/response.md; agents/06-student-app-builder/response.md; agents/02-backend-builder/response.md; agents/00-orchestrator/executed.md
+
+### ADM-STU-STANDING-BUILD-APPROVAL | 2026-12-01 | STATUS: DONE
+ASKED: Allow agents 05 and 06 to continue serialized build/install attempts until both apps are installed on the device(s).
+DONE: Closed the previous ADM-01 retry as failed based on the builder's request (Reanimated CMake/Ninja long-path failure; no APK/install/launch/screenshot). Recorded DEC-021 as standing owner approval for repeated build/install attempts for both apps, superseding the G2 prerequisite for those steps only and DEC-020's one-retry limit. Confirmed no NILIQ build process or relevant listener was active. Opened one new ADM-01 attempt reservation; queued STU-01 after ADM-01 completion and row closure. Notified 05 and 06. G2/G3 remain unpassed; no release, production or database work is authorized.
+EVIDENCE: Owner instruction 2026-12-01; agents/05-admin-app-builder/requested.md REQ-05-admin-app-builder-002; process/port preflight result; docs/decisions.md DEC-021; docs/heavy-jobs.md ADM-01 retry close/new reservation and STU-01 queue; agents/05-admin-app-builder/response.md and agents/06-student-app-builder/response.md.
+FILES CHANGED: docs/decisions.md; docs/heavy-jobs.md; agents/05-admin-app-builder/response.md; agents/06-student-app-builder/response.md; agents/00-orchestrator/executed.md
 

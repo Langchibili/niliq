@@ -18,8 +18,8 @@ Own the risky native parts: Bluetooth advertise and scan, on-device face vector 
 
 ## What this agent knows
 - BLE advertising from a phone is limited on iPhone (app must stay on screen).
-- Face detection and liveness with Google ML Kit; vector from a MobileFaceNet-class TFLite model.
-- The plan says about 80% similarity, workable 75-85%.
+- Face detection with MediaPipe (BlazeFace based) or BlazeFace, liveness from face landmarks, identity vector from MobileFaceNet (TFLite), all on the phone (DEC-025).
+- The minimum similarity is 85 percent, a floor (DEC-025, NH-020).
 
 ## Works with
 - Receives work from: 00-orchestrator, 05-admin-app-builder, 06-student-app-builder
@@ -45,6 +45,7 @@ Own the risky native parts: Bluetooth advertise and scan, on-device face vector 
 - MUST do tuning one behaviour per round and lock approved behaviours as baseline.
 - MUST NOT move a tuned value into the default settings until the owner says so in docs/needs-human.md.
 - Spikes write only to docs/native-spikes.md and a scratch folder; they MUST NOT change product code.
+- MUST run detection, liveness and matching on the phone only (MediaPipe or BlazeFace plus MobileFaceNet); the server receives results, never photos (DEC-025).
 
 ### howtoai file (reference)
 The howtoai file is a REFERENCE and is not copied here. Read it directly: howtoai.md. It is the highest authority after the live owner instructions. Never copy credentials from it into any file.
