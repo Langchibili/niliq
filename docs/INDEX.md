@@ -73,3 +73,18 @@ One row per file under docs/: path, owner agent, purpose, status.
 | docs/evidence/G3/backend-start.stdout.log | 02-backend-builder | Backend start stdout log | active |
 | docs/evidence/G3/sockets-health.json | 03-sockets-builder | Socket health endpoint evidence | active |
 | docs/evidence/G3/web-home.png | 07-web-builder | Web baseline home page screenshot | active |
+| docs/evidence/G2/student-android-build.log | 06-student-app-builder | Student Android ARM64 build attempt output | active |
+| docs/evidence/G2/student-android-build-retry.log | 06-student-app-builder | Student Android build retry output | active |
+| docs/evidence/G2/student-android-build-retry2.log | 06-student-app-builder | Student Android build retry output | active |
+| docs/evidence/G2/student-android-build-retry3.log | 06-student-app-builder | Student Android build retry output | active |
+| docs/evidence/G2/student-android-build-retry4.log | 06-student-app-builder | Student Android build retry output | active |
+| docs/evidence/G2/student-android-build-retry5.log | 06-student-app-builder | Student Android build retry output | active |
+| docs/evidence/G2/student-android-build-retry6.log | 06-student-app-builder | Student Android build retry output | active |
+| docs/evidence/G2/student-android-build-retry7.log | 06-student-app-builder | Student Android build retry output | active |
+| docs/evidence/G2/student-android-build-retry8.log | 06-student-app-builder | Student Android build retry output | active |
+| docs/evidence/G2/student-android-build-retry9.log | 06-student-app-builder | Successful student Android ARM64 APK build evidence | active |
+| docs/evidence/G2/student-android-prebuild-runtime-path.log | 06-student-app-builder | Student Expo prebuild runtime path evidence | active |
+| docs/evidence/G2/student-android-prebuild.log | 06-student-app-builder | Student Expo Android prebuild evidence | active |
+| docs/evidence/G2/student-cmake-config.log | 06-student-app-builder | Student native CMake configuration evidence | active |
+| docs/evidence/G2/student-gradle-help.log | 06-student-app-builder | Student Gradle configuration/help output | active |
+| docs/evidence/G2/student-install.log | 06-student-app-builder | Student dependency install output (not physical-device installation) | active |

@@ -21,18 +21,21 @@
         },
         "courseYear": {
             "type": "integer",
-            "min": 1
+            "min": 1,
+            "required": true
         },
         "courseProgram": {
             "type": "relation",
             "relation": "manyToOne",
             "target": "api::program.program",
+            "required": true,
             "inversedBy": "programCourses"
         },
         "courseLecturer": {
             "type": "relation",
             "relation": "manyToOne",
             "target": "api::staff-member.staff-member",
+            "required": true,
             "inversedBy": "staffMemberCourses"
         },
         "courseLecturesByLecturer": {

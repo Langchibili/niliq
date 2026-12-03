@@ -226,3 +226,57 @@ ASKED: Continue BKD-04 static implementation and validation while waiting for th
 DONE: Tightened course creation to accept numeric or Strapi documentId relation payloads for duplicate code/year/program checks. Added closed-GeoJSON-Polygon shape validation to room creation. Made seed lookups scope branches by university/town, buildings by branch, and rooms by building to avoid reusing unrelated records. Final TypeScript no-emit check passed after these changes; all 17 schema JSON files parse and the 15 required relation/boundary checks passed.
 EVIDENCE: `backend/node_modules/.bin/tsc.cmd --noEmit` exit 0. Schema validation output: `schema_json_parse=PASS count=17`, 15/15 required relation/boundary checks passed. `docs/heavy-jobs.md` still has an open STU-01 Android build reservation; no BKD-04 build reservation or owner verdict for a development-mode Strapi start is recorded. Therefore no build, database seed, HTTP 403 test or server start was performed. REQ-02-backend-builder-006 is pending in agents/00-orchestrator/requested.md. BKD-04 remains PARTIAL.
 FILES CHANGED: backend/src/api/course/controllers/course.ts; backend/src/api/room/controllers/room.ts; backend/src/seed/development.ts; agents/00-orchestrator/requested.md; agents/02-backend-builder/executed.md
+
+### BKD-22 | 2026-12-03 | STATUS: PARTIAL
+ASKED: Continue the Strapi listen-failure diagnosis under the owner's one-start approval, and verify that the backend listens on port 1387.
+DONE: Re-read howtoai.md and verified the owner-approved start details in agents/02-backend-builder/response.md. Rechecked ports 1387, 3014, 3005, 3008 and 8081: all free. Confirmed the queue had no active NILIQ heavy job; the only outstanding row is STU-01 install-only, queued after this verification. Inspected the prior 2026-12-01 production startup log (121 lines), current server and middleware config, DB config, startup lifecycle hooks, cron/service paths and Strapi's internal load/listen sequence. No custom lifecycle subscribers or cron jobs exist. The saved prior process ended immediately after Strapi's final internal migration and before any successful-start/listen message; the last logs do not prove which internal boot step stalled. The most likely failure window is Strapi's post-migration bootstrap/schema-sync/provider initialization, before `Strapi.start()` reaches `listen()`. This is a bounded diagnosis, not a proven single cause; no speculative backend-only code change was made. Owner approval in response.md is explicitly for one development-mode start (maximum 10 minutes) to verify BKD-22 and BKD-04; it supersedes the earlier NH-025 production-mode/90-second request for this attempt. Requested the required queue start row from 00-orchestrator (REQ-02-backend-builder-007); no server was started pending the row.
+EVIDENCE: `docs/evidence/G3/backend-start.log` records production mode, HOST=127.0.0.1, PORT=1343, owned PID 33604 and endpoint probes that timed out/refused. Exact final 30 stdout log lines from `docs/evidence/G3/backend-start.stdout.log`:
+```text
+[2026-12-01 02:28:57.792] info: [internal migration]: migrating 5.0.0-02-created-document-id
+[2026-12-01 02:28:58.731] info: [internal migration]: migrated 5.0.0-02-created-document-id (0.939s)
+[2026-12-01 02:28:58.733] info: [internal migration]: migrating 5.0.0-03-created-locale
+[2026-12-01 02:28:59.362] info: [internal migration]: migrated 5.0.0-03-created-locale (0.629s)
+[2026-12-01 02:28:59.446] info: [internal migration]: migrating 5.0.0-04-created-published-at
+[2026-12-01 02:29:00.056] info: [internal migration]: migrated 5.0.0-04-created-published-at (0.610s)
+[2026-12-01 02:29:00.107] info: [internal migration]: migrating 5.0.0-05-drop-slug-fields-index
+[2026-12-01 02:29:01.380] info: [internal migration]: migrated 5.0.0-05-drop-slug-fields-index (1.272s)
+[2026-12-01 02:29:01.441] info: [internal migration]: migrating 5.0.0-06-add-document-id-indexes
+[2026-12-01 02:29:01.649] info: [internal migration]: migrated 5.0.0-06-add-document-id-indexes (0.208s)
+[2026-12-01 02:29:01.689] info: [internal migration]: migrating core::5.0.0-discard-drafts
+[2026-12-01 02:29:01.694] info: [discard-drafts] Migration started
+[2026-12-01 02:29:02.051] info: [discard-drafts] Stage 1/5 – cloning published entries into draft rows
+[2026-12-01 02:29:02.052] info: [discard-drafts] Stage 1/5 complete
+[2026-12-01 02:29:02.053] info: [discard-drafts] Stage 2/5 – copying relations and components to drafts
+[2026-12-01 02:29:02.055] info: [discard-drafts] Stage 2/5 complete
+[2026-12-01 02:29:02.056] info: [discard-drafts] Stage 3/5 – fixing existing draft relations
+[2026-12-01 02:29:02.057] info: [discard-drafts] Stage 3/5 complete
+[2026-12-01 02:29:02.058] info: [discard-drafts] Stage 4/5 – fixing existing draft component relations
+[2026-12-01 02:29:02.059] info: [discard-drafts] Stage 4/5 complete
+[2026-12-01 02:29:02.060] info: [discard-drafts] Stage 4b/5 – fixing published component relations to published targets
+[2026-12-01 02:29:02.061] info: [discard-drafts] Stage 4b/5 complete
+[2026-12-01 02:29:02.063] info: [discard-drafts] Stage 5/5 – updating foreign key references to draft targets
+[2026-12-01 02:29:02.064] info: [discard-drafts] Stage 5/5 complete
+[2026-12-01 02:29:02.066] info: [discard-drafts] Migration completed successfully
+[2026-12-01 02:29:02.288] info: [internal migration]: migrated core::5.0.0-discard-drafts (0.599s)
+[2026-12-01 02:29:02.330] info: [internal migration]: migrating admin::migrate-prefered-language-dk-to-da
+[2026-12-01 02:29:02.567] info: [internal migration]: migrated admin::migrate-prefered-language-dk-to-da (0.237s)
+[2026-12-01 02:29:02.596] info: [internal migration]: migrating upload::unsign-richtext-and-blocks-urls
+[2026-12-01 02:29:02.759] info: [internal migration]: migrated upload::unsign-richtext-and-blocks-urls (0.163s)
+```
+Current `backend/config/server.ts` is host 0.0.0.0, `PORT` with default 1387; CORS middleware has localhost:3014 and two detected LAN origins. Current `src/index.ts` only runs the BKD-04 development seed under NODE_ENV=development. No `lifecycles.subscribe`, cron configuration or additional startup service was found under backend/src/config or backend/src. The old production run has no final `[Strapi started successfully]` line and process PID 33604 was stopped at 02:32:48+02:00. `docs/heavy-jobs.md` row for STU-01 physical-device APK install remains queued and has not started.
+FILES CHANGED: agents/00-orchestrator/requested.md; agents/02-backend-builder/executed.md
+
+### BKD-22 | 2026-12-04 | STATUS: PARTIAL
+ASKED: Use the one owner-approved Strapi start to verify listening on 1387 and investigate the startup stall.
+DONE: Started Strapi once in development mode at 23:54:30+02:00 with HOST=127.0.0.1 and PORT=1387, as approved. The owned worker appeared and logged only `Cleaning dist dir` and `Loading Strapi`; it then opened two established connections to 127.0.0.1:3306 but never opened a listener on 1387 or advanced its startup log. GET /admin/init returned curl exit 7 (connection refused). Stopped only owned worker PID 63452 and parent PID 21616 at 00:04+02:00, before the 10-minute maximum; verified both had exited and port 1387 was clear. This narrows the current stall to Strapi's load phase before listen, but does not identify a specific blocking operation. No speculative backend change was made and no seed-count or role-specific HTTP evidence was obtained. No direct database change was made by this agent; whether Strapi startup performed internal DB work is not established by the available output.
+EVIDENCE: `docs/evidence/G3/backend-start-20261203.log` records mode, port, PID, approval and start time; `docs/evidence/G3/backend-start-20261203.stderr.log` ends at `Loading Strapi`; `docs/evidence/G3/backend-start-20261203.endpoint.json` records no HTTP response and curl exit 7; `docs/heavy-jobs.md` records the end at 2026-12-04T00:04:47+02:00. Process checks confirmed PIDs 21616 and 63452 stopped and no listener on 1387. Existing historical production-mode evidence remains in `docs/evidence/G3/backend-start.stdout.log`.
+FILES CHANGED: docs/heavy-jobs.md; docs/evidence/G3/backend-start-20261203.endpoint.json; agents/02-backend-builder/executed.md
+
+FOLLOW-UP DIAGNOSIS: Read the installed Strapi develop worker and core load sequence. `backend/node_modules/@strapi/strapi/dist/src/node/develop.js` logs `Loading Strapi` immediately before `await strapi.load()` and marks it successful only after that promise resolves. `backend/node_modules/@strapi/core/dist/Strapi.js` shows `load()` awaits register and bootstrap; bootstrap includes database initialization/schema sync and then plugin/user bootstrap lifecycles. Therefore the run did not return from `strapi.load()`. The development-only BKD-04 seed is a possible bootstrap blocker, but this is not proven; the earlier production attempt also stalled before listening without that seed. No further start is authorized. A new approval and heavy-job reservation are requested before any retry.
+EVIDENCE: `backend/node_modules/@strapi/strapi/dist/src/node/develop.js`; `backend/node_modules/@strapi/core/dist/Strapi.js`; prior production evidence `docs/evidence/G3/backend-start.stdout.log`; current development evidence `docs/evidence/G3/backend-start-20261203.stderr.log`.
+
+### BKD-04 | 2026-12-04 | STATUS: PARTIAL
+ASKED: Continue BKD-04 verification after the approved runtime attempt.
+DONE: Re-ran the backend TypeScript no-emission check and parsed all API schema JSON files. Both passed. The full Strapi build remains pending the serialized reservation requested in REQ-02-backend-builder-008. Seed counts and the lecturer-edit 403 remain unverified because the single approved Strapi start did not listen; a follow-up start requires fresh owner approval, requested in REQ-02-backend-builder-009. The owner was unavailable to answer the direct approval request. No server was started and no `.env` was read.
+EVIDENCE: `docs/evidence/G2/bkd04-static-check-20261204.log` records TypeScript exit 0 and schema JSON parse PASS for 17 files. Runtime endpoint failure and clean shutdown evidence are in `docs/evidence/G3/backend-start-20261203.endpoint.json`, `docs/evidence/G3/backend-start-20261203.stderr.log` and the closed row in `docs/heavy-jobs.md`.
+FILES CHANGED: docs/evidence/G2/bkd04-static-check-20261204.log; agents/00-orchestrator/requested.md; agents/02-backend-builder/executed.md

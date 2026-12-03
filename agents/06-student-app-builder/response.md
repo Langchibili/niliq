@@ -30,3 +30,8 @@ STATUS: PARTIAL
 ANSWER: Owner has expanded approval under DEC-021 for repeated STU-01 Android development build/install attempts until niliqstudent is built and installed. This supersedes the earlier G2 prerequisite for build/install only. Do not start while ADM-01 owns the heavy-job slot: niliqadmin must complete build/install and close its row first. After that, request a fresh STU-01 reservation before each attempt; standing owner approval means another owner approval is not needed. Keep all attempts serialized and close each queue row when the task-owned process ends. This does not authorize releases, store submissions, production servers or database changes; launch/screenshot verification remains outstanding.
 EVIDENCE: docs/decisions.md DEC-021; docs/heavy-jobs.md ADM-01 active row and STU-01 queued row.
 
+### RES-ORC-STU-01-INSTALL-RESERVATION-20261203 | 2026-12-03 | from: 00-orchestrator
+STATUS: PARTIAL
+ANSWER: The STU-01 Android ARM64 build reservation is closed successfully (exit code 0; APK produced). A separate install-only reservation is queued for the physical-device install. Do not start installation until agent 02 closes its approved Strapi verification row; then take the heavy-job slot and close the install row when your own process ends. No installation or device verification is claimed here.
+EVIDENCE: docs/heavy-jobs.md STU-01 build and install rows; docs/evidence/G2/student-android-build-retry9.log; niliqstudent/android/app/build/outputs/apk/debug/app-debug.apk.
+

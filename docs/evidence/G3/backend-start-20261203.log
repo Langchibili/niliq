@@ -1,0 +1,9 @@
+﻿BKD-22/BKD-04 owner-approved Strapi development verification
+Mode: development
+Host: 127.0.0.1
+Port: 1387
+Owned PID: 21616
+Started: 2026-12-03T23:54:30.8882587+02:00
+Owner approval: agents/02-backend-builder/response.md RES-ORC-STRAPI-START-APPROVAL-20261203
+Limit: 10 minutes
+Secrets and .env values not inspected

@@ -131,3 +131,15 @@ DONE: Added docs/windows-android-expo-build-troubleshooting.md to docs/INDEX.md.
 EVIDENCE: Docs inventory comparison reports 68 files, 68 index entries, 0 missing and 0 extra; docs/evidence/ORC-08-index-comparison.txt. Agent 05's STU-01 pre-build instruction is recorded in agents/05-admin-app-builder/requested.md REQ-05-admin-app-builder-001.
 FILES CHANGED: docs/INDEX.md; docs/evidence/ORC-08-index-comparison.txt; agents/00-orchestrator/executed.md
 
+### ORC-12-STU-BUILD-CLOSE-STRAPI-APPROVAL | 2026-12-03 | STATUS: DONE
+ASKED: Close the STU-01 build reservation after retry 9, retain an install-only reservation, and notify 02 of the owner's bounded Strapi development-start approval.
+DONE: Verified retry 9 exited 0 with BUILD SUCCESSFUL and app-debug.apk exists. Checked target ports 1387/3014/3005/3008/8081: none listening. No process command line references the NILIQ root; unrelated Strapi develop processes under separate pla project roots were left untouched. Two java.exe processes had Gradle/Kotlin command lines but no identifiable NILIQ project path, so they also were left untouched and this limitation was disclosed to 02. Closed STU-01 build reservation, queued install-only reservation after the Strapi check, and appended responses to agents 02 and 06. Informed 02 the active NILIQ slot is clear for the one approved start, bounded to 10 minutes and ports 1387/3014, while explicitly noting install must wait until Strapi stops. DEC-010/027 and the guide's docs index entry were already present.
+EVIDENCE: docs/evidence/G2/student-android-build-retry9.log (exit 0, BUILD SUCCESSFUL); niliqstudent/android/app/build/outputs/apk/debug/app-debug.apk (98,289,772 bytes); port/process preflight; docs/heavy-jobs.md; agents/02-backend-builder/response.md RES-ORC-STRAPI-START-APPROVAL-20261203 and RES-ORC-STRAPI-PREFLIGHT-SUPPLEMENT-20261203; agents/06-student-app-builder/response.md RES-ORC-STU-01-INSTALL-RESERVATION-20261203; docs/status.md unchanged.
+FILES CHANGED: docs/heavy-jobs.md; docs/INDEX.md; docs/evidence/ORC-08-index-comparison.txt; agents/02-backend-builder/response.md; agents/06-student-app-builder/response.md; agents/00-orchestrator/executed.md
+
+### ORC-13-INDEX-VERIFY-STUDENT-EVIDENCE | 2026-12-03 | STATUS: DONE
+ASKED: Keep docs/INDEX.md complete after new student Android build evidence appeared.
+DONE: Added the 15 previously unindexed student Android build, prebuild, CMake, Gradle and dependency-install evidence files. Clarified that student-install.log is dependency-install output, not physical-device installation.
+EVIDENCE: Recursive docs inventory comparison: 83 files, 83 index rows, zero missing and zero extra; docs/evidence/ORC-08-index-comparison.txt.
+FILES CHANGED: docs/INDEX.md; docs/evidence/ORC-08-index-comparison.txt; agents/00-orchestrator/executed.md
+

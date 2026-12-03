@@ -1,0 +1,9 @@
+﻿{
+    "timestamp":  "2026-12-03T23:58:27.1284676+02:00",
+    "method":  "GET",
+    "url":  "http://127.0.0.1:1387/admin/init",
+    "httpStatus":  null,
+    "curlExitCode":  7,
+    "result":  "no HTTP response",
+    "error":  "curl: (7) Failed to connect to 127.0.0.1 port 1387 after 2022 ms: Could not connect to server 000"
+}

@@ -22,6 +22,7 @@
             "type": "relation",
             "relation": "manyToOne",
             "target": "api::branch.branch",
+            "required": true,
             "inversedBy": "branchBuildings"
         },
         "buildingRooms": {

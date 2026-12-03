@@ -20,12 +20,16 @@ export default factories.createCoreController('api::course.course', ({ strapi })
     const firstConnectedProgram = Array.isArray(connectedPrograms)
       ? connectedPrograms[0]
       : connectedPrograms;
+    const courseProgramRelationDocumentId =
+      typeof firstConnectedProgram === 'string'
+        ? firstConnectedProgram
+        : firstConnectedProgram?.documentId;
     const courseProgramId =
       typeof courseProgramInput === 'number' ? courseProgramInput : undefined;
     const courseProgramDocumentId =
       typeof courseProgramInput === 'string'
         ? courseProgramInput
-        : firstConnectedProgram?.documentId;
+        : courseProgramInput?.documentId ?? courseProgramRelationDocumentId;
     const courseProgram = courseProgramId
       ? { id: courseProgramId }
       : courseProgramDocumentId

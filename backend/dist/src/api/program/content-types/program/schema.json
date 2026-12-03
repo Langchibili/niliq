@@ -22,6 +22,7 @@
             "type": "relation",
             "relation": "manyToOne",
             "target": "api::university.university",
+            "required": true,
             "inversedBy": "universityPrograms"
         },
         "programCourses": {

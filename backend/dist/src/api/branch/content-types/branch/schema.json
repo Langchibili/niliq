@@ -26,12 +26,14 @@
             "type": "relation",
             "relation": "manyToOne",
             "target": "api::university.university",
+            "required": true,
             "inversedBy": "universityBranches"
         },
         "branchTown": {
             "type": "relation",
             "relation": "manyToOne",
             "target": "api::town.town",
+            "required": true,
             "inversedBy": "townBranches"
         },
         "branchBuildings": {

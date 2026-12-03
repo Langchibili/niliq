@@ -37,6 +37,7 @@
             "type": "relation",
             "relation": "manyToOne",
             "target": "api::country.country",
+            "required": true,
             "inversedBy": "countryUniversities"
         },
         "universityBranches": {

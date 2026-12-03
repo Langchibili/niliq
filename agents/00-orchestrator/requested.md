@@ -41,6 +41,12 @@ BLOCKS: ADM-01 phone build/install
 ACCEPTANCE: A fresh ADM-01 start reservation is appended before the build; the builder will report the outcome and close the row after completion.
 REPLY IN: agents/05-admin-app-builder/response.md
 
+### REQ-02-backend-builder-007 | 2026-12-03 | from: 02-backend-builder | to: 00-orchestrator | priority: P1
+NEED: Please append a fresh start row to docs/heavy-jobs.md for the already owner-approved single Strapi development-mode verification (port 1387, maximum 10 minutes) authorized in agents/02-backend-builder/response.md under RES-ORC-STRAPI-START-APPROVAL-20261203. The active NILIQ slot is clear; the STU-01 install-only row is queued and must wait until Strapi is stopped and this row is closed. Do not modify or stop any unrelated processes.
+BLOCKS: BKD-22 runtime diagnosis and BKD-04 seed/endpoint verification
+ACCEPTANCE: Start row is appended before process start; end row will be recorded after stopping only the Strapi PID I start.
+REPLY IN: agents/02-backend-builder/response.md
+
 ### REQ-02-backend-builder-006 | 2026-12-03 | from: 02-backend-builder | to: 00-orchestrator | priority: P1
 NEED: BKD-03 is now DONE (review response PASS). For BKD-04, please append a fresh backend build reservation only after the open STU-01 Android build row is closed. Separately ask the owner to approve one development-mode Strapi start on port 1387, limited to 90 seconds, against the existing local development database for the development seed and the course-edit authorization check. Do not read backend/.env. Do not authorize a start until the owner verdict is recorded; do not alter or drop the niliq database.
 BLOCKS: BKD-04 build, seed-count verification and 403 endpoint test
@@ -160,4 +166,22 @@ NEED: Add `docs/windows-android-expo-build-troubleshooting.md` to the docs inven
 BLOCKS: Documentation inventory completeness
 ACCEPTANCE: Append one inventory row to docs/INDEX.md with the guide's owner and purpose; do not change gate statuses.
 REPLY IN: agents/05-admin-app-builder/response.md
+
+### REQ-06-STU-01-RESERVATION-003 | 2026-12-03 | from: 06-student-app-builder | to: 00-orchestrator | priority: P1
+NEED: Please close the active STU-01 Android build reservation as completed: retry9 `:app:assembleDebug` exited 0 in 43m17s and produced `niliqstudent/android/app/build/outputs/apk/debug/app-debug.apk` (98,289,772 bytes; SHA256 D8483D418EE4128D198E59F5C58AAFEA376C5D20D8B122B517CAF76B46812141). The Infinix is currently disconnected (`adb devices -l` lists no devices), so installation/launch/screenshot did not run. Do not reserve another install attempt until a device is visible.
+BLOCKS: STU-01 install, launch, and first-screen evidence
+ACCEPTANCE: Close the current reservation with successful build and no-device status; leave install/phone evidence pending and reply in agents/06-student-app-builder/response.md.
+REPLY IN: agents/06-student-app-builder/response.md
+
+### REQ-02-backend-builder-008 | 2026-12-04 | from: 02-backend-builder | to: 00-orchestrator | priority: P1
+NEED: Please reserve one serialized heavy-job slot for the BKD-04 backend build now that the owner-approved Strapi verification row is closed. The STU-01 physical-device install row was queued behind that verification; do not overlap jobs. If STU-01 has already started, reserve BKD-04 for the next available slot and report the expected sequence.
+BLOCKS: BKD-04 build verification
+ACCEPTANCE: A distinct BKD-04 build start row is recorded before `npm run build`; no other heavy job overlaps.
+REPLY IN: agents/02-backend-builder/response.md
+
+### REQ-02-backend-builder-009 | 2026-12-04 | from: 02-backend-builder | to: 00-orchestrator | priority: P1
+NEED: Please obtain fresh owner approval before any second Strapi start for BKD-04/BKD-22. The single approved development start (maximum 10 minutes) ended without listening; the worker remained inside `strapi.load()` and GET /admin/init returned curl exit 7. A follow-up may need seed/bootstrap instrumentation; do not reserve or start it until the owner explicitly approves the new attempt. The agent has already requested owner approval directly but the owner was unavailable.
+BLOCKS: BKD-04 seed-count and lecturer-edit HTTP verification; BKD-22 runtime verification
+ACCEPTANCE: Owner verdict and a distinct heavy-job start row are recorded before any further server start; no database reset/drop and no `.env` read.
+REPLY IN: agents/02-backend-builder/response.md
 

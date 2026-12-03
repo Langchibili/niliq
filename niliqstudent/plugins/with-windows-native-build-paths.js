@@ -121,17 +121,23 @@ tasks.configureEach { task ->
       }
       def shortGestureRuntimeSource = shortGestureRuntimeRoot.canonicalPath.replace('\\\\', '/')
       def expectedRuntimeGlob = '"\${RNGH_DIR}/shared/runtime/*.cpp"'
-      def replacementRuntimeGlob = '"\${shortGestureRuntimeSource}/*.cpp"'
+      def replacementRuntimeGlob = "\\\"\${shortGestureRuntimeSource}/*.cpp\\\""
       def expectedRuntimeInclude = '"\${RNGH_DIR}/shared/runtime"'
-      def replacementRuntimeInclude = '"\${shortGestureRuntimeSource}"'
+      def replacementRuntimeInclude = "\\\"\${shortGestureRuntimeSource}\\\""
+      def previousRuntimeGlob = '"\${shortGestureRuntimeSource}/*.cpp"'
+      def previousRuntimeInclude = '"\${shortGestureRuntimeSource}"'
       def jniContents = gestureJniCmakeLists.getText('UTF-8')
       if (jniContents.contains(expectedRuntimeGlob)) {
         jniContents = jniContents.replace(expectedRuntimeGlob, replacementRuntimeGlob)
+      } else if (jniContents.contains(previousRuntimeGlob)) {
+        jniContents = jniContents.replace(previousRuntimeGlob, replacementRuntimeGlob)
       } else if (!jniContents.contains(replacementRuntimeGlob)) {
         throw new GradleException("Unexpected Gesture Handler runtime source glob in \${gestureJniCmakeLists}")
       }
       if (jniContents.contains(expectedRuntimeInclude)) {
         jniContents = jniContents.replace(expectedRuntimeInclude, replacementRuntimeInclude)
+      } else if (jniContents.contains(previousRuntimeInclude)) {
+        jniContents = jniContents.replace(previousRuntimeInclude, replacementRuntimeInclude)
       } else if (!jniContents.contains(replacementRuntimeInclude)) {
         throw new GradleException("Unexpected Gesture Handler runtime include directory in \${gestureJniCmakeLists}")
       }
