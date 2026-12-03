@@ -27,6 +27,9 @@ One row per file under docs/: path, owner agent, purpose, status.
 | docs/tuning-log.md | 04-native-attendance | Device tuning rounds | active |
 | docs/web-spec.md | 07-web-builder | Web app specification | active |
 | docs/workflow-section-for-howtoai.md | 00-orchestrator | Howtoai workflow section | active |
+| docs/project-plan-update-2026-12-01.md | owner | Owner-approved attendance policy, settings and flow updates | active |
+| docs/project-plan-update-2026-12-02.md | owner | Owner decision update for service ports and backend priority | active |
+| docs/windows-android-expo-build-troubleshooting.md | 00-orchestrator | Windows Expo Android SDK and CMake/Ninja troubleshooting for device builds | active |
 | docs/evidence/G1/campus-backend-files.txt | 01-documenter | G1 campus-backend file inventory | active |
 | docs/evidence/G1/index-check.txt | 01-documenter | G1 index existence check | active |
 | docs/evidence/G1/schema-file-count.txt | 01-documenter | G1 schema count evidence | active |
@@ -37,3 +40,36 @@ One row per file under docs/: path, owner agent, purpose, status.
 | docs/project-documentation/gap-analysis.md | 01-documenter | Plan-to-schema gap analysis | active |
 | docs/project-documentation/plan-digest.md | 01-documenter | Project plan digest | active |
 | docs/project-documentation/snippet-patterns.md | 01-documenter | Snippet pattern and defect guidance | active |
+| docs/evidence/G1/backend-env-names.txt | 01-documenter | G1 backend environment variable names (values omitted) | active |
+| docs/evidence/G2/admin-tsc.log | 05-admin-app-builder | Admin app TypeScript check evidence | active |
+| docs/evidence/G2/admin-tsc-2026-12-02.log | 05-admin-app-builder | Admin app TypeScript check evidence (2026-12-02) | active |
+| docs/evidence/G2/backend-build-20261130-prior.log | 02-backend-builder | Historical backend build attempt | historical |
+| docs/evidence/G2/backend-build-20261201-0108-prior.log | 02-backend-builder | Historical backend build attempt | historical |
+| docs/evidence/G2/backend-build-20261201-0110-prior.log | 02-backend-builder | Historical backend build attempt | historical |
+| docs/evidence/G2/backend-build-20261201-0115-prior.log | 02-backend-builder | Historical backend build attempt | historical |
+| docs/evidence/G2/sockets-check.log | 03-sockets-builder | Socket server syntax check evidence | active |
+| docs/evidence/G2/student-tsc.log | 06-student-app-builder | Student app TypeScript check evidence | active |
+| docs/evidence/G2/web-build.log | 07-web-builder | Web baseline build evidence | active |
+| docs/evidence/G3/admin-device.txt | 05-admin-app-builder | Android device identification evidence | active |
+| docs/evidence/G3/admin-front-screen.png | 05-admin-app-builder | Admin app physical-device screen evidence | active |
+| docs/evidence/G3/admin-gesture-handler-path-fix.txt | 05-admin-app-builder | Android build path fix evidence | active |
+| docs/evidence/G3/admin-native-plugin-config.log | 05-admin-app-builder | Android native plugin configuration evidence | active |
+| docs/evidence/G3/admin-install-short-root.log | 05-admin-app-builder | Android app install verification after short-root build | active |
+| docs/evidence/G3/admin-run-android-pathfix-reanimated.txt | 05-admin-app-builder | Android build retry output | active |
+| docs/evidence/G3/admin-run-android-pathfix.log | 05-admin-app-builder | Android build retry output | active |
+| docs/evidence/G3/admin-run-android-app-pathfix.log | 05-admin-app-builder | Android build output after app-level path fix | active |
+| docs/evidence/G3/admin-run-android-gesture-objectpath.log | 05-admin-app-builder | Android build output for Gesture Handler object-path fix | active |
+| docs/evidence/G3/admin-run-android-gesture-staged.log | 05-admin-app-builder | Android build output for staged Gesture Handler source | active |
+| docs/evidence/G3/admin-run-android-short-root.log | 05-admin-app-builder | Android build output using short repository-root paths | active |
+| docs/evidence/G3/admin-run-android-reconnected.log | 05-admin-app-builder | Android device build/install attempt output | active |
+| docs/evidence/G3/admin-run-android-shortpath.log | 05-admin-app-builder | Android short-path build attempt output | active |
+| docs/evidence/G3/admin-run-android-standing.log | 05-admin-app-builder | Android build attempt output | active |
+| docs/evidence/G3/admin-run-android.log | 05-admin-app-builder | Android build/install attempt output | active |
+| docs/evidence/G3/admin-windows-path-fix.log | 05-admin-app-builder | Android Windows build path fix evidence | active |
+| docs/evidence/G3/backend-start.endpoint.json | 02-backend-builder | Backend endpoint response evidence | active |
+| docs/evidence/G3/backend-start.log | 02-backend-builder | Backend start verification evidence | active |
+| docs/evidence/G3/backend-start.response-headers.txt | 02-backend-builder | Backend endpoint response headers | active |
+| docs/evidence/G3/backend-start.stderr.log | 02-backend-builder | Backend start stderr log | active |
+| docs/evidence/G3/backend-start.stdout.log | 02-backend-builder | Backend start stdout log | active |
+| docs/evidence/G3/sockets-health.json | 03-sockets-builder | Socket health endpoint evidence | active |
+| docs/evidence/G3/web-home.png | 07-web-builder | Web baseline home page screenshot | active |

@@ -397,7 +397,6 @@ appending requests or responses.
 ## Assumptions made by the generator
 - DEC-008: Both Expo apps use a development build (expo-dev-client), not Expo Go, because BLE advertising, ML Kit and TFLite need native code. Native code lives in local Expo modules inside each app (pattern of expo-draw-over).
 - DEC-009: The snippets come from the owner own products (bidz4u, Okrarides). They are inspiration to adapt, not third-party material, so the clean-room rule is not used. Known defects in them must not be copied (context section 11).
-- DEC-010: Real-device gates are verified on Android first; iPhone second. Ports follow the snippets: Strapi 1343, main-socket 3005, device-socket 3008, Next 3000.
 - DEC-011: Strapi major version is assumed to be 5 (snippets use the documents API). The documenter confirms it from campus-backend package.json and records the real version.
 Safe defaults for machine limits are used until you tell the agents otherwise or they read the howtoai file.
 Roles and numbers marked "generator assumption" are proposals, not facts.

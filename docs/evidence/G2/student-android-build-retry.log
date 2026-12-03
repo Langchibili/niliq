@@ -1,0 +1,6 @@
+Command: gradlew.bat app:assembleDebug -x lint -x test --configure-on-demand --build-cache --no-parallel --max-workers=1 -PreactNativeDevServerPort=8081 -PreactNativeArchitectures=arm64-v8a | Exit code: 1
+Gradle reported BUILD FAILED in 8m 42s; no APK was produced.
+The Worklets path fix passed its CMake task; the next task failed: :react-native-reanimated:buildCMakeDebug[arm64-v8a][reanimated].
+ninja: error: mkdir(CMakeFiles/reanimated.dir/C_/Users/langson/Desktop/Projects/niliq/niliqstudent/node_modules/react-native-reanimated/Common/cpp/reanimated): No such file or directory
+CMake executable: C:\Users\langson\AppData\Local\Android\Sdk\cmake\3.22.1\bin\ninja.exe.
+Evidence source: Gradle build output captured by the PowerShell build command (saved temporary output inspected at failure).

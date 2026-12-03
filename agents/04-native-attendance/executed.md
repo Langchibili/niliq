@@ -17,3 +17,16 @@ DONE: Read HOWTOAI, root context, native-attendance context, tasks, executed, re
 EVIDENCE: G2 is `not run` in C:\Users\langson\Desktop\Projects\niliq\docs\status.md; required gate for NAT-01 is G2.
 FILES CHANGED: C:\Users\langson\Desktop\Projects\niliq\agents\04-native-attendance\executed.md
 
+### NAT-SCOPE-REFRESH | 2026-12-02 | STATUS: DONE
+ASKED: Re-read updated section 11b and regenerated native-attendance tasks.md; reconcile changed/new tasks and execute only work whose gate is PASS.
+DONE: Re-read HOWTOAI and root context, native-attendance context, tasks, gate status, decisions, needs-human, heavy-jobs, native-spikes, tuning-log, protocol, requested and response. Re-read section 11b and the December 1 project plan update. Answered REQ-00-WORKFLOW-REFRESH-04 in response.md.
+
+Reconciled role changes:
+- NAT-02 is expanded for Expo SDK 58 face-library compatibility, 85 percent false-accept/false-reject measurement, int8/float comparison, low-light and glasses.
+- NAT-05 now requires an effective threshold with an 85 percent floor.
+- NAT-06 now explicitly caches no roster; only the own encrypted face template is stored locally.
+- NAT-08 is new for online-only guest vector download, local match, signed sync and memory wipe.
+- NAT-01, NAT-02 and NAT-03 remain G2-gated; NAT-04 and NAT-05 are G4-gated; NAT-06 is G5-gated; NAT-07 and NAT-08 are G6-gated.
+EVIDENCE: Not run: no implementation or heavy build was started because G2, G4, G5 and G6 are all not run. C:\Users\langson\Desktop\Projects\niliq\docs\status.md and C:\Users\langson\Desktop\Projects\niliq\agents\04-native-attendance\tasks.md; response entry RES-REQ-00-WORKFLOW-REFRESH-04.
+FILES CHANGED: C:\Users\langson\Desktop\Projects\niliq\agents\04-native-attendance\response.md; C:\Users\langson\Desktop\Projects\niliq\agents\04-native-attendance\executed.md
+

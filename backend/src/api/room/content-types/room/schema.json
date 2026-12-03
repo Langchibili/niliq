@@ -16,7 +16,8 @@
       "required": true
     },
     "roomGeofence": {
-      "type": "json"
+      "type": "json",
+      "required": true
     },
     "roomGeofenceSource": {
       "type": "enumeration",
@@ -29,7 +30,13 @@
       "type": "relation",
       "relation": "manyToOne",
       "target": "api::building.building",
+      "required": true,
       "inversedBy": "buildingRooms"
+    },
+    "roomCreatedBy": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::staff-member.staff-member"
     },
     "roomBoundBy": {
       "type": "relation",

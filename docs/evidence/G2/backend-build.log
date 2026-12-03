@@ -4,16 +4,16 @@
 > strapi build
 
 npm.cmd : - Compiling TS
-At line:2 char:457
+At line:2 char:242
 + ... n (Join-Path $project 'backend'); & npm.cmd run build *> $raw; $exitC ...
 +                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (- Compiling TS:String) [], RemoteException
     + FullyQualifiedErrorId : NativeCommandError
  
-√ Compiling TS (9281ms)
+√ Compiling TS (5683ms)
 - Building build context
 
-√ Building build context (1496ms)
+√ Building build context (25129ms)
 - Building admin panel
 
-√ Building admin panel (104918ms)
+√ Building admin panel (475194ms)

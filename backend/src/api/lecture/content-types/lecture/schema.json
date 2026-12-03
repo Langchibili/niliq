@@ -46,28 +46,33 @@
       "type": "relation",
       "relation": "manyToOne",
       "target": "api::course.course",
+      "required": true,
       "inversedBy": "courseLectures"
     },
     "lectureLecturer": {
       "type": "relation",
       "relation": "manyToOne",
       "target": "api::staff-member.staff-member",
+      "required": true,
       "inversedBy": "staffMemberLectures"
     },
     "lectureRoom": {
       "type": "relation",
       "relation": "manyToOne",
-      "target": "api::room.room"
+      "target": "api::room.room",
+      "required": true
     },
     "lectureBuilding": {
       "type": "relation",
       "relation": "manyToOne",
-      "target": "api::building.building"
+      "target": "api::building.building",
+      "required": true
     },
     "lectureBranch": {
       "type": "relation",
       "relation": "manyToOne",
-      "target": "api::branch.branch"
+      "target": "api::branch.branch",
+      "required": true
     },
     "lectureAttendanceRecords": {
       "type": "relation",

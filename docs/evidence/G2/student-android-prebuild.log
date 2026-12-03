@@ -1,0 +1,9 @@
+﻿Command: node --check plugins/with-windows-native-build-paths.js; npx expo prebuild --no-install --platform android | Exit code: 0
+- Clearing android
+âˆš Cleared android code
+- Creating native directory (./android)
+âˆš Created native directory
+- Updating package.json
+âˆš Updated package.json | no changes
+- Running prebuild
+âˆš Finished prebuild

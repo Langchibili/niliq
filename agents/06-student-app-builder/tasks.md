@@ -36,6 +36,7 @@ Done when:
 Needs gate: G5 Foundation verified
 Steps:
 1. Student ID plus email OTP; bind the account to this device with the binding id universityId-branchId-studentId and a device key pair (DEC-023, BKD-20).
+2. Read the API base URL from one config file: http://<PC LAN address>:1387/api on a phone, or localhost after adb reverse tcp:1387 tcp:1387 over USB (DEC-010).
 Done when:
 - A second phone is refused for normal check-in (screenshot).
 

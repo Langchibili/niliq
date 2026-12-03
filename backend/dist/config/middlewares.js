@@ -4,7 +4,19 @@ const config = [
     'strapi::logger',
     'strapi::errors',
     'strapi::security',
-    'strapi::cors',
+    {
+        name: 'strapi::cors',
+        config: {
+            origin: [
+                'http://localhost:3014',
+                'http://10.234.50.143:3014',
+                'http://172.29.80.1:3014',
+            ],
+            headers: '*',
+            methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'HEAD', 'OPTIONS'],
+            credentials: true,
+        },
+    },
     'strapi::poweredBy',
     'strapi::query',
     'strapi::body',

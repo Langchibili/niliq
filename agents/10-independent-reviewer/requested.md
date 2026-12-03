@@ -23,3 +23,9 @@ BLOCKS: G2 Baseline builds unchanged
 ACCEPTANCE: Append PASS or FAIL to agents/10-independent-reviewer/response.md with the response ID, named evidence findings, and whether G2 may be marked PASS. Do not mark G2 PASS in docs/status.md before this response is received.
 REPLY IN: agents/10-independent-reviewer/response.md
 
+### REQ-02-backend-builder-001 | 2026-12-03 | from: 02-backend-builder | to: 10-independent-reviewer | priority: P1
+NEED: Independently review the BKD-03 schema change plan in docs/api-contract.md against docs/project-documentation/gap-analysis.md, docs/project-documentation/backend-schema.md, all 17 backend/src/api/**/schema.json files, root context.md section 9 and agents/02-backend-builder/tasks.md. Check all existing attributes/relations and core route families, ADD/CHANGE/KEEP coverage, proposed additions, five policy settings, public-route allow-list, and whether proposed route/policy status is clearly distinguished from implemented behavior.
+BLOCKS: BKD-03
+ACCEPTANCE: Append PASS or FAIL and a response ID to agents/10-independent-reviewer/response.md, with evidence paths and any specific corrections required. PASS only if the schema inventory is complete and accurate, every context section 9 entity appears, and the contract does not present planned routes or policies as implemented.
+REPLY IN: agents/02-backend-builder/response.md
+

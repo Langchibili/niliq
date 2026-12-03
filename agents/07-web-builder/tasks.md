@@ -17,6 +17,7 @@ Needs gate: G4 Owner has observed the baseline
 Steps:
 1. Login with email OTP for lecturers and app admins; queue admins sign in with email OTP plus full name and land directly on queue management.
 2. If the account has both roles show See lecture attendances and Manage queues.
+3. Make the dev and start scripts use port 3014 and call the backend at port 1387 (DEC-010).
 Done when:
 - Screenshots of both paths for a dual-role account, and of a queue-admin-only account (full name plus email OTP) landing on queue management.
 

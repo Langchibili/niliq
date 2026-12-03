@@ -1,2 +1,2 @@
-STU-01 baseline and first-screen retry
-EXIT_CODE=0
+Command: npx tsc --noEmit | Exit code: 0
+Baseline and post-screen checks passed.

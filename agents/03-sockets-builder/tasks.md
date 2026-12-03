@@ -19,6 +19,7 @@ Needs gate: G4 Owner has observed the baseline
 Steps:
 1. Verify the Strapi JWT on connect and derive the user id from it.
 2. Replace the origin "*" and the broadcast pattern; one room per user, per course session and per queue.
+3. Allow browser origins http://localhost:3014 (frontend) and the PC LAN origin; call the backend at http://localhost:1387 (DEC-010); main-socket stays 3005 and device-socket-server 3008.
 Done when:
 - A test client without a token is refused; a client cannot receive another user event (test output saved).
 

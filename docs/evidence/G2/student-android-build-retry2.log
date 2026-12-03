@@ -1,0 +1,5 @@
+Command: gradlew.bat app:assembleDebug -x lint -x test --configure-on-demand --build-cache --no-parallel --max-workers=1 -PreactNativeDevServerPort=8081 -PreactNativeArchitectures=arm64-v8a | Exit code: 1
+Gradle reported BUILD FAILED in 12m 43s; no APK was produced.
+The Worklets and Reanimated library CMake builds passed. App CMake then failed in the Reanimated codegen object path.
+ninja: error: Stat(rnreanimated_autolinked_build/CMakeFiles/react_codegen_rnreanimated.dir/C_/Users/langson/Desktop/Projects/niliq/niliqstudent/node_modules/react-native-reanimated/android/build/generated/source/codegen/jni/react/renderer/components/rnreanimated/ComponentDescriptors.cpp.o): Filename longer than 260 characters
+Verified CMakeLists source: node_modules/react-native-reanimated/Common/NativeView/CMakeLists.txt line 5 sets CODEGEN_JNI_DIR to ${ANDROID_DIR}/build/generated/source/codegen/jni.

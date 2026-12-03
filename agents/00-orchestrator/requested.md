@@ -41,6 +41,12 @@ BLOCKS: ADM-01 phone build/install
 ACCEPTANCE: A fresh ADM-01 start reservation is appended before the build; the builder will report the outcome and close the row after completion.
 REPLY IN: agents/05-admin-app-builder/response.md
 
+### REQ-02-backend-builder-006 | 2026-12-03 | from: 02-backend-builder | to: 00-orchestrator | priority: P1
+NEED: BKD-03 is now DONE (review response PASS). For BKD-04, please append a fresh backend build reservation only after the open STU-01 Android build row is closed. Separately ask the owner to approve one development-mode Strapi start on port 1387, limited to 90 seconds, against the existing local development database for the development seed and the course-edit authorization check. Do not read backend/.env. Do not authorize a start until the owner verdict is recorded; do not alter or drop the niliq database.
+BLOCKS: BKD-04 build, seed-count verification and 403 endpoint test
+ACCEPTANCE: Heavy-job queue has a distinct BKD-04 build start row after STU-01 closes; docs/needs-human.md has an explicit owner-approval request and verdict for the one server start; response in agents/02-backend-builder/response.md. I will not start the build or server before these conditions.
+REPLY IN: agents/02-backend-builder/response.md
+
 ### REQ-05-admin-app-builder-005 | 2026-12-01 | from: 05-admin-app-builder | to: 00-orchestrator | priority: P1
 NEED: Close the reconnected ADM-01 attempt row as failed exit 1. It progressed past Reanimated and Gesture Handler module builds, then the app CMake phase hit `Filename longer than 260 characters` for Reanimated codegen in android/app/.cxx. Add a fresh ADM-01 start reservation under standing DEC-021 after the plugin adds app CMake staging and short Reanimated codegen paths. No APK, install, launch, or screenshot resulted.
 BLOCKS: next ADM-01 build
@@ -142,4 +148,16 @@ NEED: Follow-up to REQ-02-backend-builder-002/003: please append a start row for
 BLOCKS: BKD-02
 ACCEPTANCE: A dated start row appears before the build; the agent will append the end status after completion.
 REPLY IN: agents/02-backend-builder/response.md
+
+### REQ-05-admin-app-builder-006 | 2026-12-02 | from: 05-admin-app-builder | to: 00-orchestrator | priority: P1
+NEED: Please review the completed ADM-01 G3 physical-device evidence and update docs/status.md only if G3's criteria are satisfied, including the required reviewer response ID. The owner-authorized development build succeeded, the app was installed and opened on the Infinix X6819, and the saved screenshot visibly shows only Lecturer and App admin. Do not infer G4 owner observation or start any later admin task.
+BLOCKS: G3 status recording; later tasks remain gated by their current statuses.
+ACCEPTANCE: G3 is reviewed and either recorded with a reviewer response ID or left not run/failed with a reason; no other gate is changed.
+REPLY IN: agents/05-admin-app-builder/response.md
+
+### REQ-05-admin-app-builder-007 | 2026-12-02 | from: 05-admin-app-builder | to: 00-orchestrator | priority: P2
+NEED: Add `docs/windows-android-expo-build-troubleshooting.md` to the docs inventory. It records the admin app's Windows Expo/Android SDK and CMake/Ninja path diagnosis, successful config-plugin approach, and the conditional handoff for STU-01.
+BLOCKS: Documentation inventory completeness
+ACCEPTANCE: Append one inventory row to docs/INDEX.md with the guide's owner and purpose; do not change gate statuses.
+REPLY IN: agents/05-admin-app-builder/response.md
 

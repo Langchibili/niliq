@@ -10,6 +10,10 @@ EVIDENCE: path or output
 
 ---
 
+### RES-REQ-02-backend-builder-001 | 2026-12-03 | from: 10-independent-reviewer
+STATUS: DONE
+ANSWER: PASS. BKD-03 accurately inventories all 17 existing campus-backend content types and relations, covers the context section 9 entities and planned supporting entities, documents all five policy-setting defaults and meanings, and clearly separates core/proposed routes and unverified policies from implementation.
+EVIDENCE: docs/api-contract.md:19-154; docs/project-documentation/gap-analysis.md:1-28; docs/project-documentation/backend-schema.md:1-306; all 17 backend/src/api/**/schema.json files, including admn-setting, attendance-record, country, course, lecture, otp-code, queue, room, staff-member, student, and university; context.md sections 7, 9, and 11b; agents/02-backend-builder/tasks.md:28-34, 73-82, and 198-208. The contract's existing-attribute table matches the on-disk schemas and backend-schema inventory, including required/default/private flags and cardinalities; it lists all 17 core route families and marks custom routes as proposed/not implemented/verified. The public allow-list is limited to OTP request/verify, place detection, and health, with no planned public CRUD presented as implemented.
 ### RES-REQ-10-independent-reviewer-001 | 2026-11-30 | from: 10-independent-reviewer
 STATUS: DONE
 ANSWER: PASS. The G1 documentation set is complete for the requested review scope.

@@ -22,6 +22,7 @@ Run campus-backend unchanged first. Then evolve its schema and logic into the pl
 - The settings resolver pattern (FIELD_MAP, null falls through to the next level) to be generalised to 4 levels.
 - The user lifecycle pattern that auto-creates related records, to be made atomic.
 - The defects of context section 11.
+- Recommended work order for the backend (DEC-027): BKD-22, 03, 04, 05, 18, 28, 23, 24, 06, 07, 21, 20, 25, 26, 08, 09, 10, 11, 19, 12, 13, 14, 17, 15, 16, 27, 29. Finish a task and its tests before the next. Record each task in executed.md.
 
 ## Works with
 - Receives work from: 00-orchestrator, 04-native-attendance, 05, 06, 07 (API requests)
@@ -50,6 +51,7 @@ Run campus-backend unchanged first. Then evolve its schema and logic into the pl
 - MUST give every queue a required title and an optional requirements list; MUST return an empty list when none exist (DEC-016).
 - MUST NOT run a database write against anything but the local development database without owner approval.
 - MUST decide the required checks on the server from the effective settings, never from the client; MUST reject a face result below 85 percent; MUST NOT allow a threshold below 85 (DEC-019 to DEC-025).
+- MUST finish all backend work the apps depend on (lifecycle methods, custom controllers, services, routes, policies, bootstrap, cron) with tests; MUST NOT wait for G4 to G7 (DEC-027); MUST ask the owner in docs/needs-human.md before each server start, and MUST NOT read .env (variable names only).
 
 ### howtoai file (reference)
 The howtoai file is a REFERENCE and is not copied here. Read it directly: howtoai.md. It is the highest authority after the live owner instructions. Never copy credentials from it into any file.

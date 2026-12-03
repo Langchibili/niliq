@@ -101,3 +101,33 @@ DONE: Closed the previous ADM-01 retry as failed based on the builder's request 
 EVIDENCE: Owner instruction 2026-12-01; agents/05-admin-app-builder/requested.md REQ-05-admin-app-builder-002; process/port preflight result; docs/decisions.md DEC-021; docs/heavy-jobs.md ADM-01 retry close/new reservation and STU-01 queue; agents/05-admin-app-builder/response.md and agents/06-student-app-builder/response.md.
 FILES CHANGED: docs/decisions.md; docs/heavy-jobs.md; agents/05-admin-app-builder/response.md; agents/06-student-app-builder/response.md; agents/00-orchestrator/executed.md
 
+### ORC-01-WORKFLOW-UPDATE | 2026-12-01 | STATUS: DONE
+ASKED: Reconcile the 2026-12-01 project scope update across decisions, human items, task awareness and documentation index, preserving existing PASS gates.
+DONE: Updated DEC-003, DEC-017 and DEC-018 to the regenerated context and aligned DEC-019 through DEC-026 with the current policy decisions. Added a historical note because prior temporary build approvals had used DEC-019..021; their execution history remains in this append-only log and heavy-job queue. Marked NH-003 ANSWERED by DEC-022 and NH-011 ANSWERED by DEC-026; added NH-017 through NH-024. Appended targeted reread requests to agents 02, 04, 05, 06, 07, 08 and 09 for all changed/new tasks and G5-G8/G10. Added the project plan update and all 26 currently missing evidence files to docs/INDEX.md. Did not edit docs/status.md or any gate status.
+EVIDENCE: docs/project-plan-update-2026-12-01.md; refreshed context.md; refreshed tasks.md for 02, 04, 05, 06, 07, 08 and 09; docs/decisions.md DEC-003 and DEC-017..026; docs/needs-human.md NH-003, NH-011 and NH-017..024; reread requests in each named agent requested.md. Pre-update index comparison found 59 files, 33 entries, 26 missing, 0 extra; post-update comparison to be verified.
+FILES CHANGED: docs/decisions.md; docs/needs-human.md; docs/INDEX.md; docs/evidence/ORC-08-index-comparison.txt; agents/02-backend-builder/requested.md; agents/04-native-attendance/requested.md; agents/05-admin-app-builder/requested.md; agents/06-student-app-builder/requested.md; agents/07-web-builder/requested.md; agents/08-qa/requested.md; agents/09-security-reviewer/requested.md; agents/00-orchestrator/executed.md
+
+### ORC-08-WORKFLOW-UPDATE | 2026-12-01 | STATUS: DONE
+ASKED: Verify the refreshed docs index and preserve previously recorded PASS gate statuses.
+DONE: Compared the recursive docs inventory against docs/INDEX.md: 59 files, 59 index entries, 0 missing and 0 extra. Confirmed G0 and G1 remain PASS; G2-G13 retain their prior not run statuses. Updated NH-002 to remove stale references to reassigned DEC-019 and the superseded G2 build prerequisite, while retaining the unresolved iPhone/emulator details.
+EVIDENCE: PowerShell docs inventory comparison output: file_count=59, index_entries=59, missing_count=0, extra_count=0, INDEX_RESULT=PASS. docs/evidence/ORC-08-index-comparison.txt. docs/status.md checked unchanged.
+FILES CHANGED: docs/needs-human.md; agents/00-orchestrator/executed.md
+
+### ORC-09-PORTS-BACKEND-PRIORITY | 2026-12-02 | STATUS: DONE
+ASKED: Record the owner's updated port and backend-priority decisions, notify agents 02, 03, 05, 06 and 07 to reread regenerated context/tasks and use the ports consistently, and preserve PASS gates.
+DONE: Updated DEC-010 with backend 1387, frontend 3014, main-socket 3005 and device-socket-server 3008; added DEC-027 noting BKD-03..BKD-21 require only G1 and BKD-22..BKD-29 are new, with backend as top priority. Appended targeted reread/port requests to agents 02, 03, 05, 06 and 07; the agent 02 request explicitly prioritizes backend implementation. Added the 2026-12-02 update to the docs index.
+EVIDENCE: docs/project-plan-update-2026-12-02.md; context.md DEC-010 and DEC-027; agents/02-backend-builder/tasks.md BKD-22..BKD-29; docs/status.md checked unchanged (G0/G1 PASS, G2-G13 not run).
+FILES CHANGED: docs/decisions.md; docs/INDEX.md; agents/02-backend-builder/requested.md; agents/03-sockets-builder/requested.md; agents/05-admin-app-builder/requested.md; agents/06-student-app-builder/requested.md; agents/07-web-builder/requested.md; agents/00-orchestrator/executed.md
+
+### ORC-10-INDEX-VERIFY | 2026-12-02 | STATUS: DONE
+ASKED: Verify the docs index after adding the 2026-12-02 project-plan update.
+DONE: Compared the recursive docs inventory against docs/INDEX.md and refreshed the index comparison evidence.
+EVIDENCE: file_count=60, index_entries=60, missing_count=0, extra_count=0; docs/evidence/ORC-08-index-comparison.txt.
+FILES CHANGED: docs/evidence/ORC-08-index-comparison.txt; agents/00-orchestrator/executed.md
+
+### ORC-11-DOCS-INDEX-ANDROID-GUIDE | 2026-12-02 | STATUS: DONE
+ASKED: Add the Windows Android Expo build troubleshooting guide to the owner-managed docs index.
+DONE: Added docs/windows-android-expo-build-troubleshooting.md to docs/INDEX.md. The guide scopes its advice to matching SDK/path failures, requires G1 and a heavy-job reservation before STU-01, and is not authorization for a build. Also indexed seven newly present ADM-01 evidence files.
+EVIDENCE: Docs inventory comparison reports 68 files, 68 index entries, 0 missing and 0 extra; docs/evidence/ORC-08-index-comparison.txt. Agent 05's STU-01 pre-build instruction is recorded in agents/05-admin-app-builder/requested.md REQ-05-admin-app-builder-001.
+FILES CHANGED: docs/INDEX.md; docs/evidence/ORC-08-index-comparison.txt; agents/00-orchestrator/executed.md
+

@@ -1,0 +1,5 @@
+Command: gradlew.bat app:assembleDebug -x lint -x test --configure-on-demand --build-cache --no-parallel --max-workers=1 -PreactNativeDevServerPort=8081 -PreactNativeArchitectures=arm64-v8a | Exit code: 1
+Gradle reported BUILD FAILED in 15m 36s; no APK was produced.
+The build reached app CMake configuration and the student plugin failed fast because a prior attempt had already rewritten the Reanimated CMakeLists to the older app-local .b/rg path.
+Error: Unexpected Reanimated CODEGEN_JNI_DIR in node_modules/react-native-reanimated/Common/NativeView/CMakeLists.txt.
+The plugin will now recognize and replace the old student-local paths from earlier build attempts with isolated repository-level paths.

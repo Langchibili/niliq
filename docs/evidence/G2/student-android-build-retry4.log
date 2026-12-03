@@ -1,0 +1,5 @@
+Command: gradlew.bat app:assembleDebug -x lint -x test --configure-on-demand --build-cache --no-parallel --max-workers=1 -PreactNativeDevServerPort=8081 -PreactNativeArchitectures=arm64-v8a | Exit code: 1
+Gradle reported BUILD FAILED in 9m 4s; no APK was produced.
+The source staging path was shortened, but app CMake/Ninja still failed creating an object directory from the student-local .b/ghs source path.
+ninja: error: mkdir(rngesturehandler_codegen_autolinked_build/CMakeFiles/react_codegen_rngesturehandler_codegen.dir/C_/Users/langson/Desktop/Projects/niliq/niliqstudent/.b/ghs/react/renderer/components): No such file or directory
+The next attempt will use the repository-level .b staging root, already ignored by the repository.

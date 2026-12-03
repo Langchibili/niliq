@@ -1,0 +1,6 @@
+Command: gradlew.bat app:assembleDebug -x lint -x test --configure-on-demand --build-cache --no-parallel --max-workers=1 -PreactNativeDevServerPort=8081 -PreactNativeArchitectures=arm64-v8a | Exit code: 1
+Gradle reported BUILD FAILED in 16m 50s; no APK was produced.
+Failure task: :react-native-worklets:buildCMakeDebug[arm64-v8a][worklets].
+ninja: error: mkdir(CMakeFiles/worklets.dir/C_/Users/langson/Desktop/Projects/niliq/niliqstudent/node_modules/react-native-worklets/Common/cpp/worklets/AnimationFrameQueue): No such file or directory
+The first shell attempt also could not write Tee output because its relative log path was resolved under niliqstudent\android. The Gradle daemon log confirms the native build failure.
+Evidence source: C:\Users\langson\.gradle\daemon\9.4.1\daemon-29992.out.log, lines 7284-7319.

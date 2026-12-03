@@ -18,6 +18,7 @@ Needs gate: G4 Owner has observed the baseline
 Steps:
 1. Implement login for Lecturer and App admin; store the session in secure storage.
 2. Show clear errors for wrong or expired OTP.
+3. Read the API base URL from one config file: http://<PC LAN address>:1387/api on a phone, or localhost after adb reverse tcp:1387 tcp:1387 over USB (DEC-010).
 Done when:
 - Screenshots of success and of a wrong OTP; the stored session survives an app restart.
 

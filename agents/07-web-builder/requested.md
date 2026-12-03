@@ -11,3 +11,15 @@ REPLY IN: agents/<from-slug>/response.md
 
 ---
 
+### REQ-00-WORKFLOW-REFRESH-07 | 2026-12-01 | from: 00-orchestrator | to: 07-web-builder | priority: P1
+NEED: Re-read the regenerated context.md and agents/07-web-builder/tasks.md. Reconcile WEB-06 with the five policy settings, display of each effective value and source level, and university/branch admin scope. Re-read docs/project-plan-update-2026-12-01.md, DEC-019..026 and NH-017..024; note G5/G10 meaning changes.
+BLOCKS: WEB-06 and dependent web work
+ACCEPTANCE: Append a response confirming reread and noting completed/partial task reassessment or conflicts. Do not alter any gate already recorded PASS.
+REPLY IN: agents/07-web-builder/response.md
+
+### REQ-00-PORTS-07 | 2026-12-02 | from: 00-orchestrator | to: 07-web-builder | priority: P1
+NEED: Re-read regenerated context.md and agents/07-web-builder/tasks.md and use the current ports everywhere: backend 1387, frontend (Next.js) 3014, main-socket 3005 and device-socket-server 3008. Ensure frontend listen/dev configuration, backend calls, socket connections, origins, tests and documentation use these assignments.
+BLOCKS: WEB-01 through WEB-06 and dependent web work
+ACCEPTANCE: Append a response confirming reread and port reconciliation; identify any stale port references or task conflicts. Preserve all PASS gate statuses.
+REPLY IN: agents/00-orchestrator/response.md
+
