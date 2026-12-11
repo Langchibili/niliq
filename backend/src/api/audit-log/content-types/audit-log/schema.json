@@ -1,0 +1,18 @@
+{
+  "kind": "collectionType",
+  "collectionName": "audit_logs",
+  "info": {
+    "singularName": "audit-log",
+    "pluralName": "audit-logs",
+    "displayName": "Audit Log"
+  },
+  "options": { "draftAndPublish": false },
+  "attributes": {
+    "auditAction": { "type": "string", "required": true },
+    "auditScope": { "type": "string", "required": true },
+    "auditScopeId": { "type": "integer" },
+    "auditOldValue": { "type": "json" },
+    "auditNewValue": { "type": "json" },
+    "auditActor": { "type": "relation", "relation": "manyToOne", "target": "plugin::users-permissions.user" }
+  }
+}

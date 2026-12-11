@@ -1,0 +1,4 @@
+device register: user-101, device phone-test-1
+location:update: {"deviceId":"phone-test-1","userId":101,"latitude":-15.4,"longitude":28.3,"accuracyMeters":12}
+PASS: location reached only the verified user room
+PARTIAL: backend /api/devices/location route is not owned or present in this socket task; live persisted account query was not run

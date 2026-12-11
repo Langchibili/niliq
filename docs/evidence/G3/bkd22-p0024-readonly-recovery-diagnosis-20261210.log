@@ -1,0 +1,50 @@
+P-0024 BKD-22 read-only recovery diagnosis
+DATE: 2026-12-10
+Scope: read-only only. No package command, Node import, network, build, server, database, .env read, or file mutation was performed.
+
+Confirmed facts:
+- P-0018 began with lockfile SHA-256 9587517555A4F63D15F4B0DFBC1DE71CC080724F93AA6D456B555087EC34F0C9 and a 403/403 line diff from tracked HEAD.
+- P-0019 added direct @strapi/core 5.64.0 to backend/package.json and ran exactly one npm install. The install exited 0.
+- The post-install lockfile SHA-256 is 40852F13ABD95783A209738DDF356213539844573C26D6595CAE22C9D2912C3B.
+- Incremental baseline-to-current lockfile diff is 8965 insertions and 10316 removals (19281 lines), with a 1351-line decrease from 24522 to 23171 lines.
+- The current lockfile contains direct root dependencies for @strapi/core and has "node_modules/@strapi/core" at line 4084.
+- The installed get-dirs.mjs source is independently present as:
+  import lodash from 'lodash';
+  const { get } = lodash;
+- patch-package ran and printed "Applying patches..." followed by "@strapi/core@5.64.0 ?". It did not emit an explicit error in the P-0019 log, but the marker is ambiguous and no import check was performed.
+- The previous P-0013 install reported repeated "invalid or damaged lockfile" warnings and patch-package could not find the root package.
+- The baseline lockfile had nested node_modules/@strapi/strapi/node_modules/@strapi/core, with no direct root Core entry. The current lockfile has the root entry.
+- The current package.json retains patch-package dev dependency, postinstall script, and direct @strapi/core 5.64.0.
+
+Hypotheses, not confirmed:
+- The broad diff is consistent with npm re-resolving/reconciling an already-damaged or stale lockfile after adding the direct package, and re-resolution changed many transitive versions or nested entries.
+- The "?" marker may indicate an already-applied or ambiguous patch-package status, but the saved output alone cannot prove success or failure.
+- Other concurrent lockfile edits cannot be ruled out because no pre-P-0019 per-file content snapshot beyond the SHA/diff baseline existed.
+
+Diagnosis:
+- The root-package topology mismatch from P-0013 is directly repaired in the current manifest/lockfile/install state; @strapi/core is now root-dependency aligned and get-dirs.mjs now contains the CJS-safe text.
+- The exact cause of the broad lockfile diff is not identified at source level by the saved evidence. It can be bounded to npm re-resolution against the pre-existing lock/manifests, but npm's damaged-lockfile warning origin and every changed transitive decision are not recorded.
+- A safe in-place edit/patch repair is therefore not supported: broad diff plus no successful import verification leaves recovery uncertain. Preserving the current lockfile and recreating from a clean, single install is the smallest evidence-based recovery proposal.
+
+Smallest authorized recovery path, not authorized now:
+1. Fresh orchestrator preflight and single heavy-job reservation.
+2. Preserve evidence copies and SHA-256 for backend/package-lock.json and backend/package.json.
+3. Delete only backend/package-lock.json.
+4. Run exactly one serialized npm install; do not add or change manifests.
+5. Verify install exit, clear patch-package application output, root lock entry, installed get-dirs source, and Strapi module import.
+6. Stop on lock recreation, install, patch, or import failure; no retry or repair.
+
+Reservation/status:
+- P-0018 is closed incomplete/blocked.
+- P-0023/NH-027/DEC-036 authorize the recovery only after this read-only diagnosis and with fresh preflight/reservation.
+- No recovery reservation is open and no recovery has been started.
+
+Evidence paths:
+- docs/evidence/G3/bkd22-p0018-preinstall-baseline-20261209.log
+- docs/evidence/G3/bkd22-p0018-package-lock-baseline-20261209.json
+- docs/evidence/G3/bkd22-p0018-npm-install-20261209.log
+- docs/evidence/G3/bkd22-p0018-incremental-assessment-20261209.log
+- docs/evidence/G3/bkd22-patch-package-restore-20261208.log
+- backend/package.json
+- backend/package-lock.json
+- backend/patches/@strapi+core+5.64.0.patch

@@ -23,3 +23,9 @@ BLOCKS: WEB-01 through WEB-06 and dependent web work
 ACCEPTANCE: Append a response confirming reread and port reconciliation; identify any stale port references or task conflicts. Preserve all PASS gate statuses.
 REPLY IN: agents/00-orchestrator/response.md
 
+### REQ-00-OWNER-ORDERED-WEB-BUILD-07 | 2026-12-05 | from: 00-orchestrator | to: 07-web-builder | priority: P1
+NEED: Hold the Next.js build until phone-screen jobs 06 and 05 have both completed and their heavy-job rows are closed. The owner ordered jobs as 06 screen, 05 screen, 07 Next build, then 02 Strapi start. Do not run a build or start a server yet; a distinct 07 reservation will be added after the two phone-screen jobs complete.
+BLOCKS: WEB-01 build evidence; subsequent ordered Strapi verification
+ACCEPTANCE: Wait for explicit queue reservation before running `npm run build`; save command and exit evidence and close the row.
+REPLY IN: agents/00-orchestrator/response.md
+

@@ -1,0 +1,1 @@
+COMMAND: git -C niliq diff --check -- LeadAgentDocs agents/00-orchestrator/requested.md | EXIT: 0 | DATE: 2026-12-10T00:19:29+02:00 LEDGER_CHECK_RESULT: PASS TARGETS: LeadAgentDocs/STATE-SNAPSHOT.md; LeadAgentDocs/NEXT-PROMPTS.md; LeadAgentDocs/VERIFICATION-LOG.md; LeadAgentDocs/PROMPT-HISTORY.md; agents/00-orchestrator/requested.md

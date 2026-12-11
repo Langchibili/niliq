@@ -1,0 +1,31 @@
+Date: 2026-12-05T02:35:38+02:00
+Reserved heavy job: STU-01 physical first-screen resume (docs/heavy-jobs.md, start 2026-12-05T02:24:43+02:00)
+
+Command:
+adb devices -l
+
+Output:
+List of devices attached
+
+Retry:
+adb start-server
+adb devices -l
+
+Output:
+List of devices attached
+
+Retry:
+adb reconnect
+adb devices -l
+
+Output:
+no devices/emulators found
+List of devices attached
+
+Windows USB enumeration:
+Device: Infinix X6819
+Instance ID: USB\VID_0E8D&PID_201C\082642524E105550
+Device status: OK (CM_PROB_NONE)
+Bound driver: WinUSB
+
+Result: The phone is visible to Windows USB Plug and Play but is not enumerated by ADB. No shell, install, launch, or screenshot could be performed. No Metro server was started.

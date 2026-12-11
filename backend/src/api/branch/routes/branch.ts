@@ -1,3 +1,12 @@
 import { factories } from '@strapi/strapi';
+import { coreRoutePolicies } from '../../../utils/core-route-policies';
 
-export default factories.createCoreRouter('api::branch.branch');
+export default factories.createCoreRouter('api::branch.branch', {
+  config: coreRoutePolicies({
+    find: ['appAdmin'],
+    findOne: ['appAdmin'],
+    create: ['appAdmin'],
+    update: ['appAdmin'],
+    delete: ['appAdmin'],
+  }),
+});

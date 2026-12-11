@@ -1,0 +1,131 @@
+﻿COMMAND: npm.cmd run test:geometry
+
+> backend@0.1.0 test:geometry
+> node --test --experimental-strip-types tests/geometry.test.ts
+
+(node:28332) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/langson/Desktop/Projects/niliq/backend/tests/geometry.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\langson\Desktop\Projects\niliq\backend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ accepts a closed, bounded room polygon (3.4681ms)
+✔ rejects open, degenerate and self-intersecting polygons (0.5306ms)
+✔ rejects invalid coordinates and boundaries over 20 kilometres (0.5455ms)
+✔ point-in-polygon includes boundaries and only the configured outside margin (3.4785ms)
+✔ point-in-polygon excludes holes and rejects malformed geometry (0.6969ms)
+✔ five known fixture coordinates cover a shared site, boundary, margin, and outside points (1.0735ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 512.613
+EXIT_CODE: 0
+COMMAND: npm.cmd run test:places
+
+> backend@0.1.0 test:places
+> node --test --experimental-strip-types tests/places-controller.test.ts
+
+(node:1124) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/langson/Desktop/Projects/niliq/backend/tests/places-controller.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\langson\Desktop\Projects\niliq\backend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ detect validates WGS84 query coordinates and returns all service matches (8.0169ms)
+✔ in-bounds endpoint validates country and caps page size (0.9911ms)
+✔ search rejects blank queries and forwards bounded pagination (1.2642ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 649.954
+EXIT_CODE: 0
+COMMAND: npm.cmd run test:settings
+
+> backend@0.1.0 test:settings
+> node --test --experimental-strip-types tests/settings-resolver.test.ts
+
+(node:56332) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/langson/Desktop/Projects/niliq/backend/tests/settings-resolver.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\langson\Desktop\Projects\niliq\backend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ platform defaults apply when no scoped rows exist (2.4601ms)
+✔ country values override platform (4.0664ms)
+✔ university values override country (3.3129ms)
+✔ branch values override university (0.6458ms)
+✔ null falls through to the next level (0.7479ms)
+✔ false and zero are retained (0.4855ms)
+✔ unknown branch falls back to university, country or platform (0.4789ms)
+✔ missing country falls back to platform (0.475ms)
+✔ all three without-settings resolve through the correct level (0.6397ms)
+✔ face threshold rejects 84 and accepts 85 (0.7219ms)
+✔ face threshold rejects nonnumeric values (0.4444ms)
+✔ geofence margin is limited to 50-100 metres (0.4362ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 449.0683
+EXIT_CODE: 0
+COMMAND: npm.cmd run test:policies
+
+> backend@0.1.0 test:policies
+> node --test --experimental-strip-types tests/auth-policy.test.ts
+
+(node:5492) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/langson/Desktop/Projects/niliq/backend/tests/auth-policy.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\langson\Desktop\Projects\niliq\backend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 401-style denial: no user has no role (2.2667ms)
+✔ 403-style denial: wrong role is denied (0.2955ms)
+✔ empty role policy is deny-by-default (0.2317ms)
+✔ core CRUD policies require authentication and an explicit role for every action (1.8548ms)
+✔ not-revoked requires a token version matching the current user version (0.9379ms)
+✔ public OTP policy only permits allow-listed POST routes (0.3203ms)
+✔ public place detection policy only permits its exact GET endpoint (0.3557ms)
+✔ owns-record scopes collection filters and checks single-record ownership (3.2442ms)
+✔ device-signed accepts the bound key and rejects a different key or changed body (9.7593ms)
+✔ branch admin is scoped only to its branch (0.5618ms)
+✔ university admin is scoped only to its university (0.4752ms)
+✔ app admin scope is accepted anywhere (0.2374ms)
+✔ private fields are removed recursively (0.3466ms)
+✔ OTP place routes are rate limited after ten requests (1.4342ms)
+✔ sign-in aliases are also rate limited (3.0487ms)
+✔ public place detection is rate limited after ten requests (0.8717ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 524.3657
+EXIT_CODE: 0
+COMMAND: npm.cmd run test:route-inventory
+
+> backend@0.1.0 test:route-inventory
+> node --test --experimental-strip-types tests/route-inventory.test.ts
+
+(node:31268) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/langson/Desktop/Projects/niliq/backend/tests/route-inventory.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\langson\Desktop\Projects\niliq\backend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ every core CRUD route family is listed in the API contract (68.0638ms)
+✔ every custom route is documented and has an explicit policy (26.7685ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 618.7999
+EXIT_CODE: 0
+COMMAND: npx.cmd tsc --noEmit
+EXIT_CODE: 0

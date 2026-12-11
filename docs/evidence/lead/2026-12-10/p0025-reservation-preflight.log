@@ -1,0 +1,8 @@
+COMMAND: netstat -ano; inspect NILIQ node/npm/npx processes; inspect docs/heavy-jobs.md for active rows | EXIT: 0 | DATE: 2026-12-10T01:45:20+02:00
+PORT 1387 FREE
+PORT 3014 FREE
+PORT 3005 FREE
+PORT 3008 FREE
+PORT 8081 FREE
+NILIQ_PROCESS none
+HEAVY_JOB_ROWS: all existing rows have populated end state; no P-0025 recovery reservation exists

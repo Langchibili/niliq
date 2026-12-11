@@ -1,0 +1,9 @@
+COMMAND: git -C C:\Users\langson\Desktop\Projects\niliq status --short -- backend/package.json backend/package-lock.json backend/patches; git diff --stat -- backend/package.json backend/package-lock.json | EXIT: 0 | DATE: 2026-12-09T03:12:30+02:00
+--- targeted status ---
+ M backend/package-lock.json
+ M backend/package.json
+?? backend/patches/
+--- tracked diff stat ---
+ backend/package-lock.json | 806 +++++++++++++++++++++++-----------------------
+ backend/package.json      |  30 ++
+ 2 files changed, 433 insertions(+), 403 deletions(-)

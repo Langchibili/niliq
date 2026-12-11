@@ -1,0 +1,25 @@
+
+> backend@0.1.0 test:bootstrap-cron
+> node --experimental-strip-types --import ./tests/attendance-record-register-loader.mjs --test tests/bootstrap-cron.test.ts
+
+? bootstrap defaults and domain roles are idempotent and do not grant permissions (30.4548ms)
+? development seed is invoked only for development bootstrap (2.1856ms)
+? expired OTP cleanup deletes rows at or before the current time (3.0926ms)
+? stale enrollment cleanup is safe when the enrollment type is not installed (1.4775ms)
+? stale enrollment cleanup deletes only expired pending records (1.1722ms)
+? auto-close uses the session-snapshotted maximum duration (2.3702ms)
+? cron jobs log errors and release the overlap guard for the next run (2.7853ms)
+? cron overlap is skipped while the previous run is still active (0.6089ms)
+(node:47920) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/langson/Desktop/Projects/niliq/backend/tests/bootstrap-cron.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\langson\Desktop\Projects\niliq\backend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+? tests 8
+? suites 0
+? pass 8
+? fail 0
+? cancelled 0
+? skipped 0
+? todo 0
+? duration_ms 1351.3917
+exit=0

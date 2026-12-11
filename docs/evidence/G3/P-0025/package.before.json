@@ -1,0 +1,73 @@
+{
+  "name": "backend",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A Strapi application",
+  "scripts": {
+    "build": "strapi build",
+    "console": "strapi console",
+    "deploy": "strapi deploy",
+    "dev": "strapi develop",
+    "develop": "strapi develop",
+    "postinstall": "patch-package",
+    "start": "strapi start",
+    "strapi": "strapi",
+    "test:settings": "node --test --experimental-strip-types tests/settings-resolver.test.ts",
+    "test:admn-setting": "node --experimental-strip-types --import ./tests/attendance-record-register-loader.mjs --test tests/admn-setting-controller.test.ts",
+    "test:course-controller": "node --experimental-strip-types --import ./tests/attendance-record-register-loader.mjs --test tests/course-controller.test.ts",
+    "test:socket-event-bridge": "node --test --experimental-strip-types tests/socket-event-bridge.test.ts",
+    "test:policies": "node --test --experimental-strip-types tests/auth-policy.test.ts",
+    "test:user-lifecycle": "node --test --experimental-strip-types tests/user-lifecycle.test.ts",
+    "test:otp-auth": "node --experimental-strip-types --import ./tests/attendance-record-register-loader.mjs --test tests/otp-auth.test.ts",
+    "test:strictness": "node --test --experimental-strip-types tests/strictness-rebind.test.ts",
+    "test:route-inventory": "node --test --experimental-strip-types tests/route-inventory.test.ts",
+    "test:domain-controller-auth": "node --test --experimental-strip-types tests/domain-controller-auth.test.ts",
+    "test:staff-member-link": "node --experimental-strip-types --import ./tests/attendance-record-register-loader.mjs --test tests/staff-member-link.test.ts",
+    "test:geometry": "node --test --experimental-strip-types tests/geometry.test.ts",
+    "test:places": "node --test --experimental-strip-types tests/places-controller.test.ts",
+    "test:places-service": "node --experimental-strip-types --import ./tests/attendance-record-register-loader.mjs --test tests/places-service.test.ts",
+    "test:bluetooth-token": "node --test --experimental-strip-types tests/bluetooth-token.test.ts",
+    "test:attendance-session": "node --experimental-strip-types --import ./tests/attendance-record-register-loader.mjs --test tests/attendance-session-service.test.ts",
+    "test:checkin-policy": "node --test --experimental-strip-types tests/checkin-policy.test.ts",
+    "test:checkin-service": "node --experimental-strip-types --import ./tests/attendance-record-register-loader.mjs --test tests/attendance-record-service.test.mjs",
+    "test:record-status": "node --test --experimental-strip-types tests/attendance-record-status.test.ts",
+    "test:records": "node --experimental-strip-types --import ./tests/attendance-record-register-loader.mjs --test tests/records-service.test.mjs",
+    "test:enrollment-security": "node --test --experimental-strip-types tests/enrollment-security.test.ts",
+    "test:enrollment": "node --experimental-strip-types --import ./tests/attendance-record-register-loader.mjs --test tests/enrollment.test.ts",
+    "test:messaging": "node --test --experimental-strip-types tests/messaging.test.ts",
+    "test:queue-requirements": "node --test --experimental-strip-types tests/queue-requirements.test.ts",
+    "test:queue-no-show": "node --experimental-strip-types --import ./tests/attendance-record-register-loader.mjs --test tests/queue-no-show.test.ts",
+    "test:queue-entry": "node --experimental-strip-types --import ./tests/attendance-record-register-loader.mjs --test tests/queue-entry-service.test.ts",
+    "test:student-retention": "node --experimental-strip-types --import ./tests/attendance-record-register-loader.mjs --test tests/student-retention.test.ts",
+    "test:bootstrap-cron": "node --experimental-strip-types --import ./tests/attendance-record-register-loader.mjs --test tests/bootstrap-cron.test.ts",
+    "upgrade": "npx @strapi/upgrade latest",
+    "upgrade:dry": "npx @strapi/upgrade latest --dry"
+  },
+  "dependencies": {
+    "@strapi/core": "5.64.0",
+    "@strapi/database": "5.64.0",
+    "@strapi/plugin-cloud": "5.64.0",
+    "@strapi/plugin-users-permissions": "5.64.0",
+    "@strapi/strapi": "5.64.0",
+    "mysql2": "3.20.0",
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0",
+    "react-router-dom": "^6.30.3",
+    "styled-components": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "patch-package": "^8.0.0",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22.0.0 <=26.x.x",
+    "npm": ">=6.0.0"
+  },
+  "strapi": {
+    "uuid": "d87370b1-1b60-4032-8b0b-295a59ca1343",
+    "installId": "e1c8306aa2a3f6cfea0deee3a8b383bc5b7f5d919e8927c62b99afbe90798c5a"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-12-06T02:00:09.8594897+02:00",
+  "pid": 12764,
+  "mode": "production",
+  "url": "http://127.0.0.1:1387/_health",
+  "listenerDetectedBeforeProbe": false,
+  "curlExitCode": 7,
+  "httpStatus": null,
+  "output": "curl: (7) Failed to connect to 127.0.0.1 port 1387 after 2078 ms: Could not connect to server",
+  "stdoutLog": "docs/evidence/G3/backend-start-20261206.stdout.log",
+  "stderrLog": "docs/evidence/G3/backend-start-20261206.stderr.log",
+  "note": "The process was stopped by its owner after the failed probe; no retry was performed."
+}

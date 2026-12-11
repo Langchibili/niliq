@@ -71,3 +71,75 @@ DONE: Added a reusable guide that records the error progression, SDK environment
 EVIDENCE: `docs/windows-android-expo-build-troubleshooting.md`; student handoff REQ-05-admin-app-builder-001 in `agents/06-student-app-builder/requested.md`; docs index request REQ-05-admin-app-builder-007 in `agents/00-orchestrator/requested.md`; successful admin evidence `docs/evidence/G3/admin-run-android-short-root.log` and `docs/evidence/G3/admin-front-screen.png`.
 FILES CHANGED: docs/windows-android-expo-build-troubleshooting.md, agents/06-student-app-builder/requested.md, agents/00-orchestrator/requested.md, agents/05-admin-app-builder/executed.md
 
+### STU-01-PHONE-SCREEN-HANDOFF | 2026-12-04 | STATUS: BLOCKED
+ASKED: Resume the owner-requested student phone install/launch/screenshot step after interruption.
+DONE: The student APK installation and app launch were already reported successful in the prior session; Android logs showed `Running "main"`, but the physical display remained at the lock screen. Stopped only the Metro process started for this task after the display could not be unlocked. Did not bypass the phone lock or capture/claim a screenshot. A new `adb devices -l` check remained running for over 30 seconds without printing output; stopped that client command and do not infer that the phone is disconnected. Port 8081 has no listener. App screenshot evidence remains pending owner unlock.
+EVIDENCE: Prior student APK/install and device details are in `docs/evidence/G2/student-android-build-retry9.log` and the preceding session record; Metro output is in `docs/evidence/G3/student-metro-2026-12-04.log`; current port check found no listener on 8081; `adb devices -l` produced no output before timeout.
+FILES CHANGED: agents/05-admin-app-builder/executed.md, agents/06-student-app-builder/requested.md, agents/00-orchestrator/requested.md
+
+### STU-01-PHONE-SCREEN-OWNER-RETRY-VERIFY | 2026-12-05 | STATUS: DONE
+ASKED: After the owner reported the phone unlocked and connected, verify the reserved student phone task: run `adb devices -l`, ensure the installed app is launched, and confirm the first-screen screenshot and device model/Android version; ensure the heavy-job row is closed.
+DONE: The STU-01 builder had already completed the reserved physical-screen retry and closed its heavy-job row. Independently reran `adb devices -l`; it listed serial `082642524E105550` as `device`. Verified the installed package path and device properties (Infinix X6819, Android 12, API 31), and confirmed `com.langson.niliqstudent/.MainActivity` is resumed. Opened and visually checked the saved screenshot; its metadata records device and OS details and the launch/bundle evidence. Confirmed port 8081 has no listener. No duplicate Metro session or additional heavy-job reservation was needed.
+EVIDENCE: `adb devices -l` output listed `082642524E105550 device product:X6819-OP model:Infinix_X6819`; `getprop` returned `Infinix X6819`, `12`, `31`; `pm path com.langson.niliqstudent` returned the installed base.apk path; `dumpsys activity activities` showed resumed `com.langson.niliqstudent/.MainActivity`; screenshot `docs/evidence/G3/student-first-screen.png` visually checked; metadata and capture/launch details in `docs/evidence/G3/student-first-screen.txt`; captured screenshot SHA256 `D90A486F1EB8742210410E7E9E958F4B1A2E9BDD3768C7CC946FC01AAB4652CD`; closed heavy-job row in `docs/heavy-jobs.md` at 2026-12-05T03:00:26+02:00; port 8081 has no listener.
+FILES CHANGED: agents/05-admin-app-builder/executed.md
+
+### ADM-01-OWNER-PHONE-RETRY | 2026-12-05 | STATUS: BLOCKED
+ASKED: Under owner authorization, reserve the physical-phone step, run `adb devices -l`, install and launch niliqadmin, capture `docs/evidence/G3/admin-front-screen.png`, record phone model/Android version, and close the heavy-job row.
+DONE: Added an owner-directed serialized ADM-01 reservation and ran `adb devices -l` as the first device command. The device list contained no device line. Per the owner's explicit instruction, stopped without install, launch, retries, or screenshot. Closed the heavy-job row as blocked. The existing admin APK, prior screenshot, and device metadata remain unchanged; this attempt produced no new screen evidence.
+EVIDENCE: `docs/evidence/G3/admin-device-check-2026-12-05-0419.txt` preserves the exact output, `List of devices attached`. Reservation closed in `docs/heavy-jobs.md`; no installation, launch or screenshot was performed.
+FILES CHANGED: docs/heavy-jobs.md, docs/evidence/G3/admin-device-check-2026-12-05-0419.txt, agents/05-admin-app-builder/executed.md
+
+### ADM-01-OWNER-PHONE-RETRY-2 | 2026-12-05 | STATUS: DONE
+ASKED: Retry the owner-requested admin phone step: reserve the heavy job, run `adb devices -l`, install and launch niliqadmin, save the two-role screenshot, record model/Android version, and close the row.
+DONE: Added a fresh serialized ADM-01 reservation. `adb devices -l` listed 082642524E105550. Installed the existing debug APK successfully, verified Infinix X6819 / Android 12 / API 31 and the package path, then launched with Expo CLI in CI mode over USB reverse. Metro bundled the app and Android logged `Running "main"` with MainActivity resumed. Captured and visually inspected the screenshot showing NILIQ, Lecturer, and App admin only. Stopped the task-owned Metro session and verified TCP 8081 free; closed the reservation. The attempted USB reverse removal timed out, so the ADB server was left untouched and that cleanup is reported explicitly.
+EVIDENCE: `docs/evidence/G3/admin-screen-retry-2026-12-05.txt`; screenshot `docs/evidence/G3/admin-front-screen.png` (46,308 bytes, SHA256 `C3B8C9718376AF0B47899B59C38E61BF4B3050844DADE2FC89C744E650F59EEC`); install output `Performing Streamed Install` / `Success`; `adb devices -l` listed the Infinix; device properties returned Infinix X6819 / Android 12 / API 31; Metro logged `Android Bundled 20655ms node_modules\\expo-router\\entry.js (1778 modules)`; app log `Running "main"` and resumed MainActivity; port 8081 confirmed free; row closed in `docs/heavy-jobs.md`.
+FILES CHANGED: docs/heavy-jobs.md, docs/evidence/G3/admin-front-screen.png, docs/evidence/G3/admin-screen-retry-2026-12-05.txt, agents/05-admin-app-builder/executed.md
+
+### ADM-01-OWNER-PHONE-RETRY-2026-12-07 | 2026-12-07 | STATUS: PARTIAL
+ASKED: Reserve the heavy job, run `adb devices -l`, install and launch niliqadmin, save the two-role screenshot, record phone model/Android version, and close the row; stop and report exact ADB output if the phone is not listed.
+DONE: Recorded an owner-directed reservation after confirming no relevant listener/build process. Initial `adb devices -l` listed serial 082642524E105550, and reinstalling the existing admin APK succeeded. Verified Infinix X6819 / Android 12 / API 31 and the installed package path. Started Expo dev client, but Expo reported no connected Android device; a subsequent `adb devices -l` showed only the header. Stopped the task-owned Metro session immediately and verified TCP 8081 is free. Did not continue device retries or capture/overwrite the screenshot. Closed the heavy-job row as partial/blocked.
+EVIDENCE: `docs/evidence/G3/admin-device-check-2026-12-07.txt` records initial and subsequent ADB output, APK install result, device properties, Expo's no-device error, and cleanup. Exact final ADB output: `List of devices attached` with no device lines. Existing `docs/evidence/G3/admin-front-screen.png` was not changed. Row closure in `docs/heavy-jobs.md`; port 8081 has no listener.
+FILES CHANGED: docs/heavy-jobs.md, docs/evidence/G3/admin-device-check-2026-12-07.txt, agents/05-admin-app-builder/executed.md
+
+### ADM-01-OWNER-PHONE-RETRY-2026-12-07-2 | 2026-12-07 | STATUS: BLOCKED
+ASKED: Retry the owner-requested admin phone task: record a fresh heavy-job reservation, run `adb devices -l` first, then install/launch/capture if the device appears; stop and report exact output if absent.
+DONE: Recorded and closed a new owner-directed reservation. `adb devices -l` printed only the device-list header and no phone entry, so stopped without installation, launch, retries, or screenshot capture. Metro was not started and the existing screenshot remains unchanged.
+EVIDENCE: `docs/evidence/G3/admin-device-check-2026-12-07-retry2.txt` contains the exact command and output, `List of devices attached`. Heavy-job row closed at 2026-12-07T03:36:10+02:00; port 8081 had no listener.
+FILES CHANGED: docs/heavy-jobs.md, docs/evidence/G3/admin-device-check-2026-12-07-retry2.txt, agents/05-admin-app-builder/executed.md
+
+### ADM-01-OWNER-PHONE-RETRY-2026-12-07-3 | 2026-12-07 | STATUS: BLOCKED
+ASKED: Retry ADM-01 with a fresh reservation, run `adb devices -l`, install/launch the admin app, capture the front screen, record device details, and stop with exact ADB output if the phone is absent.
+DONE: Reserved a new attempt. Initial ADB listed the Infinix; APK reinstall then exited 1 with no diagnostic after the colon. The next `adb devices -l` showed no devices. Stopped without further attempts, app launch, screenshot capture, or Metro startup, and closed the reservation.
+EVIDENCE: `docs/evidence/G3/admin-device-check-2026-12-07-retry3.txt` contains the exact initial and subsequent ADB output and install failure. Final exact output was `List of devices attached` with no device line. Row closed at 2026-12-07T03:40:28+02:00; port 8081 had no listener.
+FILES CHANGED: docs/heavy-jobs.md, docs/evidence/G3/admin-device-check-2026-12-07-retry3.txt, agents/05-admin-app-builder/executed.md
+
+### ADM-01-OWNER-PHONE-RETRY-2026-12-07-4 | 2026-12-07 | STATUS: PARTIAL
+ASKED: Retry ADM-01: reserve the heavy job, run `adb devices -l`, install/launch niliqadmin, capture the front screen, record device details, and stop with exact output if ADB no longer lists the phone.
+DONE: Initial `adb devices -l` listed the Infinix. Reinstalled the debug APK successfully and confirmed the device as Infinix X6819 / Android 12 / API 31. Expo CLI opened the dev client and Metro bundled the app, but the phone disconnected during screen capture/device verification; ADB returned `device '082642524E105550' not found` and the subsequent device list contained no entries. Stopped the task-owned Metro process immediately and did not retry or overwrite the existing screenshot. Closed the heavy-job reservation as partial/blocked.
+EVIDENCE: `docs/evidence/G3/admin-device-check-2026-12-07-retry4.txt` records initial and final ADB outputs, install success, Expo bundle output, disconnect, and cleanup. Exact final `adb devices -l` output: `List of devices attached`. Row closed at 2026-12-07T03:49:48+02:00; TCP 8081 confirmed free.
+FILES CHANGED: docs/heavy-jobs.md, docs/evidence/G3/admin-device-check-2026-12-07-retry4.txt, agents/05-admin-app-builder/executed.md
+
+### ADM-01-OWNER-PHONE-RETRY-2026-12-07-5 | 2026-12-07 | STATUS: BLOCKED
+ASKED: Retry the physical admin phone step under a fresh reservation, run `adb devices -l` first, and proceed only if ADB lists the phone.
+DONE: Recorded and closed an owner-directed reservation. `adb devices -l` produced no device entry, so stopped without install, launch, further retry, or screenshot capture. Metro was not started; the existing screenshot remains unchanged.
+EVIDENCE: `docs/evidence/G3/admin-device-check-2026-12-07-retry5.txt` contains the exact command and output, `List of devices attached`. Reservation closed at 2026-12-07T03:52:35+02:00; port 8081 had no listener.
+FILES CHANGED: docs/heavy-jobs.md, docs/evidence/G3/admin-device-check-2026-12-07-retry5.txt, agents/05-admin-app-builder/executed.md
+
+### ADM-01-OWNER-PHONE-RETRY-2026-12-07-6 | 2026-12-07 | STATUS: BLOCKED
+ASKED: Retry the physical admin phone task under a new reservation; run `adb devices -l` first and proceed only if ADB lists the phone.
+DONE: Added and closed a fresh owner-directed reservation. `adb devices -l` printed no device entry, so stopped without installing, launching, retrying, or capturing a screenshot. Metro was not started, and the previous screenshot remains unchanged.
+EVIDENCE: `docs/evidence/G3/admin-device-check-2026-12-07-retry6.txt` records the exact output `List of devices attached`. Reservation closed at 2026-12-07T04:09:59+02:00; port 8081 had no listener.
+FILES CHANGED: docs/heavy-jobs.md, docs/evidence/G3/admin-device-check-2026-12-07-retry6.txt, agents/05-admin-app-builder/executed.md
+
+### ADM-01-OWNER-PHONE-RETRY-2026-12-07-7 | 2026-12-07 | STATUS: DONE
+ASKED: Retry the owner-requested physical admin step under a fresh reservation, run `adb devices -l`, install/launch niliqadmin, capture the front screen, record device model/Android version, and close the row.
+DONE: ADB listed the Infinix; reinstalled the admin APK successfully and verified package path and device details (Infinix X6819, Android 12/API 31). Started Metro in CI mode with USB reverse and opened the app. Metro bundled 1778 modules; Android logged `Running "main"` with MainActivity resumed. Captured and visually checked the refreshed screenshot showing only Lecturer and App admin. Stopped the task-owned Metro process, verified TCP 8081 free, and closed the reservation. Removal of the temporary ADB reverse mapping timed out; left the ADB server untouched.
+EVIDENCE: `docs/evidence/G3/admin-screen-retry-2026-12-07.txt`; screenshot `docs/evidence/G3/admin-front-screen.png` (46,406 bytes, SHA256 `7A5737838366563E1B9E5C301B96F369B8168A8BCA3D380F96D0529F891A9C35`); install succeeded; ADB listed serial 082642524E105550; Metro bundled `entry.js` (1778 modules); Android logged `Running "main"` and resumed MainActivity; screenshot visually checked; TCP 8081 confirmed free; row closed at 2026-12-07T04:20:54+02:00.
+FILES CHANGED: docs/heavy-jobs.md, docs/evidence/G3/admin-front-screen.png, docs/evidence/G3/admin-screen-retry-2026-12-07.txt, agents/05-admin-app-builder/executed.md
+
+### ADM-GATE-AUDIT | 2026-12-10 | STATUS: DONE
+ASKED: Resume agent 05-admin-app-builder, answer any new requests, and continue the next unfinished task only when its gate is PASS.
+DONE: Re-read the machine-safety file, root context, admin role, regenerated tasks, executed/response/requested ledgers, gate status, and lead clearance records. Confirmed ADM-01 is DONE and the physical first-screen evidence is complete. Confirmed G2 is lead-verified and G3 remains not run. No new or outstanding request from this agent is executable: ADM-02 needs G4; ADM-03/04/09 need G5; ADM-05 needs G6; ADM-06 needs G7; ADM-07 needs G9; ADM-08 needs G10. G12/G13 remain reviewer-gated. No code, heavy job, build, service, or later task was started.
+EVIDENCE: G2 status and W2 evidence in `docs/status.md`; no gate above G2 is PASS. ADM-01 evidence: `docs/evidence/G3/admin-front-screen.png`, `docs/evidence/G3/admin-screen-retry-2026-12-07.txt`, and `ADM-01-OWNER-PHONE-RETRY-2026-12-07-7 DONE` in this ledger. Lead clearance has no admin follow-on task entry beyond ADM-01; only CLR-002 is cleared for BKD-22 static startup diagnosis.
+FILES CHANGED: agents/05-admin-app-builder/executed.md
+

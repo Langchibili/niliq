@@ -1,0 +1,6 @@
+warning: in the working copy of 'agents/02-backend-builder/executed.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/src/api/otp-code/content-types/otp-code/schema.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/src/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/api-contract.md', LF will be replaced by CRLF the next time Git touches it
+exit=0

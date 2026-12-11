@@ -1,0 +1,3 @@
+before main restart: {"service":"device-socket-server","connectedSockets":1,"registeredDevices":1,"mainSocketConnected":true}
+after main restart: {"service":"device-socket-server","connectedSockets":1,"registeredDevices":1,"mainSocketConnected":true}
+PASS: device bridge reconnected and registry count remained 1

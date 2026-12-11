@@ -1,0 +1,58 @@
+BKD-22 static startup diagnosis (2026-12-08)
+Method: read-only saved failure/log/config/code inspection; no .env read, no server start, no product-code change
+
+Likely startup failure: Strapi startup cannot load a Core ESM module on Node 24.19.0 because @strapi/core/dist/configuration/get-dirs.mjs imports named export "get" from the installed CommonJS lodash package (lodash 4.18.1). The probe fails before Strapi application register/bootstrap hooks can execute:
+file:///C:/Users/langson/Desktop/Projects/niliq/backend/node_modules/@strapi/core/dist/configuration/get-dirs.mjs:2
+import { get } from 'lodash';
+SyntaxError: The requested module 'lodash' does not provide an export named 'get'
+
+This is the single most likely cause from the saved evidence because:
+- The production start used Node 24.19.0 and Strapi 5.64.0 CommonJS CLI entrypoints, but a Core ESM module is loaded and imports lodash as ESM named export.
+- The 2026-12-06 production streams contain no startup output or application hook marker; if loading failed before application registration, register:enter and bootstrap:enter would not be logged.
+- The built dist/src/index.js does contain [startup] register:enter and bootstrap:enter markers, so absence of markers is evidence that startup stopped before or while loading the application, not evidence that those callbacks ran and hung.
+- backend/src/index.ts register and bootstrap are synchronous/async wrappers around lifecycle subscriptions and backend-bootstrap DB work. No lifecycle subscription executes application work at startup; subscriptions react to later user/course mutations.
+- backend/config/cron-tasks.ts defines scheduled callbacks only for later cron ticks. They are not timers in register/bootstrap and do not explain failure to listen immediately.
+- backend/src/utils/backend-bootstrap.ts performs platform settings/roles and, in development only, development seed work. The latest production attempt should skip seed, but even if bootstrap reached ensurePlatformDefaults, the log would need a platform-defaults entry marker; none was captured.
+- The 2026-12-01 attempt completed migrations and later stopped without a listener, while the 2026-12-06 attempt produced empty stdout/stderr and a refused /_health probe. Neither log proves the lodash probe is the exact runtime failure, but it is a verified startup dependency incompatibility with no captured contradiction.
+
+Static config findings:
+- backend/config/server.ts sets HOST with default 0.0.0.0 and PORT with default 1387.
+- backend/config/middlewares.ts is syntactically/configuration complete and contains no startup-only blocking service call.
+- backend/src/index.ts registers an auth strategy and DB lifecycle subscriptions, then calls runBackendBootstrap in bootstrap.
+- backend/src/utils/backend-bootstrap.ts does no seed in production/test and, in production, performs idempotent settings/role DB queries inside one transaction.
+- backend/config/cron-tasks.ts has queue no-show (15 seconds), OTP (1 minute), session close (1 minute), pending enrollment (5 minutes), and retention (15 minutes) rules. No immediate callback or startup wait loop is present in those definitions.
+- No src/index.ts destroy hook is defined.
+
+Last 30 relevant lines from docs/evidence/G3/backend-start.log:
+[2026-12-01 02:29:02.058] info: [discard-drafts] Stage 4/5 – fixing existing draft component relations
+[2026-12-01 02:29:02.059] info: [discard-drafts] Stage 4/5 complete
+[2026-12-01 02:29:02.060] info: [discard-drafts] Stage 4b/5 – fixing published component relations to published targets
+[2026-12-01 02:29:02.061] info: [discard-drafts] Stage 4b/5 complete
+[2026-12-01 02:29:02.063] info: [discard-drafts] Stage 5/5 – updating foreign key references to draft targets
+[2026-12-01 02:29:02.064] info: [discard-drafts] Stage 5/5 complete
+[2026-12-01 02:29:02.066] info: [discard-drafts] Migration completed successfully
+[2026-12-01 02:29:02.288] info: [internal migration]: migrated core::5.0.0-discard-drafts (0.599s)
+[2026-12-01 02:29:02.330] info: [internal migration]: migrating admin::migrate-prefered-language-dk-to-da
+[2026-12-01 02:29:02.567] info: [internal migration]: migrated admin::migrate-prefered-language-dk-to-da (0.237s)
+[2026-12-01 02:29:02.596] info: [internal migration]: migrating upload::unsign-richtext-and-blocks-urls
+[2026-12-01 02:29:02.759] info: [internal migration]: migrated upload::unsign-richtext-and-blocks-urls (0.163s)
+=== Strapi stderr ===
+
+===== BKD-22 owner-approved production start; one run; 90-second maximum =====
+Started: 2026-12-06T02:00:09.8594897+02:00
+Evidence closeout recorded: 2026-12-06T02:02:46.5576738+02:00
+PID: 12764 (node)
+Command: node node_modules\@strapi\strapi\bin\strapi.js start
+Environment: NODE_ENV=production; HOST=0.0.0.0; PORT=1387; backend/.env was not read
+Endpoint probe: GET http://127.0.0.1:1387/_health
+Endpoint result: curl exit 7; connection refused after 2078 ms; no HTTP status
+Startup stdout: C:\Users\langson\Desktop\Projects\niliq\docs\evidence\G3\backend-start-20261206.stdout.log
+Startup stderr: C:\Users\langson\Desktop\Projects\niliq\docs\evidence\G3\backend-start-20261206.stderr.log
+Startup hook markers: not observed in either captured stream; the built dist/src/index.js contains register:enter and bootstrap:enter markers
+Owned PID shutdown: Stop-Process -Id 12764 -Force; subsequent process query confirmed absent
+Ports after shutdown: 1387 clear; 3014 clear
+The PowerShell command initially stopped at curl's expected nonzero result before writing the closeout metadata; the process was then explicitly stopped by PID and this evidence section was appended. No retry was performed.
+===== End BKD-22 production start =====
+Timing clarification: the startup wait loop was capped at 80 seconds from process start; the single curl probe then returned after 2.078 seconds. The owned PID was stopped in the immediately following cleanup command. The exact Stop-Process timestamp was not captured; no second start occurred.
+
+Qualification: This is a static diagnosis, not a confirmed runtime root cause. The saved 2026-12-06 stdout/stderr are empty and do not show the lodash SyntaxError. Confirming the diagnosis would require a fresh authorized production start or a non-secretive runtime import/CLI diagnostic. Per P-0010, no server was started and no code was changed.

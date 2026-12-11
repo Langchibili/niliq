@@ -132,3 +132,20 @@ No seed or smoke-test records created.
 [2026-12-01 02:29:02.596] [32minfo[39m: [internal migration]: migrating upload::unsign-richtext-and-blocks-urls
 [2026-12-01 02:29:02.759] [32minfo[39m: [internal migration]: migrated upload::unsign-richtext-and-blocks-urls (0.163s)
 === Strapi stderr ===
+
+===== BKD-22 owner-approved production start; one run; 90-second maximum =====
+Started: 2026-12-06T02:00:09.8594897+02:00
+Evidence closeout recorded: 2026-12-06T02:02:46.5576738+02:00
+PID: 12764 (node)
+Command: node node_modules\@strapi\strapi\bin\strapi.js start
+Environment: NODE_ENV=production; HOST=0.0.0.0; PORT=1387; backend/.env was not read
+Endpoint probe: GET http://127.0.0.1:1387/_health
+Endpoint result: curl exit 7; connection refused after 2078 ms; no HTTP status
+Startup stdout: C:\Users\langson\Desktop\Projects\niliq\docs\evidence\G3\backend-start-20261206.stdout.log
+Startup stderr: C:\Users\langson\Desktop\Projects\niliq\docs\evidence\G3\backend-start-20261206.stderr.log
+Startup hook markers: not observed in either captured stream; the built dist/src/index.js contains register:enter and bootstrap:enter markers
+Owned PID shutdown: Stop-Process -Id 12764 -Force; subsequent process query confirmed absent
+Ports after shutdown: 1387 clear; 3014 clear
+The PowerShell command initially stopped at curl's expected nonzero result before writing the closeout metadata; the process was then explicitly stopped by PID and this evidence section was appended. No retry was performed.
+===== End BKD-22 production start =====
+Timing clarification: the startup wait loop was capped at 80 seconds from process start; the single curl probe then returned after 2.078 seconds. The owned PID was stopped in the immediately following cleanup command. The exact Stop-Process timestamp was not captured; no second start occurred.

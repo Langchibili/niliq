@@ -1,0 +1,24 @@
+
+> backend@0.1.0 test:enrollment
+> node --experimental-strip-types --import ./tests/attendance-record-register-loader.mjs --test tests/enrollment.test.ts
+
+? enrollment credentials are opaque, stored as hashes, and expire after 24 hours (5.0606ms)
+? enrollment auth accepts only a valid, unexpired credential and exposes its pending principal (3.65ms)
+? email OTP verification creates a pending record and persists no bearer token (1.8283ms)
+? draft saving merges supported fields and rejects client-controlled identity or biometric fields (3.5552ms)
+? finalization fails before writes if the encryption key is missing (2.0395ms)
+? finalization rejects a student ID already used by another student at the same university (8.6632ms)
+? finalization uses one transaction and rolls back user and student writes on template failure (3.978ms)
+(node:49656) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/langson/Desktop/Projects/niliq/backend/tests/enrollment.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\langson\Desktop\Projects\niliq\backend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+? tests 7
+? suites 0
+? pass 7
+? fail 0
+? cancelled 0
+? skipped 0
+? todo 0
+? duration_ms 840.7359
+exit=0

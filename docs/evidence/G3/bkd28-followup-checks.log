@@ -1,0 +1,16 @@
+Task: BKD-28 policy follow-up
+Command: npm run test:policies
+Exit code: 0
+Tests: 16 passed, 0 failed.
+Coverage includes missing-user role denial, wrong-role denial, deny-by-default, token revocation, route policy shape, device signatures, private-field filtering, OTP/sign-in rate limiting and place-detection rate limiting.
+
+Command: npm run test:route-inventory
+Exit code: 0
+Tests: 2 passed, 0 failed.
+Coverage confirms every core route family is listed and every custom route is documented with an explicit policy.
+
+Command: node_modules/.bin/tsc.cmd --noEmit --incremental false
+Exit code: 0
+
+Static inspection: all three check-in routes require `not-revoked`, student role and `device-signed`; middleware order includes request-context, private-fields, rate-limit and error-format; Strapi body limits are configured.
+Not run: live HTTP 401/403/429 responses and live response-field filtering; no server started.

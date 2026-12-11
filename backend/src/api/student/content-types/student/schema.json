@@ -34,6 +34,15 @@
       "default": "in_progress",
       "required": true
     },
+    "studentDataDeletionRequestedAt": {
+      "type": "datetime"
+    },
+    "studentWithdrawnAt": {
+      "type": "datetime"
+    },
+    "studentSensitiveDataDeletedAt": {
+      "type": "datetime"
+    },
     "studentDeviceId": {
       "type": "string",
       "private": true

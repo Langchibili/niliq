@@ -1,0 +1,19 @@
+
+> backend@0.1.0 test:places-service
+> node --experimental-strip-types --import ./tests/attendance-record-register-loader.mjs --test tests/places-service.test.ts
+
+? detection scans beyond the former 100-record limit for shared-site matches (120.8052ms)
+? in-bounds pagination computes exact totals beyond the former 1000-record limit (24.1901ms)
+(node:61292) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/langson/Desktop/Projects/niliq/backend/tests/places-service.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\langson\Desktop\Projects\niliq\backend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+? tests 2
+? suites 0
+? pass 2
+? fail 0
+? cancelled 0
+? skipped 0
+? todo 0
+? duration_ms 2064.3867
+exit=0

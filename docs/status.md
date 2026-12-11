@@ -5,7 +5,7 @@ Owner: 00-orchestrator. Only this agent edits this file; others ask through requ
 |---|---|---|---|---|
 | G0 | Coordination ready | PASS | agents/00-orchestrator/executed.md | ORC-01..ORC-04 |
 | G1 | Documentation complete | PASS | docs/evidence/G1/schema-file-count.txt; docs/evidence/G1/campus-backend-files.txt; docs/evidence/G1/index-check.txt; docs/review-log.md | RES-G1 |
-| G2 | Baseline builds unchanged | not run | none | none |
+| G2 | Baseline builds unchanged | LEAD-VERIFIED 2026-12-08, evidence docs/evidence/G2/backend-build-20261205.log; docs/evidence/lead/2026-12-08/sockets-node-check.log; docs/evidence/lead/2026-12-08/admin-tsc.log; docs/evidence/G2/student-tsc.log; docs/evidence/G2/web-build-20261207.log | docs/evidence/G2/backend-build-20261205.log; docs/evidence/lead/2026-12-08/sockets-node-check.log; docs/evidence/lead/2026-12-08/admin-tsc.log; docs/evidence/G2/student-tsc.log; docs/evidence/G2/web-build-20261207.log | W2 |
 | G3 | Baseline runs on the real target device | not run | none | none |
 | G4 | Owner has observed the baseline | not run | none | none |
 | G5 | Foundation verified | not run | none | none |

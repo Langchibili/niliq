@@ -1,0 +1,6 @@
+COMMAND: git -C C:\Users\langson\Desktop\Projects\niliq show HEAD:backend/package-lock.json | Select-String -Pattern "node_modules/@strapi/core" | EXIT: 0 | DATE: 2026-12-09T19:19:00+02:00
+      },
+>     "node_modules/@strapi/strapi/node_modules/@strapi/core": {
+        "version": "5.64.0",
+        "resolved": "https://registry.npmjs.org/@strapi/core/-/core-5.64.0.tgz",
+        "integrity": "sha512-+MtK4LEtkDgQABOa+aDvt4c0OUE7GzGBS6ScmTqATKuQNZiafxpjt7fL4YU5Pb40e/JNE8cDSxVz2pdTcORvsQ==",

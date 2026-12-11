@@ -1,0 +1,28 @@
+﻿Exit code: 0
+
+> backend@0.1.0 test:settings
+> node --test --experimental-strip-types tests/settings-resolver.test.ts
+
+(node:29896) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/langson/Desktop/Projects/niliq/backend/tests/settings-resolver.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\langson\Desktop\Projects\niliq\backend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ platform defaults apply when no scoped rows exist (3.1628ms)
+✔ country values override platform (2.3695ms)
+✔ university values override country (0.4707ms)
+✔ branch values override university (3.3218ms)
+✔ null falls through to the next level (0.7955ms)
+✔ false and zero are retained (0.624ms)
+✔ unknown branch falls back to university, country or platform (0.752ms)
+✔ missing country falls back to platform (0.5022ms)
+✔ all three without-settings resolve through the correct level (1.0894ms)
+✔ face threshold rejects 84 and accepts 85 (0.7425ms)
+✔ face threshold rejects nonnumeric values (0.3915ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 427.649

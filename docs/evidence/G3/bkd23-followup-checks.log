@@ -1,0 +1,15 @@
+Task: BKD-23 user lifecycle and shared staff identity follow-up
+Command: npm run test:user-lifecycle
+Exit code: 0
+Tests: 7 passed, 0 failed.
+Coverage includes email normalization, binding ID generation/update, document-ID relation resolution, and token-version increment.
+
+Command: npm run test:otp-auth
+Exit code: 0
+Tests: 9 passed, 0 failed.
+Coverage includes one lecturer user linked to a staff profile with both lecturer and queue-admin flags, requiring the stored queue-admin role and matching full name for queue-admin sign-in.
+
+Command: node_modules/.bin/tsc.cmd --noEmit --incremental false
+Exit code: 0
+
+Not run: duplicate-email/student-ID integration checks and forced database failure/rollback verification. No server or database was started or accessed.

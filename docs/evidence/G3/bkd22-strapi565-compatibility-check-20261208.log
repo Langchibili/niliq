@@ -1,0 +1,35 @@
+BKD-22 Strapi 5.65.0 compatibility check (2026-12-08)
+Method: read-only npm metadata/package pack inspection; no .env read, no dependency install in backend, no product-code change, no server start, no database access
+
+Package inspected:
+- @strapi/core@5.65.0
+- package tarball: https://registry.npmjs.org/@strapi/core/-/core-5.65.0.tgz
+- temporary extraction: C:\Users\langson\.copilot\session-state\578c61d3-d367-4e91-b4f4-491a0aa3f1dc\files\p0011\core-5.65.0\package
+
+Alignment metadata:
+- @strapi/strapi@5.65.0 dependencies.@strapi/core = 5.65.0
+- @strapi/strapi@5.65.0 dependencies.@strapi/database = 5.65.0
+- @strapi/database@5.65.0 = 5.65.0
+- @strapi/plugin-users-permissions@5.65.0 = 5.65.0
+
+Result: BLOCKED. 5.65.0 does NOT remove or avoid the incompatibility.
+The extracted @strapi/core@5.65.0 file dist\configuration\get-dirs.mjs still contains:
+import { resolve, join } from 'path';
+import { get } from 'lodash';
+
+The package metadata still declares lodash 4.18.1:
+- @strapi/core@5.65.0 dependencies.lodash = 4.18.1
+
+Existing 5.64.0 evidence is consistent:
+- backend/node_modules/@strapi/core/dist/configuration/get-dirs.mjs also contains `import { get } from 'lodash';`
+- direct Node 24.19.0 probe exits 1 with `SyntaxError: The requested module 'lodash' does not provide an export named 'get'`
+- evidence: docs/evidence/G3/bkd22-lodash-import-diagnosis.log
+
+Decision:
+- Do not upgrade 5.64.0 to 5.65.0: the target module and Lodash dependency remain unchanged, so the package alignment would not provide the inspected compatibility fix.
+- No dependency restore/build was run because P-0011 required build only after 5.65.0 fixes the import.
+- No heavy-job start row was opened, no server was started, and no database or backend .env access occurred.
+
+Smallest evidence-backed alternatives for a future owner/lead-directed follow-up:
+1. Runtime verify Strapi 5.64.0 after a minimal CJS-safe dependency interop change or package-level Lodash compatibility adjustment, using a single production start and startup logs.
+2. Or select a Strapi/Core release that actually removes the named Lodash import or provides an ESM-safe lodash form, verified from the packed package before any upgrade/build.

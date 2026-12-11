@@ -1,0 +1,36 @@
+{
+  "source": "synthetic unit-test fixture; not live HTTP or database output",
+  "data": [
+    {
+      "lecture": {
+        "documentId": "lecture-sample",
+        "number": 1,
+        "date": "2026-01-01"
+      },
+      "students": [
+        {
+          "student": {
+            "studentNumber": "SAMPLE-001",
+            "fullName": "Student One"
+          },
+          "status": "present"
+        },
+        {
+          "student": {
+            "studentNumber": "SAMPLE-002",
+            "fullName": "Student Two"
+          },
+          "status": "absent_with_reason",
+          "absenceReason": "Illness"
+        },
+        {
+          "student": {
+            "studentNumber": "SAMPLE-003",
+            "fullName": "Student Three"
+          },
+          "status": "absent_without_reason"
+        }
+      ]
+    }
+  ]
+}

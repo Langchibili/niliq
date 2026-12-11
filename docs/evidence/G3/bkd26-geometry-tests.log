@@ -1,0 +1,20 @@
+﻿
+> backend@0.1.0 test:geometry
+> node --test --experimental-strip-types tests/geometry.test.ts
+
+(node:27664) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/langson/Desktop/Projects/niliq/backend/tests/geometry.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\langson\Desktop\Projects\niliq\backend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ accepts a closed, bounded room polygon (66.8454ms)
+✔ rejects open, degenerate and self-intersecting polygons (0.5615ms)
+✔ rejects invalid coordinates and boundaries over 20 kilometres (0.4783ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1060.8854
+EXIT CODE: 0

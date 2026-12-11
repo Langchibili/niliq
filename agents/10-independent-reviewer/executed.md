@@ -41,3 +41,21 @@ DONE: This terminal record confirms the G2 findings recorded above; the full ite
 EVIDENCE: All nine files under docs/evidence/G2 were opened. Four canonical logs show successful output but do not meet the command-plus-exit-code first-line requirement; student-tsc.log lacks the command; four historical backend retries show exit 1.
 FILES CHANGED: agents/10-independent-reviewer/executed.md
 
+### RESUME-20261205-01 | 2026-12-05 | STATUS: DONE
+ASKED: Resume as agent 10-independent-reviewer, answer new requests first, recheck task state, and continue the next unfinished task.
+DONE: Re-read howtoai.md, root context, reviewer context/tasks/executed/response/requested, and heavy-job/gate/workflow state. Answered no new pending request: the BKD-03 request was already answered with PASS in RES-REQ-02-backend-builder-001, and there is no later entry in requested.md for this reviewer. REV-01 remains DONE, REV-02 G1 and G2 audits are recorded, and REV-03 remains blocked because G12 is not PASS.
+EVIDENCE: docs/status.md shows G12 as not run and G13 as not run. docs/heavy-jobs.md has no active reviewer heavy job. docs/needs-human.md and docs/review-log.md were checked. No build, server, database, or browser work was started.
+FILES CHANGED: agents/10-independent-reviewer/executed.md
+
+### REV-02-G2-20261205 | 2026-12-05 | STATUS: DONE
+ASKED: Independently re-audit G2 against the current gate meaning and open all 27 G2 evidence logs.
+DONE: Opened and classified every file under docs/evidence/G2/. Backend build, sockets, admin typecheck, student typecheck, and Next build were each assessed against the gate. Backend, sockets, admin and Next have successful substantive outputs but format-deficient evidence; student is compliant. Historical and Android/prebuild/CMake/dependency logs were distinguished and not allowed to substitute for the five gate categories.
+EVIDENCE: 27 G2 files opened directly; canonical findings are in RES-REQ-ORC-G2-20261205 in agents/00-orchestrator/response.md. G2 remains not run in docs/status.md.
+FILES CHANGED: agents/00-orchestrator/response.md, agents/10-independent-reviewer/executed.md, docs/review-log.md
+
+### REV-02-G2-20261207 | 2026-12-07 | STATUS: DONE
+ASKED: Independently re-audit G2 now that 28 logs exist; open every log and verify command/exit evidence against the exact gate meaning.
+DONE: Opened all 28 G2 log files directly. PASS: student Expo tsc. FAIL: backend build format, sockets format, admin Expo tsc format, Next build format. Historical prior backend failures and supplemental static/Android logs were excluded from named G2 acceptance.
+EVIDENCE: Full itemized response is RES-REQ-ORC-G2-20261207 in agents/00-orchestrator/response.md. docs/status.md remains G2 not run.
+FILES CHANGED: agents/00-orchestrator/response.md, agents/10-independent-reviewer/executed.md, docs/review-log.md
+

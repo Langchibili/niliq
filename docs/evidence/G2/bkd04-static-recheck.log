@@ -1,0 +1,13 @@
+Task: BKD-04 static recheck
+Command: backend/node_modules/.bin/tsc.cmd --noEmit --incremental false
+Exit code: 0
+Output: typecheck_exit=0
+
+Command: JSON-parse all 17 API schemas and assert required BKD-04 course/lecture fields
+Exit code: 0
+Output:
+schema_parse_count=17
+required_course_lecture_fields=PASS
+development_seed_counts=countries:1,towns:1,universities:1,branches:2,buildings:1,rooms:2
+
+Not run: Strapi build, development seed/database writes, and live lecturer-edit HTTP 403. The heavy-job ledger has an open WEB-01 reservation; the prior single Strapi approval was already used.

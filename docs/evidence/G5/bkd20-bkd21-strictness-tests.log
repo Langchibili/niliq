@@ -1,0 +1,22 @@
+﻿Exit code: 0
+
+> backend@0.1.0 test:strictness
+> node --test --experimental-strip-types tests/strictness-rebind.test.ts
+
+(node:21976) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/langson/Desktop/Projects/niliq/backend/tests/strictness-rebind.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\langson\Desktop\Projects\niliq\backend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ all strictness fields must be booleans (1.6028ms)
+✔ branch admin cannot change another branch (0.3578ms)
+✔ lecturer cannot change strictness (0.2527ms)
+✔ app admin can change strictness anywhere (0.203ms)
+✔ binding id and app-admin rebind rules (1.0682ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 370.6464

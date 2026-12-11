@@ -1,0 +1,31 @@
+﻿
+> backend@0.1.0 test:policies
+> node --test --experimental-strip-types tests/auth-policy.test.ts
+
+(node:64216) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/langson/Desktop/Projects/niliq/backend/tests/auth-policy.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\langson\Desktop\Projects\niliq\backend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ 401-style denial: no user has no role (2.8553ms)
+✔ 403-style denial: wrong role is denied (0.4553ms)
+✔ empty role policy is deny-by-default (0.4019ms)
+✔ core CRUD policies require authentication and an explicit role for every action (2.6323ms)
+✔ not-revoked requires a token version matching the current user version (1.0251ms)
+✔ public OTP policy only permits allow-listed POST routes (0.7561ms)
+✔ owns-record scopes collection filters and checks single-record ownership (2.2376ms)
+✔ device-signed accepts the bound key signature and rejects a changed body (10.7004ms)
+✔ branch admin is scoped only to its branch (0.6139ms)
+✔ university admin is scoped only to its university (0.6017ms)
+✔ app admin scope is accepted anywhere (0.6548ms)
+✔ private fields are removed recursively (2.3834ms)
+✔ OTP place routes are rate limited after ten requests (1.4127ms)
+✔ sign-in aliases are also rate limited (0.9131ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 668.8583
+EXIT CODE: 0

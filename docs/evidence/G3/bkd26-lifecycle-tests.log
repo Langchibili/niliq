@@ -1,0 +1,24 @@
+﻿
+> backend@0.1.0 test:user-lifecycle
+> node --test --experimental-strip-types tests/user-lifecycle.test.ts
+
+(node:9928) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/langson/Desktop/Projects/niliq/backend/tests/user-lifecycle.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\langson\Desktop\Projects\niliq\backend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ email is trimmed and normalized (3.0787ms)
+✔ binding id has the required format (0.4706ms)
+✔ binding id recalculates from existing values when an update is partial (0.7963ms)
+✔ binding relations can be resolved from Strapi document identifiers (2.6177ms)
+✔ token revoke increments the version (0.4819ms)
+✔ course lecturer history appends a transition without rewriting past lecture records (0.5481ms)
+✔ course lecturer relation accepts Strapi document identifiers (12.7791ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 865.1621
+EXIT CODE: 0

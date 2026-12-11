@@ -2,6 +2,10 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const config = [
     'strapi::logger',
+    'global::request-context',
+    'global::private-fields',
+    'global::rate-limit',
+    'global::error-format',
     'strapi::errors',
     'strapi::security',
     {

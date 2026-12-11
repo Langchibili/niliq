@@ -1,0 +1,53 @@
+{
+  "kind": "collectionType",
+  "collectionName": "pending_enrollments",
+  "info": {
+    "singularName": "pending-enrollment",
+    "pluralName": "pending-enrollments",
+    "displayName": "Pending Enrollment"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "pendingEnrollmentStudentId": {
+      "type": "string",
+      "required": true,
+      "private": true
+    },
+    "pendingEnrollmentEmail": {
+      "type": "email",
+      "required": true,
+      "private": true
+    },
+    "pendingEnrollmentPhone": {
+      "type": "string",
+      "private": true
+    },
+    "pendingEnrollmentPhoneVerifiedAt": {
+      "type": "datetime",
+      "private": true
+    },
+    "pendingEnrollmentData": {
+      "type": "json",
+      "private": true
+    },
+    "pendingEnrollmentCredentialHash": {
+      "type": "string",
+      "private": true
+    },
+    "pendingEnrollmentExpiresAt": {
+      "type": "datetime",
+      "required": true,
+      "private": true
+    },
+    "pendingEnrollmentState": {
+      "type": "enumeration",
+      "enum": ["pending"],
+      "default": "pending",
+      "required": true,
+      "private": true
+    }
+  }
+}

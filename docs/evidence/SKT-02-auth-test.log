@@ -1,0 +1,5 @@
+node -e test-auth exit 0
+PASS: anonymous client refused
+PASS: user-101 and user-202 connected in separate user rooms
+PASS: backend ingress accepted valid secret and rejected missing secret
+PASS: check-in event reached user-101 only and not user-202

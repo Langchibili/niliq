@@ -1,0 +1,38 @@
+BKD-22 isolated Lodash CJS interop probe (2026-12-08)
+Method: isolated Node 24 module probe only; no backend source, manifest, lockfile, node_modules, server, database, or .env change
+
+Node version command: node --version
+Node version result: v24.19.0
+
+Probe command, run from C:\Users\langson\Desktop\Projects\niliq\backend:
+node --input-type=module -e "import lodash from 'lodash'; const { get } = lodash; console.log(JSON.stringify({namedGetType: typeof lodash.get, destructuredGetType: typeof get, sample: get({a:{b:42}}, 'a.b')}));"
+
+Probe result:
+{"namedGetType":"function","destructuredGetType":"function","sample":42}
+Exit: 0
+
+Default-import replacement verdict:
+PASS in isolation. Replacing:
+import { get } from 'lodash';
+with:
+import lodash from 'lodash';
+const { get } = lodash;
+allows Lodash 4.18.1 to load under Node 24.19.0 and exposes get as a function. The destructured get correctly resolves a nested path.
+
+Contrast:
+The existing/packed @strapi/core get-dirs.mjs named import fails:
+SyntaxError: The requested module 'lodash' does not provide an export named 'get'
+
+Durable patch-mechanism read-only check:
+- backend/package.json: no overrides, no resolutions, and no patch-package/postinstall script.
+- backend/package-lock.json lockfile v3: no root overrides/resolutions/patch metadata found.
+- No backend/patches directory or matching patch-package manifest was found.
+- Existing npm tooling is not a durable in-repository patch mechanism unless a patch package, postinstall script, or package manager override is added.
+
+Recommendation:
+- A minimal CJS-safe source replacement is technically viable in isolation.
+- Do not apply it directly to node_modules or copy a temporary patch as a one-off.
+- For a future approved follow-up, use a repository-supported durable mechanism such as an npm overrides entry plus a maintained patched package version, or add an explicit patch-package mechanism with a checked-in patch file and postinstall script.
+- Any mechanism must be verified by packing/restoring dependencies and a separate build/start evidence run.
+
+STOP: No product file changed, no dependency install or upgrade, no build, no server, no database access, and backend/.env was not read.

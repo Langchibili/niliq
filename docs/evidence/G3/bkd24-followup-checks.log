@@ -1,0 +1,11 @@
+Task: BKD-24 OTP/auth follow-up
+Command: npm run test:otp-auth
+Exit code: 0
+Tests: 10 passed, 0 failed.
+New coverage calls the auth-flow service twice with a mock Strapi query layer and a stubbed messaging sender; each request deletes the active OTP before creating a normalized-target, six-digit code. No OTP message file or database row was written.
+
+Command: node_modules/.bin/tsc.cmd --noEmit --incremental false
+Exit code: 0
+
+The test script uses the existing local TypeScript/Strapi test loader to resolve extensionless imports. Node emits the pre-existing MODULE_TYPELESS_PACKAGE_JSON performance warning for TypeScript tests.
+Not run: live OTP delivery, database replacement/expiry, token decoding and revoked-token HTTP verification.

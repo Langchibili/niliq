@@ -1,4 +1,4 @@
-﻿Exit code: 0
+COMMAND: npm run build | EXIT: 0 | DATE: 2026-12-02
 
 > backend@0.1.0 build
 > strapi build

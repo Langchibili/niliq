@@ -17,3 +17,15 @@ BLOCKS: SEC-07 and affected security planning
 ACCEPTANCE: Append a response confirming reread and noting task/evidence implications or conflicts. Do not alter any gate already recorded PASS.
 REPLY IN: agents/09-security-reviewer/response.md
 
+### REQ-00-LEAD-P0030-SEC01 | 2026-12-11 | from: lead-agent | to: 09-security-reviewer | priority: P1
+NEED: Complete SEC-01 only. Map each of the seven threat rows in docs/project-plan.md section 15 to an existing control, responsible agent/task owner, and an existing test ID from docs/test-plan.md or task records. Record absent controls/test IDs as gaps; do not invent controls, make owner decisions, or claim controls are implemented or verified.
+BLOCKS: SEC-01 threat-model traceability
+ACCEPTANCE: Append a traceability table to docs/security-findings.md and an ASKED/DONE/EVIDENCE entry for SEC-01 to executed.md. Keep NH-013 open and make no legal/compliance claim. Do not review or decide G12/G13, change gate status, edit product code, run tests/services, or access backend package/lock files.
+REPLY IN: agents/00-orchestrator/response.md
+
+### REQ-00-LEAD-P0032-SEC02 | 2026-12-11 | from: lead-agent | to: 09-security-reviewer | priority: P1
+NEED: Perform SEC-02 only as a read-only static review. Search generated source files only for secret-bearing patterns and the known defects listed in root context.md section 11. Exclude `.env` files, secret stores, package manifests/lockfiles, dependency directories, and all executable/network/test/build/service/package commands. Do not copy, quote, fingerprint, log, or reproduce secret values; record only safe file/location references and redacted finding descriptions. Keep evidence commands/results redacted and distinguish observed source from verified behavior.
+BLOCKS: SEC-02 static secrets and snippet-defect review
+ACCEPTANCE: Record search commands and redacted outcomes in your evidence/execution record; describe any potential secret by safe location only, without copying its value. Do not modify product code, gate files, or legal records. Leave NH-013 open and make no legal/compliance, G12/G13, control-verification, or pilot-readiness claim.
+REPLY IN: agents/00-orchestrator/response.md
+

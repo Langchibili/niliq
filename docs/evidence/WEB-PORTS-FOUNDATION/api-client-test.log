@@ -1,0 +1,14 @@
+COMMAND: node --check lib/api-client.mjs; node --check lib/api-client.test.mjs; node --test lib/api-client.test.mjs
+? defaults API requests to the local Strapi port (64.337ms)
+? sends authenticated requests to the configured backend without URL credentials (5.8355ms)
+? rejects query-bearing and absolute paths before making a request (0.9918ms)
+? surfaces API errors with their status and response details (4.0297ms)
+? tests 4
+? suites 0
+? pass 4
+? fail 0
+? cancelled 0
+? skipped 0
+? todo 0
+? duration_ms 325.2079
+EXIT_CODE=0

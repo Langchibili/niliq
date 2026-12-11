@@ -1,0 +1,8 @@
+COMMAND: Get-Command adb,node,npm,netstat; netstat -ano; adb devices -l | EXIT: 0 | DATE: 2026-12-08
+TOOLS:
+adb=true C:\Users\langson\AppData\Local\Android\Sdk\platform-tools\adb.exe
+node=true C:\Program Files\nodejs\node.exe
+npm=true C:\Program Files\npm.ps1
+netstat=true C:\WINDOWS\system32\NETSTAT.EXE
+PORTS: no listener found on 1387, 3014, 3005, 3008, or 8081
+ADB: Infinix X6819 082642524E105550 device

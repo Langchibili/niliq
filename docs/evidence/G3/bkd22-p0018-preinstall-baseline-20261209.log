@@ -1,0 +1,14 @@
+P-0018 PRE-INSTALL BASELINE
+DATE: 2026-12-09T19:38:03+02:00
+RESERVATION: docs/heavy-jobs.md P-0018 started 2026-12-09T19:26:14+02:00; P-0013 is closed blocked.
+WORKTREE STATUS:
+ M backend/package-lock.json
+ M backend/package.json
+?? backend/patches/
+PACKAGE.JSON SHA256: 0CE7456D1AA000DA27DF9C765616F3D9D6AD2AFE35A55D095B7A8ED1214086A9
+PACKAGE-LOCK.JSON SHA256: 9587517555A4F63D15F4B0DFBC1DE71CC080724F93AA6D456B555087EC34F0C9
+PACKAGE-LOCK DIFF VS TRACKED HEAD (baseline before direct dependency change):
+403`t403`tbackend/package-lock.json
+backend/package-lock.json | 806 +++++++++++++++++++++++-----------------------
+1 file changed, 403 insertions(+), 403 deletions(-)
+No npm/package process found by the recorded preflight. Existing patch-package/postinstall edits and the previously recorded lockfile delta are pre-existing for this P-0018 run.

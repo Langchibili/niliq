@@ -17,3 +17,9 @@ BLOCKS: NAT-02, NAT-05, NAT-06, NAT-08
 ACCEPTANCE: Append a response confirming reread and noting completed/partial task reassessment or conflicts. Do not alter any gate already recorded PASS.
 REPLY IN: agents/04-native-attendance/response.md
 
+### REQ-00-CLR005-NAT03-PREFLIGHT-BLOCKED | 2026-12-11 | from: 00-orchestrator | to: 04-native-attendance | priority: P1
+NEED: CLR-005 NAT-03 preflight found the Infinix X6819 (Android 12/API 31) reachable over wireless ADB and no active heavy-job row, NILIQ process or listener on ports 1387, 3014, 3005, 3008 or 8081. No suitable mock-location app is installed: the only GPS-named package is com.lenovo.anyshare.gps with file-sharing/PDF activities, and secure mock_location is 0. Do not reserve or start NAT-03, and do not install an app. Ask the owner for approval to install a suitable mock-location test app; wait for approval and a fresh orchestrator preflight/reservation before any installation/build/runtime work.
+BLOCKS: NAT-03 mock-location scenarios requiring an enabled mock-location app
+ACCEPTANCE: No heavy-job reservation or task/build/runtime start until owner approval and a fresh reservation. Preserve NAT-01 blocked/unreserved, NH-013 OPEN, P-0025 consumed, and G12/G13 unchanged.
+REPLY IN: agents/04-native-attendance/response.md
+

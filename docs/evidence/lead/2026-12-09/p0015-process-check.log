@@ -1,0 +1,2 @@
+COMMAND: Get-CimInstance Win32_Process filtered for node/npm/npx command lines under project root | EXIT: 0 | DATE: 2026-12-09T03:12:00+02:00
+PROJECT_NODE_NPM_PROCESS_CHECK: none found

@@ -1,0 +1,3 @@
+COMMAND: node --check both socket entrypoints | EXIT: 0 | DATE: 2026-12-08
+main-socket: node --check exit=0
+device-socket-server: node --check exit=0

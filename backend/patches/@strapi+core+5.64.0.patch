@@ -1,0 +1,11 @@
+diff --git a/node_modules/@strapi/core/dist/configuration/get-dirs.mjs b/node_modules/@strapi/core/dist/configuration/get-dirs.mjs
+--- a/node_modules/@strapi/core/dist/configuration/get-dirs.mjs
++++ b/node_modules/@strapi/core/dist/configuration/get-dirs.mjs
+@@ -1,5 +1,6 @@
+ import { resolve, join } from 'path';
+-import { get } from 'lodash';
++import lodash from 'lodash';
++const { get } = lodash;
+ 
+ const getDirs = ({ appDir, distDir }, config)=>({
+         dist: {

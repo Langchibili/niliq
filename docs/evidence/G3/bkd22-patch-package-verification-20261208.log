@@ -1,0 +1,26 @@
+COMMAND: node --input-type=module -e <getDirs import and public-path probe> | EXIT: 1 | DATE: 2026-12-08T19:48:14+02:00
+node:internal/modules/esm/resolve:271
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+System.Management.Automation.RemoteException
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\Users\langson\Desktop\Projects\niliq\backend\node_modules\@strapi\core\dist\configuration\get-dirs.mjs' imported from C:\Users\langson\Desktop\Projects\niliq\backend\[eval1]
+    at finalizeResolution (node:internal/modules/esm/resolve:271:11)
+    at moduleResolve (node:internal/modules/esm/resolve:865:10)
+    at defaultResolve (node:internal/modules/esm/resolve:992:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:701:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:721:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:759:56)
+    at #resolve (node:internal/modules/esm/loader:683:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:603:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:163:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:253:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+  url: 'file:///C:/Users/langson/Desktop/Projects/niliq/backend/node_modules/@strapi/core/dist/configuration/get-dirs.mjs'
+}
+System.Management.Automation.RemoteException
+Node.js v24.19.0
+CHECK: installed patch target backend/node_modules/@strapi/core/dist/configuration/get-dirs.mjs
+TARGET_EXISTS: False
+PATCH_PACKAGE_VERSION: 8.0.1
+RESTORE: npm install exited 0; npm evidence logs repeated invalid or damaged lockfile warnings.
+LOCKFILE_DIFF: 806 lines changed (433 insertions, 403 deletions) compared with pre-restore tracked file.

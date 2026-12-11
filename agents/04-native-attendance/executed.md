@@ -30,3 +30,16 @@ Reconciled role changes:
 EVIDENCE: Not run: no implementation or heavy build was started because G2, G4, G5 and G6 are all not run. C:\Users\langson\Desktop\Projects\niliq\docs\status.md and C:\Users\langson\Desktop\Projects\niliq\agents\04-native-attendance\tasks.md; response entry RES-REQ-00-WORKFLOW-REFRESH-04.
 FILES CHANGED: C:\Users\langson\Desktop\Projects\niliq\agents\04-native-attendance\response.md; C:\Users\langson\Desktop\Projects\niliq\agents\04-native-attendance\executed.md
 
+### NAT-RESUME-2026-12-04 | 2026-12-04 | STATUS: BLOCKED
+ASKED: Resume agent 04-native-attendance work, answer new requests, and continue the next unfinished task.
+DONE: Re-read HOWTOAI.md, root context.md, agents/04-native-attendance/context.md, tasks.md, executed.md, response.md, requested.md, docs/status.md and docs/heavy-jobs.md in the required order. Rechecked the append-only response and request records. RES-REQ-00-WORKFLOW-REFRESH-04 is already answered; there is no new or unresolved requested item addressed to this agent.
+
+Gate reassessment:
+- NAT-01, NAT-02 and NAT-03: BLOCKED by G2 not run.
+- NAT-04 and NAT-05: BLOCKED by G4 not run.
+- NAT-06: BLOCKED by G5 not run.
+- NAT-07 and NAT-08: BLOCKED by G6 not run.
+- No task is marked DONE or PARTIAL in executed.md.
+EVIDENCE: C:\Users\langson\Desktop\Projects\niliq\docs\status.md; C:\Users\langson\Desktop\Projects\niliq\agents\04-native-attendance\tasks.md; C:\Users\langson\Desktop\Projects\niliq\agents\04-native-attendance\requested.md. No heavy job was started.
+FILES CHANGED: C:\Users\langson\Desktop\Projects\niliq\agents\04-native-attendance\executed.md
+

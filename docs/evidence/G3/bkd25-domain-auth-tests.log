@@ -1,0 +1,10 @@
+Task: BKD-25 domain-controller identity checks
+Command: npm run test:domain-controller-auth
+Exit code: 0
+Tests: 2 passed, 0 failed.
+Coverage verifies attendance-session start takes userId/accountType from ctx.state.user and ignores a spoofed body userId; records listing scopes its service call from ctx.state.user and preserves only normal filters from query.
+
+Command: node_modules/.bin/tsc.cmd --noEmit --incremental false
+Exit code: 0
+
+Not run: live HTTP requests or Strapi/database integration.

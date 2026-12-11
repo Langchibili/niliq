@@ -1,3 +1,157 @@
+import type { Core } from '@strapi/strapi';
 import { factories } from '@strapi/strapi';
+import {
+  canManageQueue,
+  findQueueEditorAccess,
+  resolveRelationId,
+} from '../../../utils/queue-access';
+import { resolveQueueNoShowWait } from '../../../utils/queue-no-show';
+import { validateQueuePayload } from '../../../utils/queue-validation';
 
-export default factories.createCoreController('api::queue.queue');
+function emitQueueUpdated(strapi: Core.Strapi, payload: Record<string, unknown>): void {
+  try {
+    strapi.eventHub.emit('queue:updated', payload);
+  } catch (error) {
+    const detail = error instanceof Error ? `${error.name}: ${error.message}` : 'Unknown error';
+    strapi.log.warn(
+      `[queue-event] queue:updated delivery failed: ${detail.replace(/[\r\n]/g, ' ').slice(0, 200)}`,
+    );
+  }
+}
+
+function requirementsPayload(value: unknown): Array<{ text: string; order: number }> {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter(
+      (item): item is { text: string; order: number } =>
+        Boolean(item) &&
+        typeof item === 'object' &&
+        typeof item.text === 'string' &&
+        typeof item.order === 'number',
+    )
+    .map(({ text, order }) => ({ text, order }))
+    .sort((left, right) => left.order - right.order);
+}
+
+export default factories.createCoreController('api::queue.queue', ({ strapi }) => ({
+  async create(ctx) {
+    const userId = ctx.state.user?.id;
+    if (!userId) return ctx.unauthorized('Authentication required');
+
+    const body = ctx.request.body ?? {};
+    const data = (body.data ?? body) as Record<string, unknown>;
+    const validated = validateQueuePayload(data.queueTitle, data.queueRequirements);
+    if (!validated.valid) return ctx.badRequest(validated.message);
+
+    const branchId = await resolveRelationId(strapi, 'api::branch.branch', data.queueBranch);
+    const access = await findQueueEditorAccess(strapi, userId);
+    if (!canManageQueue(access, branchId)) {
+      return ctx.forbidden('Only the queue admin for this branch or an app admin may create a queue');
+    }
+
+    if (data.queueNoShowMinutes === undefined || data.queueNoShowMinutes === null) {
+      data.queueNoShowMinutes = await resolveQueueNoShowWait(strapi, branchId);
+    }
+    data.queueTitle = validated.title;
+    data.queueRequirements = validated.requirements;
+    ctx.request.body = { data };
+    ctx.query.populate = ['queueRequirements', 'queueBranch', 'queueEntries'];
+    const response = await super.create(ctx);
+    const created = response?.data;
+    if (created && typeof created === 'object' && typeof created.documentId === 'string') {
+      emitQueueUpdated(strapi, {
+        queueDocumentId: created.documentId,
+        queueTitle: created.queueTitle,
+        queueRequirements: requirementsPayload(created.queueRequirements),
+      });
+    }
+    return response;
+  },
+
+  async update(ctx) {
+    const userId = ctx.state.user?.id;
+    if (!userId) return ctx.unauthorized('Authentication required');
+
+    const queue = await strapi.db.query('api::queue.queue').findOne({
+      where: { documentId: ctx.params.documentId },
+      select: ['id', 'queueTitle'],
+      populate: {
+        queueBranch: { select: ['id'] },
+        queueRequirements: true,
+      },
+    });
+    if (!queue) return ctx.notFound('Queue not found');
+
+    const access = await findQueueEditorAccess(strapi, userId);
+    if (!canManageQueue(access, queue.queueBranch?.id)) {
+      return ctx.forbidden('Only the queue admin for this branch or an app admin may edit a queue');
+    }
+
+    const body = ctx.request.body ?? {};
+    const data = (body.data ?? body) as Record<string, unknown>;
+    if ('queueTitle' in data || 'queueRequirements' in data) {
+      const validated = validateQueuePayload(
+        data.queueTitle ?? queue.queueTitle,
+        'queueRequirements' in data
+          ? data.queueRequirements
+          : ((queue.queueRequirements ?? []) as Array<{ text: string }>).map((item) => ({ text: item.text })),
+      );
+      if (!validated.valid) return ctx.badRequest(validated.message);
+      if ('queueTitle' in data) data.queueTitle = validated.title;
+      if ('queueRequirements' in data) data.queueRequirements = validated.requirements;
+    }
+    if ('queueBranch' in data) {
+      const newBranchId = await resolveRelationId(strapi, 'api::branch.branch', data.queueBranch);
+      if (!access.isAppAdmin && newBranchId !== queue.queueBranch?.id) {
+        return ctx.forbidden('A queue admin cannot move a queue to another branch');
+      }
+    }
+
+    ctx.request.body = { data };
+    ctx.query.populate = ['queueRequirements', 'queueBranch', 'queueEntries'];
+    const response = await super.update(ctx);
+    if ('queueTitle' in data || 'queueRequirements' in data) {
+      const updated = response?.data;
+      emitQueueUpdated(strapi, {
+        queueDocumentId:
+          updated && typeof updated === 'object' && typeof updated.documentId === 'string'
+            ? updated.documentId
+            : ctx.params.documentId,
+        queueTitle:
+          updated && typeof updated === 'object' && typeof updated.queueTitle === 'string'
+            ? updated.queueTitle
+            : data.queueTitle ?? queue.queueTitle,
+        queueRequirements: requirementsPayload(
+          updated && typeof updated === 'object' && Array.isArray(updated.queueRequirements)
+            ? updated.queueRequirements
+            : data.queueRequirements ?? queue.queueRequirements,
+        ),
+      });
+    }
+    return response;
+  },
+
+  async find(ctx) {
+    ctx.query.populate = ['queueRequirements', 'queueBranch'];
+    const response = await super.find(ctx);
+    const data = Array.isArray(response.data) ? response.data : [];
+    for (const queue of data) {
+      if (queue && typeof queue === 'object' && !Array.isArray(queue)) {
+        const row = queue as Record<string, unknown>;
+        if (row.queueRequirements == null) row.queueRequirements = [];
+      }
+    }
+    return response;
+  },
+
+  async findOne(ctx) {
+    ctx.query.populate = ['queueRequirements', 'queueBranch'];
+    const response = await super.findOne(ctx);
+    const data = response.data;
+    if (data && typeof data === 'object' && !Array.isArray(data)) {
+      const row = data as Record<string, unknown>;
+      if (row.queueRequirements == null) row.queueRequirements = [];
+    }
+    return response;
+  },
+}));

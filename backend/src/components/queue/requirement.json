@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_queue_requirements",
+  "info": {
+    "displayName": "Requirement",
+    "description": "Informational item a student should bring to be served"
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true,
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "order": {
+      "type": "integer",
+      "required": true,
+      "min": 0
+    }
+  }
+}

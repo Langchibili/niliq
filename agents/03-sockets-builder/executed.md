@@ -35,3 +35,40 @@ DONE: Created the main and device socket servers, configured main socket port 30
 EVIDENCE: node --check exit 0 for both entrypoints in docs/evidence/G2/sockets-check.log; main /health returned {status:"ok",service:"main-socket"}; device /health returned {status:"ok",service:"device-socket-server",mainSocketConnected:true}; persisted result in docs/evidence/G3/sockets-health.json.
 FILES CHANGED: sockets/main-socket/index.js; sockets/main-socket/package.json; sockets/main-socket/package-lock.json; sockets/device-socket-server/index.js; sockets/device-socket-server/package.json; sockets/device-socket-server/package-lock.json; docs/evidence/G2/sockets-check.log; docs/evidence/G3/sockets-health.json; docs/heavy-jobs.md; agents/03-sockets-builder/executed.md
 
+### REQ-00-PORTS-03 | 2026-12-04 | STATUS: DONE
+ASKED: Re-read the regenerated context/tasks and reconcile the current backend, frontend, main socket and device socket ports.
+DONE: Confirmed DEC-010 assignments and SKT-01/SKT-05 task scope. Updated the main socket default CORS origin from the stale localhost 3000 to localhost 3014, added 127.0.0.1:3014 and a bounded private-LAN-origin rule on port 3014, and retained main-socket 3005 and device-socket-server 3008. No gate status was changed.
+EVIDENCE: node --check exit 0 for sockets/main-socket/index.js; response appended to agents/00-orchestrator/response.md; root context DEC-010 and socket tasks SKT-01 through SKT-05.
+FILES CHANGED: sockets/main-socket/index.js; agents/00-orchestrator/response.md; agents/03-sockets-builder/executed.md
+
+### REQ-00-SOCKET-BKD16-001 | 2026-12-06 | STATUS: BLOCKED
+ASKED: Reconcile BKD-16 with SKT-03 and answer the backend socket requests without bypassing gate rules.
+DONE: Answered REQ-02-backend-builder-010 and REQ-02-backend-builder-011 as blocked. Confirmed G4 is not run and SKT-03 cannot be implemented. Specified only the backend temporary alignment: canonical SKT-03 names, queueTitle, ordered queueRequirements [{text, order}], [] when empty, and no secrets or unrelated student data. No socket contract file, ingress code, gate status or server was changed.
+EVIDENCE: docs/status.md G4 not run; agents/03-sockets-builder/tasks.md SKT-03; docs/socket-events.md heading only; main-socket/index.js no business-event receiver; responses appended to agents/02-backend-builder/response.md and agents/00-orchestrator/response.md.
+FILES CHANGED: agents/02-backend-builder/response.md; agents/00-orchestrator/response.md; agents/03-sockets-builder/executed.md
+
+### SKT-02 | 2026-12-07 | STATUS: DONE
+ASKED: Verify Strapi JWT connections, derive user identity, remove user-supplied identity trust, and isolate rooms.
+DONE: Main and device sockets now verify Bearer/handshake JWT tokens against /api/users/me, derive userId from the verified response, use explicit user/course/session/queue rooms, reject anonymous connections, and accept a room join only through the server authorization endpoint. Main socket has an authenticated backend-ingress path. The stale localhost 3000 origin was replaced with 3014 and private-LAN origin handling.
+EVIDENCE: npm auth test exit 0; docs/evidence/SKT-02-auth-test.log; mock test proved anonymous refusal and user-101/user-202 isolation.
+FILES CHANGED: sockets/main-socket/index.js; sockets/device-socket-server/index.js; docs/evidence/SKT-02-auth-test.log
+
+### SKT-03 | 2026-12-07 | STATUS: DONE
+ASKED: Write the complete socket event catalogue and send it to backend.
+DONE: Added the four canonical attendance and queue events, location:update, payload/sender/receiver/room examples, queue requirements shape, backend ingress endpoint/authentication and privacy rules. Appended backend acknowledgement and no-secret test instructions to the backend response ledger.
+EVIDENCE: docs/socket-events.md; agents/02-backend-builder/response.md RES-REQ-02-backend-builder-011.
+FILES CHANGED: docs/socket-events.md; agents/02-backend-builder/response.md
+
+### SKT-04 | 2026-12-07 | STATUS: PARTIAL
+ASKED: Send authenticated device location updates to the correct account and avoid background tracking.
+DONE: Device server now awaits verified JWT identity, rejects unregistered or mismatched device IDs, derives userId from the verified account, posts location with authorization to the backend location route, forwards location only to the verified user room, and has no background tracking.
+EVIDENCE: mock backend location test exit 0; docs/evidence/SKT-04-location-routing.log. Live persistence/query is not claimed.
+BLOCKED-NEED: Backend owns and must expose /api/devices/location and preserve a live location route/row evidence; the backend route was not added or tested.
+FILES CHANGED: sockets/device-socket-server/index.js; docs/evidence/SKT-04-location-routing.log
+
+### SKT-05 | 2026-12-07 | STATUS: DONE
+ASKED: Verify reconnect behavior and absence of ghost entries after a main socket restart.
+DONE: Started main and device sockets with a mock backend and one registered test device, stopped and restarted only the main socket, and confirmed the device bridge reconnected. Registered-device count remained 1 before and after and mainSocketConnected remained true.
+EVIDENCE: docs/evidence/SKT-05-reconnect.log; task-owned processes stopped and ports 3005/3008 left free.
+FILES CHANGED: docs/evidence/SKT-05-reconnect.log; docs/heavy-jobs.md
+

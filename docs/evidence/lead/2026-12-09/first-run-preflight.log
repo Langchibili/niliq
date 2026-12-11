@@ -1,0 +1,836 @@
+COMMAND: Get-Command adb,node,npm,netstat; netstat -ano; adb devices -l; git -C C:\Users\langson\Desktop\Projects\niliq status --short; git -C C:\Users\langson\Desktop\Projects\niliq diff --stat | EXIT: 0 | DATE: 2026-12-09
+TOOLS
+C:\Users\langson\AppData\Local\Android\Sdk\platform-tools\adb.exe
+C:\Program Files\nodejs\node.exe
+C:\Program Files\nodejs\npm
+C:\Program Files\nodejs\npm.cmd
+C:\Windows\System32\NETSTAT.EXE
+
+PORTS
+
+Active Connections
+
+  Proto  Local Address          Foreign Address        State           PID
+  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       1428
+  TCP    0.0.0.0:445            0.0.0.0:0              LISTENING       4
+  TCP    0.0.0.0:1344           0.0.0.0:0              LISTENING       3372
+  TCP    0.0.0.0:1377           0.0.0.0:0              LISTENING       35624
+  TCP    0.0.0.0:3306           0.0.0.0:0              LISTENING       7084
+  TCP    0.0.0.0:5040           0.0.0.0:0              LISTENING       6336
+  TCP    0.0.0.0:5357           0.0.0.0:0              LISTENING       4
+  TCP    0.0.0.0:7680           0.0.0.0:0              LISTENING       9604
+  TCP    0.0.0.0:33060          0.0.0.0:0              LISTENING       7084
+  TCP    0.0.0.0:49664          0.0.0.0:0              LISTENING       1100
+  TCP    0.0.0.0:49665          0.0.0.0:0              LISTENING       888
+  TCP    0.0.0.0:49666          0.0.0.0:0              LISTENING       1072
+  TCP    0.0.0.0:49667          0.0.0.0:0              LISTENING       2464
+  TCP    0.0.0.0:49668          0.0.0.0:0              LISTENING       4808
+  TCP    0.0.0.0:49670          0.0.0.0:0              LISTENING       1044
+  TCP    0.0.0.0:61843          0.0.0.0:0              LISTENING       52268
+  TCP    127.0.0.1:3306         127.0.0.1:54367        ESTABLISHED     7084
+  TCP    127.0.0.1:5037         0.0.0.0:0              LISTENING       38532
+  TCP    127.0.0.1:49677        127.0.0.1:49678        ESTABLISHED     7084
+  TCP    127.0.0.1:49678        127.0.0.1:49677        ESTABLISHED     7084
+  TCP    127.0.0.1:49679        127.0.0.1:49680        ESTABLISHED     7084
+  TCP    127.0.0.1:49680        127.0.0.1:49679        ESTABLISHED     7084
+  TCP    127.0.0.1:50786        127.0.0.1:50787        ESTABLISHED     38532
+  TCP    127.0.0.1:50787        127.0.0.1:50786        ESTABLISHED     38532
+  TCP    127.0.0.1:52119        0.0.0.0:0              LISTENING       35896
+  TCP    127.0.0.1:54367        127.0.0.1:3306         ESTABLISHED     60876
+  TCP    127.0.0.1:56119        0.0.0.0:0              LISTENING       50212
+  TCP    172.29.80.1:139        0.0.0.0:0              LISTENING       4
+  TCP    192.168.43.207:139     0.0.0.0:0              LISTENING       4
+  TCP    192.168.43.207:49159   172.217.118.4:443      TIME_WAIT       0
+  TCP    192.168.43.207:49318   143.204.4.113:443      TIME_WAIT       0
+  TCP    192.168.43.207:49433   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:49656   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:49750   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:49808   102.132.104.60:443     ESTABLISHED     63672
+  TCP    192.168.43.207:49867   51.132.193.111:443     TIME_WAIT       0
+  TCP    192.168.43.207:50060   192.178.223.188:443    ESTABLISHED     63672
+  TCP    192.168.43.207:50512   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:50558   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:50685   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:50859   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:50860   4.150.223.99:443       TIME_WAIT       0
+  TCP    192.168.43.207:50966   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:51102   192.178.223.188:443    ESTABLISHED     63672
+  TCP    192.168.43.207:51200   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:51201   172.67.160.251:443     TIME_WAIT       0
+  TCP    192.168.43.207:51310   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:51423   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:51514   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:51593   20.118.198.33:443      ESTABLISHED     47552
+  TCP    192.168.43.207:51626   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:51796   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:51845   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:51933   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:52009   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:52173   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:52193   192.178.223.188:443    ESTABLISHED     63672
+  TCP    192.168.43.207:52194   43.134.3.224:443       ESTABLISHED     63672
+  TCP    192.168.43.207:52236   140.82.113.22:443      ESTABLISHED     26388
+  TCP    192.168.43.207:52254   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:52283   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:52507   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:52618   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:52698   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:52761   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:52793   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:52808   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:52892   172.67.71.102:443      TIME_WAIT       0
+  TCP    192.168.43.207:52915   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:52916   140.82.112.21:443      ESTABLISHED     50212
+  TCP    192.168.43.207:52917   140.82.112.21:443      FIN_WAIT_1      50212
+  TCP    192.168.43.207:52918   140.82.112.21:443      FIN_WAIT_1      50212
+  TCP    192.168.43.207:52919   140.82.112.21:443      ESTABLISHED     50212
+  TCP    192.168.43.207:52920   140.82.112.21:443      FIN_WAIT_1      50212
+  TCP    192.168.43.207:52986   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:53013   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:53150   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:53326   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:53435   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:53528   104.18.53.73:443       TIME_WAIT       0
+  TCP    192.168.43.207:53540   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:53677   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:53845   52.98.20.162:443       ESTABLISHED     24420
+  TCP    192.168.43.207:53847   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:53984   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:54034   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:54178   192.178.223.188:443    ESTABLISHED     63672
+  TCP    192.168.43.207:54219   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:54270   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:54337   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:54619   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:54678   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:54693   172.67.160.251:443     ESTABLISHED     63672
+  TCP    192.168.43.207:54850   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:54882   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:55020   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:55508   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:55522   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:55579   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:55640   3.233.158.19:443       ESTABLISHED     63672
+  TCP    192.168.43.207:55645   4.150.223.99:443       ESTABLISHED     50212
+  TCP    192.168.43.207:55964   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:56373   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:56424   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:56567   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:56684   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:57011   140.82.112.21:443      CLOSE_WAIT      26388
+  TCP    192.168.43.207:57250   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:57388   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:57505   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:57552   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:57757   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:57804   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:57900   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:58161   4.150.223.100:443      TIME_WAIT       0
+  TCP    192.168.43.207:58232   104.18.49.184:443      TIME_WAIT       0
+  TCP    192.168.43.207:58282   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:58402   20.118.198.34:443      TIME_WAIT       0
+  TCP    192.168.43.207:58533   3.216.215.202:443      TIME_WAIT       0
+  TCP    192.168.43.207:58544   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:58568   142.251.156.119:443    TIME_WAIT       0
+  TCP    192.168.43.207:58584   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:58796   151.101.194.145:443    ESTABLISHED     63672
+  TCP    192.168.43.207:58798   74.151.238.136:443     TIME_WAIT       0
+  TCP    192.168.43.207:58841   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:58891   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:59004   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:59022   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:59116   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:59156   20.150.244.245:443     ESTABLISHED     37988
+  TCP    192.168.43.207:59157   4.150.223.99:443       TIME_WAIT       0
+  TCP    192.168.43.207:59268   140.82.113.22:443      ESTABLISHED     26388
+  TCP    192.168.43.207:59269   140.82.113.22:443      ESTABLISHED     26388
+  TCP    192.168.43.207:59363   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:59432   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:59906   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:59928   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:59929   20.42.65.92:443        TIME_WAIT       0
+  TCP    192.168.43.207:60137   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:60159   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:60224   20.184.175.22:443      ESTABLISHED     37988
+  TCP    192.168.43.207:60286   192.178.223.188:5228   ESTABLISHED     63672
+  TCP    192.168.43.207:60296   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:60589   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:60611   150.171.109.4:443      ESTABLISHED     37988
+  TCP    192.168.43.207:60751   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:60757   20.52.64.207:443       TIME_WAIT       0
+  TCP    192.168.43.207:60772   4.150.223.99:443       ESTABLISHED     50212
+  TCP    192.168.43.207:60867   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:60872   4.150.223.115:443      TIME_WAIT       0
+  TCP    192.168.43.207:60931   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:60947   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:61019   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:61079   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:61081   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:61425   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:61431   20.42.65.92:443        TIME_WAIT       0
+  TCP    192.168.43.207:61432   20.42.65.92:443        TIME_WAIT       0
+  TCP    192.168.43.207:61433   20.42.65.92:443        TIME_WAIT       0
+  TCP    192.168.43.207:61441   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:61488   192.178.223.188:5228   ESTABLISHED     63672
+  TCP    192.168.43.207:61495   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:61742   172.67.160.251:443     TIME_WAIT       0
+  TCP    192.168.43.207:61830   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:61963   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:62042   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:62489   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:62531   104.18.53.184:443      ESTABLISHED     63672
+  TCP    192.168.43.207:62818   4.207.247.138:443      ESTABLISHED     5052
+  TCP    192.168.43.207:62938   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:62997   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:63043   151.101.194.145:443    ESTABLISHED     63672
+  TCP    192.168.43.207:63048   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:63380   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:63395   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:63661   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:63662   20.42.65.92:443        TIME_WAIT       0
+  TCP    192.168.43.207:63698   192.178.223.188:443    ESTABLISHED     63672
+  TCP    192.168.43.207:63858   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:63967   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:64213   3.233.158.19:443       ESTABLISHED     63672
+  TCP    192.168.43.207:64357   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:64365   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:64453   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:64546   192.168.43.1:53        TIME_WAIT       0
+  TCP    192.168.43.207:64867   151.101.194.145:443    ESTABLISHED     63672
+  TCP    192.168.43.207:64995   104.18.48.30:443       ESTABLISHED     63672
+  TCP    192.168.43.207:64996   4.150.223.99:443       TIME_WAIT       0
+  TCP    192.168.43.207:65518   192.178.54.97:443      TIME_WAIT       0
+  TCP    [::]:135               [::]:0                 LISTENING       1428
+  TCP    [::]:445               [::]:0                 LISTENING       4
+  TCP    [::]:3306              [::]:0                 LISTENING       7084
+  TCP    [::]:5357              [::]:0                 LISTENING       4
+  TCP    [::]:7680              [::]:0                 LISTENING       9604
+  TCP    [::]:33060             [::]:0                 LISTENING       7084
+  TCP    [::]:49664             [::]:0                 LISTENING       1100
+  TCP    [::]:49665             [::]:0                 LISTENING       888
+  TCP    [::]:49666             [::]:0                 LISTENING       1072
+  TCP    [::]:49667             [::]:0                 LISTENING       2464
+  TCP    [::]:49668             [::]:0                 LISTENING       4808
+  TCP    [::]:49670             [::]:0                 LISTENING       1044
+  TCP    [::1]:42050            [::]:0                 LISTENING       28380
+  TCP    [::1]:49669            [::]:0                 LISTENING       5792
+  UDP    0.0.0.0:53             *:*                                    4060
+  UDP    0.0.0.0:123            *:*                                    7672
+  UDP    0.0.0.0:3702           *:*                                    29764
+  UDP    0.0.0.0:3702           *:*                                    29764
+  UDP    0.0.0.0:5050           *:*                                    6336
+  UDP    0.0.0.0:5353           *:*                                    63672
+  UDP    0.0.0.0:5353           *:*                                    24184
+  UDP    0.0.0.0:5353           *:*                                    24184
+  UDP    0.0.0.0:5353           *:*                                    63672
+  UDP    0.0.0.0:5353           *:*                                    63672
+  UDP    0.0.0.0:5353           *:*                                    24184
+  UDP    0.0.0.0:5353           *:*                                    63672
+  UDP    0.0.0.0:5353           *:*                                    63672
+  UDP    0.0.0.0:5353           *:*                                    63672
+  UDP    0.0.0.0:5353           *:*                                    2528
+  UDP    0.0.0.0:5353           *:*                                    63672
+  UDP    0.0.0.0:5353           *:*                                    63672
+  UDP    0.0.0.0:5353           *:*                                    63672
+  UDP    0.0.0.0:5353           *:*                                    38532
+  UDP    0.0.0.0:5353           *:*                                    63672
+  UDP    0.0.0.0:5353           *:*                                    63672
+  UDP    0.0.0.0:5353           *:*                                    38532
+  UDP    0.0.0.0:5353           *:*                                    24184
+  UDP    0.0.0.0:5353           *:*                                    63672
+  UDP    0.0.0.0:5355           *:*                                    2528
+  UDP    0.0.0.0:49551          192.178.54.142:443                     63672
+  UDP    0.0.0.0:49580          *:*                                    63672
+  UDP    0.0.0.0:49581          *:*                                    63672
+  UDP    0.0.0.0:49772          142.251.150.119:443                    63672
+  UDP    0.0.0.0:50072          *:*                                    63672
+  UDP    0.0.0.0:50073          *:*                                    63672
+  UDP    0.0.0.0:50074          *:*                                    63672
+  UDP    0.0.0.0:50075          *:*                                    63672
+  UDP    0.0.0.0:50515          *:*                                    2528
+  UDP    0.0.0.0:51758          104.18.50.226:443                      63672
+  UDP    0.0.0.0:51759          *:*                                    63672
+  UDP    0.0.0.0:51760          *:*                                    63672
+  UDP    0.0.0.0:52357          142.251.152.4:443                      63672
+  UDP    0.0.0.0:54589          *:*                                    29764
+  UDP    0.0.0.0:56123          172.67.160.251:443                     63672
+  UDP    0.0.0.0:56223          *:*                                    4060
+  UDP    0.0.0.0:56224          *:*                                    4060
+  UDP    0.0.0.0:56548          104.18.55.64:443                       63672
+  UDP    0.0.0.0:57383          172.67.160.251:443                     63672
+  UDP    0.0.0.0:57540          104.18.48.30:443                       63672
+  UDP    0.0.0.0:58106          104.21.48.243:443                      63672
+  UDP    0.0.0.0:58256          *:*                                    63672
+  UDP    0.0.0.0:58257          *:*                                    63672
+  UDP    0.0.0.0:58258          *:*                                    63672
+  UDP    0.0.0.0:58259          *:*                                    63672
+  UDP    0.0.0.0:58260          *:*                                    63672
+  UDP    0.0.0.0:58261          *:*                                    63672
+  UDP    0.0.0.0:62489          *:*                                    63672
+  UDP    0.0.0.0:62490          *:*                                    63672
+  UDP    0.0.0.0:63901          *:*                                    2528
+  UDP    0.0.0.0:65068          142.251.154.119:443                    63672
+  UDP    127.0.0.1:1900         *:*                                    8228
+  UDP    127.0.0.1:49664        127.0.0.1:49664                        4932
+  UDP    127.0.0.1:56567        *:*                                    8228
+  UDP    127.0.0.1:57635        *:*                                    38532
+  UDP    127.0.0.1:57636        127.0.0.1:57635                        38532
+  UDP    172.29.80.1:137        *:*                                    4
+  UDP    172.29.80.1:138        *:*                                    4
+  UDP    172.29.80.1:1900       *:*                                    8228
+  UDP    172.29.80.1:2177       *:*                                    14560
+  UDP    172.29.80.1:56568      *:*                                    8228
+  UDP    192.168.43.207:137     *:*                                    4
+  UDP    192.168.43.207:138     *:*                                    4
+  UDP    192.168.43.207:1900    *:*                                    8228
+  UDP    192.168.43.207:2177    *:*                                    14560
+  UDP    192.168.43.207:56566   *:*                                    8228
+  UDP    [::]:123               *:*                                    7672
+  UDP    [::]:3702              *:*                                    29764
+  UDP    [::]:3702              *:*                                    29764
+  UDP    [::]:5353              *:*                                    63672
+  UDP    [::]:5353              *:*                                    24184
+  UDP    [::]:5353              *:*                                    63672
+  UDP    [::]:5353              *:*                                    63672
+  UDP    [::]:5353              *:*                                    2528
+  UDP    [::]:5353              *:*                                    63672
+  UDP    [::]:5353              *:*                                    63672
+  UDP    [::]:5353              *:*                                    63672
+  UDP    [::]:5353              *:*                                    24184
+  UDP    [::]:5355              *:*                                    2528
+  UDP    [::]:49581             *:*                                    63672
+  UDP    [::]:50073             *:*                                    63672
+  UDP    [::]:50075             *:*                                    63672
+  UDP    [::]:50515             *:*                                    2528
+  UDP    [::]:51760             *:*                                    63672
+  UDP    [::]:54590             *:*                                    29764
+  UDP    [::]:56225             *:*                                    4060
+  UDP    [::]:58257             *:*                                    63672
+  UDP    [::]:58259             *:*                                    63672
+  UDP    [::]:58261             *:*                                    63672
+  UDP    [::]:62490             *:*                                    63672
+  UDP    [::]:63901             *:*                                    2528
+  UDP    [::1]:1900             *:*                                    8228
+  UDP    [::1]:56564            *:*                                    8228
+  UDP    [fe80::9ab:8515:da8e:b72%44]:1900  *:*                                    8228
+  UDP    [fe80::9ab:8515:da8e:b72%44]:2177  *:*                                    14560
+  UDP    [fe80::9ab:8515:da8e:b72%44]:56565  *:*                                    8228
+  UDP    [fe80::123d:71fd:7125:cc48%9]:1900  *:*                                    8228
+  UDP    [fe80::123d:71fd:7125:cc48%9]:2177  *:*                                    14560
+  UDP    [fe80::123d:71fd:7125:cc48%9]:56563  *:*                                    8228
+
+ADB
+List of devices attached
+
+
+GIT STATUS
+ M agents/00-orchestrator/executed.md
+ M agents/00-orchestrator/requested.md
+ M agents/00-orchestrator/response.md
+ M agents/01-documenter/response.md
+ M agents/02-backend-builder/executed.md
+ M agents/02-backend-builder/requested.md
+ M agents/02-backend-builder/response.md
+ M agents/03-sockets-builder/executed.md
+ M agents/03-sockets-builder/requested.md
+ M agents/03-sockets-builder/response.md
+ M agents/04-native-attendance/executed.md
+ M agents/04-native-attendance/response.md
+ M agents/05-admin-app-builder/executed.md
+ M agents/05-admin-app-builder/requested.md
+ M agents/05-admin-app-builder/response.md
+ M agents/06-student-app-builder/executed.md
+ M agents/06-student-app-builder/requested.md
+ M agents/06-student-app-builder/response.md
+ M agents/07-web-builder/executed.md
+ M agents/07-web-builder/requested.md
+ M agents/07-web-builder/response.md
+ M agents/08-qa/executed.md
+ M agents/08-qa/response.md
+ M agents/09-security-reviewer/response.md
+ M agents/10-independent-reviewer/executed.md
+ M agents/10-independent-reviewer/requested.md
+ M agents/10-independent-reviewer/response.md
+ M backend/.env.example
+ M backend/config/middlewares.ts
+ M backend/dist/config/middlewares.js
+ M backend/dist/src/api/admn-setting/controllers/admn-setting.js
+ M backend/dist/src/api/queue/content-types/queue/schema.json
+ M backend/dist/src/api/queue/controllers/queue.js
+ M backend/dist/src/api/queue/routes/queue.js
+ M backend/dist/src/index.js
+ M backend/dist/tsconfig.tsbuildinfo
+ M backend/package-lock.json
+ M backend/package.json
+ M backend/src/api/admn-setting/controllers/admn-setting.ts
+ M backend/src/api/admn-setting/routes/admn-setting.ts
+ M backend/src/api/attendance-record/content-types/attendance-record/schema.json
+ M backend/src/api/attendance-record/controllers/attendance-record.ts
+ M backend/src/api/attendance-record/routes/attendance-record.ts
+ M backend/src/api/attendance-record/services/attendance-record.ts
+ M backend/src/api/branch/routes/branch.ts
+ M backend/src/api/building/routes/building.ts
+ M backend/src/api/country/routes/country.ts
+ M backend/src/api/course/routes/course.ts
+ M backend/src/api/face-template/routes/face-template.ts
+ M backend/src/api/lecture/routes/lecture.ts
+ M backend/src/api/otp-code/content-types/otp-code/schema.json
+ M backend/src/api/otp-code/routes/otp-code.ts
+ M backend/src/api/program/routes/program.ts
+ M backend/src/api/queue-entry/controllers/queue-entry.ts
+ M backend/src/api/queue-entry/routes/queue-entry.ts
+ M backend/src/api/queue-entry/services/queue-entry.ts
+ M backend/src/api/queue/content-types/queue/schema.json
+ M backend/src/api/queue/controllers/queue.ts
+ M backend/src/api/queue/routes/queue.ts
+ M backend/src/api/room/controllers/room.ts
+ M backend/src/api/room/routes/room.ts
+ M backend/src/api/staff-member/controllers/staff-member.ts
+ M backend/src/api/staff-member/routes/staff-member.ts
+ M backend/src/api/student/content-types/student/schema.json
+ M backend/src/api/student/controllers/student.ts
+ M backend/src/api/student/routes/student.ts
+ M backend/src/api/student/services/student.ts
+ M backend/src/api/town/routes/town.ts
+ M backend/src/api/university/routes/university.ts
+ M backend/src/index.ts
+ M docs/INDEX.md
+ M docs/api-contract.md
+ M docs/decisions.md
+ M docs/evidence/G2/backend-build.log
+ M docs/evidence/G3/admin-front-screen.png
+ M docs/evidence/G3/backend-start.log
+ M docs/heavy-jobs.md
+ M docs/needs-human.md
+ M docs/review-log.md
+ M docs/socket-events.md
+ M docs/status.md
+ M docs/test-plan.md
+ M docs/web-spec.md
+ M frontend/README.md
+ M frontend/app/globals.css
+ M frontend/app/layout.js
+ M frontend/app/page.js
+ M sockets/device-socket-server/index.js
+ M sockets/main-socket/index.js
+ M sockets/main-socket/node_modules/.package-lock.json
+ M sockets/main-socket/package-lock.json
+ M sockets/main-socket/package.json
+?? LeadAgentDocs/
+?? backend/config/cron-tasks.ts
+?? backend/patches/
+?? backend/src/api/absence-reason/
+?? backend/src/api/attendance-record/routes/check-in.ts
+?? backend/src/api/attendance-session/
+?? backend/src/api/audit-log/
+?? backend/src/api/auth-flow/
+?? backend/src/api/device/
+?? backend/src/api/enrollment/
+?? backend/src/api/otp-code/content-types/otp-code/lifecycles.ts
+?? backend/src/api/pending-enrollment/
+?? backend/src/api/places/
+?? backend/src/api/queue-entry/routes/custom-queue-entry.ts
+?? backend/src/api/records/
+?? backend/src/api/settings/
+?? backend/src/api/student/routes/custom-student.ts
+?? backend/src/components/
+?? backend/src/extensions/users-permissions/
+?? backend/src/middlewares/
+?? backend/src/policies/
+?? backend/src/services/
+?? backend/src/utils/attendance-record-status.ts
+?? backend/src/utils/auth-flow.ts
+?? backend/src/utils/auth-policy.ts
+?? backend/src/utils/backend-bootstrap.ts
+?? backend/src/utils/bluetooth-token.ts
+?? backend/src/utils/checkin-policy.ts
+?? backend/src/utils/core-route-policies.ts
+?? backend/src/utils/course-lifecycle.ts
+?? backend/src/utils/device-key.ts
+?? backend/src/utils/enrollment-auth.ts
+?? backend/src/utils/enrollment-credential.ts
+?? backend/src/utils/face-template-crypto.ts
+?? backend/src/utils/geometry.ts
+?? backend/src/utils/otp.ts
+?? backend/src/utils/queue-access.ts
+?? backend/src/utils/queue-no-show.ts
+?? backend/src/utils/queue-validation.ts
+?? backend/src/utils/rebind.ts
+?? backend/src/utils/scheduled-jobs.ts
+?? backend/src/utils/settings-resolver.ts
+?? backend/src/utils/socket-event-bridge.ts
+?? backend/src/utils/strictness.ts
+?? backend/src/utils/student-retention.ts
+?? backend/src/utils/user-lifecycle.ts
+?? backend/tests/
+?? backend/types/
+?? create-lead-agent.js
+?? docs/evidence/G1/
+?? docs/evidence/G2/backend-build-20261205.log
+?? docs/evidence/G2/bkd04-static-recheck.log
+?? docs/evidence/G2/web-build-20261207.log
+?? docs/evidence/G3/backend-bkd16-bkd27-typecheck.log
+?? docs/evidence/G3/backend-followup-typecheck.log
+?? docs/evidence/G3/backend-start-20261206.endpoint.json
+?? docs/evidence/G3/backend-start-20261206.stderr.log
+?? docs/evidence/G3/backend-start-20261206.stdout.log
+?? docs/evidence/G3/bkd04-course-controller-tests.log
+?? docs/evidence/G3/bkd06-followup-checks.log
+?? docs/evidence/G3/bkd06-otp-tests.log
+?? docs/evidence/G3/bkd06-typecheck.log
+?? docs/evidence/G3/bkd07-policy-tests.log
+?? docs/evidence/G3/bkd08-diff-check.log
+?? docs/evidence/G3/bkd08-encryption-tests.log
+?? docs/evidence/G3/bkd08-typecheck.log
+?? docs/evidence/G3/bkd09-typecheck.log
+?? docs/evidence/G3/bkd10-typecheck.log
+?? docs/evidence/G3/bkd11-event-failure-followup.log
+?? docs/evidence/G3/bkd11-event-failure-typecheck.log
+?? docs/evidence/G3/bkd13-missed-pagination-followup.log
+?? docs/evidence/G3/bkd13-missed-pagination-typecheck.log
+?? docs/evidence/G3/bkd14-no-show-setting-tests.log
+?? docs/evidence/G3/bkd14-queue-workflow-verification.log
+?? docs/evidence/G3/bkd14-staff-email-link-tests.log
+?? docs/evidence/G3/bkd14-staff-email-link-typecheck.log
+?? docs/evidence/G3/bkd15-diff-check.log
+?? docs/evidence/G3/bkd15-enrollment-completion-audit.log
+?? docs/evidence/G3/bkd15-retention-tests-followup.log
+?? docs/evidence/G3/bkd15-typecheck.log
+?? docs/evidence/G3/bkd16-socket-bridge-tests.log
+?? docs/evidence/G3/bkd17-queue-controller-verification.log
+?? docs/evidence/G3/bkd19-policy-matrix-followup.log
+?? docs/evidence/G3/bkd20-21-followup-checks.log
+?? docs/evidence/G3/bkd20-binding-tests.log
+?? docs/evidence/G3/bkd20-device-policy-tests.log
+?? docs/evidence/G3/bkd20-typecheck.log
+?? docs/evidence/G3/bkd21-strictness-tests.log
+?? docs/evidence/G3/bkd21-typecheck.log
+?? docs/evidence/G3/bkd22-lodash-cjs-interop-probe-20261208.log
+?? docs/evidence/G3/bkd22-lodash-import-diagnosis.log
+?? docs/evidence/G3/bkd22-p0018-incremental-assessment-20261209.log
+?? docs/evidence/G3/bkd22-p0018-npm-install-20261209.log
+?? docs/evidence/G3/bkd22-p0018-package-lock-baseline-20261209.json
+?? docs/evidence/G3/bkd22-p0018-preinstall-baseline-20261209.log
+?? docs/evidence/G3/bkd22-patch-package-restore-20261208.log
+?? docs/evidence/G3/bkd22-patch-package-verification-20261208.log
+?? docs/evidence/G3/bkd22-startup-instrumentation-typecheck.log
+?? docs/evidence/G3/bkd22-static-startup-diagnosis-20261208.log
+?? docs/evidence/G3/bkd22-strapi565-compatibility-check-20261208.log
+?? docs/evidence/G3/bkd23-followup-checks.log
+?? docs/evidence/G3/bkd23-lifecycle-tests.log
+?? docs/evidence/G3/bkd23-typecheck.log
+?? docs/evidence/G3/bkd24-followup-checks.log
+?? docs/evidence/G3/bkd24-otp-tests.log
+?? docs/evidence/G3/bkd24-typecheck.log
+?? docs/evidence/G3/bkd25-domain-auth-tests.log
+?? docs/evidence/G3/bkd25-route-inventory-tests.log
+?? docs/evidence/G3/bkd25-typecheck.log
+?? docs/evidence/G3/bkd26-geometry-tests.log
+?? docs/evidence/G3/bkd26-lifecycle-tests.log
+?? docs/evidence/G3/bkd26-queue-event-diff-check.log
+?? docs/evidence/G3/bkd26-queue-event-typecheck.log
+?? docs/evidence/G3/bkd26-typecheck.log
+?? docs/evidence/G3/bkd27-cron-tests.log
+?? docs/evidence/G3/bkd27-diff-check.log
+?? docs/evidence/G3/bkd27-retention-schedule-followup.log
+?? docs/evidence/G3/bkd27-session-tests.log
+?? docs/evidence/G3/bkd27-setting-controller-tests.log
+?? docs/evidence/G3/bkd27-settings-tests.log
+?? docs/evidence/G3/bkd27-typecheck.log
+?? docs/evidence/G3/bkd28-followup-checks.log
+?? docs/evidence/G3/bkd28-policy-tests.log
+?? docs/evidence/G3/bkd28-typecheck.log
+?? docs/evidence/G3/reuse-admin-init.body.json
+?? docs/evidence/G3/reuse-health.body.json
+?? docs/evidence/G3/student-device-check-2026-12-05.log
+?? docs/evidence/G3/student-first-screen.png
+?? docs/evidence/G3/student-metro-2026-12-04.log
+?? docs/evidence/G3/student-metro-ci.log
+?? docs/evidence/G3/student-metro.log
+?? docs/evidence/G3/student-screen-check.png
+?? docs/evidence/G3/test-attendance-session-bkd10-followup.log
+?? docs/evidence/G3/test-bluetooth-token-bkd10-followup.log
+?? docs/evidence/G3/test-bootstrap-cron-bkd08.log
+?? docs/evidence/G3/test-bootstrap-cron-bkd10-followup.log
+?? docs/evidence/G3/test-bootstrap-cron-bkd27.log
+?? docs/evidence/G3/test-checkin-service-bkd15.log
+?? docs/evidence/G3/test-enrollment-bkd08.log
+?? docs/evidence/G3/test-enrollment-security-bkd08.log
+?? docs/evidence/G3/test-messaging-bkd08.log
+?? docs/evidence/G3/test-otp-auth-bkd08.log
+?? docs/evidence/G3/test-otp-auth-bkd15.log
+?? docs/evidence/G3/test-places-service-bkd09-followup.log
+?? docs/evidence/G3/test-queue-entry-bkd26-followup.log
+?? docs/evidence/G3/test-queue-no-show-bkd26-followup.log
+?? docs/evidence/G3/test-queue-requirements-bkd26-followup.log
+?? docs/evidence/G3/test-route-inventory-bkd08.log
+?? docs/evidence/G3/test-route-inventory-bkd15.log
+?? docs/evidence/G3/test-route-inventory-bkd26-followup.log
+?? docs/evidence/G3/test-route-inventory-bkd27.log
+?? docs/evidence/G3/test-student-retention-bkd15.log
+?? docs/evidence/G5/
+?? docs/evidence/SKT-02-auth-test.log
+?? docs/evidence/SKT-04-location-routing.log
+?? docs/evidence/SKT-05-reconnect.log
+?? docs/evidence/WEB-IMPLEMENTATION/
+?? docs/evidence/WEB-PORTS-FOUNDATION/
+?? docs/evidence/lead/
+?? frontend/app/attendance/
+?? frontend/app/courses/
+?? frontend/app/embed/
+?? frontend/app/portal/
+?? frontend/app/queues/
+?? frontend/app/settings/
+?? frontend/components/
+?? frontend/lib/
+?? sockets/main-socket/mock-backend.js
+?? sockets/main-socket/node_modules/engine.io-client/
+?? sockets/main-socket/node_modules/socket.io-client/
+?? sockets/main-socket/node_modules/xmlhttprequest-ssl/
+?? sockets/main-socket/test-auth.js
+
+GIT DIFF STAT
+git : warning: in the working copy of 'agents/00-orchestrator/executed.md', LF will be replaced by CRLF the next time 
+Git touches it
+At line:2 char:627
++ ... -short) 2>&1 | Out-String; $gitDiff=(git -C $root diff --stat) 2>&1 | ...
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (warning: in the... Git touches it:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+warning: in the working copy of 'agents/00-orchestrator/requested.md', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'agents/00-orchestrator/response.md', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'agents/01-documenter/response.md', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'agents/02-backend-builder/executed.md', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'agents/02-backend-builder/requested.md', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'agents/02-backend-builder/response.md', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'agents/03-sockets-builder/executed.md', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'agents/03-sockets-builder/requested.md', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'agents/03-sockets-builder/response.md', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'agents/04-native-attendance/executed.md', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'agents/04-native-attendance/response.md', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'agents/05-admin-app-builder/executed.md', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'agents/05-admin-app-builder/requested.md', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'agents/05-admin-app-builder/response.md', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'agents/06-student-app-builder/executed.md', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'agents/06-student-app-builder/requested.md', LF will be replaced by CRLF the next 
+time Git touches it
+warning: in the working copy of 'agents/06-student-app-builder/response.md', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'agents/07-web-builder/executed.md', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'agents/07-web-builder/requested.md', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'agents/07-web-builder/response.md', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'agents/08-qa/executed.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'agents/08-qa/response.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'agents/09-security-reviewer/response.md', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'agents/10-independent-reviewer/executed.md', LF will be replaced by CRLF the next 
+time Git touches it
+warning: in the working copy of 'agents/10-independent-reviewer/requested.md', LF will be replaced by CRLF the next 
+time Git touches it
+warning: in the working copy of 'agents/10-independent-reviewer/response.md', LF will be replaced by CRLF the next 
+time Git touches it
+warning: in the working copy of 'backend/.env.example', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/config/middlewares.ts', LF will be replaced by CRLF the next time Git touches 
+it
+warning: in the working copy of 'backend/dist/config/middlewares.js', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'backend/dist/src/api/admn-setting/controllers/admn-setting.js', LF will be replaced 
+by CRLF the next time Git touches it
+warning: in the working copy of 'backend/dist/src/api/queue/content-types/queue/schema.json', LF will be replaced by 
+CRLF the next time Git touches it
+warning: in the working copy of 'backend/dist/src/api/queue/controllers/queue.js', LF will be replaced by CRLF the 
+next time Git touches it
+warning: in the working copy of 'backend/dist/src/api/queue/routes/queue.js', LF will be replaced by CRLF the next 
+time Git touches it
+warning: in the working copy of 'backend/dist/src/index.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/src/api/admn-setting/controllers/admn-setting.ts', LF will be replaced by 
+CRLF the next time Git touches it
+warning: in the working copy of 'backend/src/api/admn-setting/routes/admn-setting.ts', LF will be replaced by CRLF the 
+next time Git touches it
+warning: in the working copy of 'backend/src/api/attendance-record/content-types/attendance-record/schema.json', LF 
+will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/src/api/attendance-record/controllers/attendance-record.ts', LF will be 
+replaced by CRLF the next time Git touches it
+warning: in the working copy of 'backend/src/api/attendance-record/routes/attendance-record.ts', LF will be replaced 
+by CRLF the next time Git touches it
+warning: in the working copy of 'backend/src/api/attendance-record/services/attendance-record.ts', LF will be replaced 
+by CRLF the next time Git touches it
+warning: in the working copy of 'backend/src/api/branch/routes/branch.ts', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'backend/src/api/building/routes/building.ts', LF will be replaced by CRLF the next 
+time Git touches it
+warning: in the working copy of 'backend/src/api/country/routes/country.ts', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'backend/src/api/course/routes/course.ts', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'backend/src/api/face-template/routes/face-template.ts', LF will be replaced by CRLF 
+the next time Git touches it
+warning: in the working copy of 'backend/src/api/lecture/routes/lecture.ts', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'backend/src/api/otp-code/content-types/otp-code/schema.json', LF will be replaced by 
+CRLF the next time Git touches it
+warning: in the working copy of 'backend/src/api/otp-code/routes/otp-code.ts', LF will be replaced by CRLF the next 
+time Git touches it
+warning: in the working copy of 'backend/src/api/program/routes/program.ts', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'backend/src/api/queue-entry/controllers/queue-entry.ts', LF will be replaced by CRLF 
+the next time Git touches it
+warning: in the working copy of 'backend/src/api/queue-entry/routes/queue-entry.ts', LF will be replaced by CRLF the 
+next time Git touches it
+warning: in the working copy of 'backend/src/api/queue-entry/services/queue-entry.ts', LF will be replaced by CRLF the 
+next time Git touches it
+warning: in the working copy of 'backend/src/api/queue/content-types/queue/schema.json', LF will be replaced by CRLF 
+the next time Git touches it
+warning: in the working copy of 'backend/src/api/queue/controllers/queue.ts', LF will be replaced by CRLF the next 
+time Git touches it
+warning: in the working copy of 'backend/src/api/queue/routes/queue.ts', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'backend/src/api/room/controllers/room.ts', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'backend/src/api/room/routes/room.ts', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'backend/src/api/staff-member/controllers/staff-member.ts', LF will be replaced by 
+CRLF the next time Git touches it
+warning: in the working copy of 'backend/src/api/staff-member/routes/staff-member.ts', LF will be replaced by CRLF the 
+next time Git touches it
+warning: in the working copy of 'backend/src/api/student/content-types/student/schema.json', LF will be replaced by 
+CRLF the next time Git touches it
+warning: in the working copy of 'backend/src/api/student/controllers/student.ts', LF will be replaced by CRLF the next 
+time Git touches it
+warning: in the working copy of 'backend/src/api/student/routes/student.ts', LF will be replaced by CRLF the next time 
+Git touches it
+warning: in the working copy of 'backend/src/api/student/services/student.ts', LF will be replaced by CRLF the next 
+time Git touches it
+warning: in the working copy of 'backend/src/api/town/routes/town.ts', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'backend/src/api/university/routes/university.ts', LF will be replaced by CRLF the 
+next time Git touches it
+warning: in the working copy of 'backend/src/index.ts', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/INDEX.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/api-contract.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/decisions.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/evidence/G3/backend-start.log', LF will be replaced by CRLF the next time Git 
+touches it
+warning: in the working copy of 'docs/heavy-jobs.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/needs-human.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/review-log.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/socket-events.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/status.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/test-plan.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'docs/web-spec.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/app/layout.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'frontend/app/page.js', LF will be replaced by CRLF the next time Git touches it
+ agents/00-orchestrator/executed.md                 |    90 +
+ agents/00-orchestrator/requested.md                |   108 +
+ agents/00-orchestrator/response.md                 |    49 +
+ agents/01-documenter/response.md                   |     4 +
+ agents/02-backend-builder/executed.md              |   448 +
+ agents/02-backend-builder/requested.md             |    53 +
+ agents/02-backend-builder/response.md              |   110 +
+ agents/03-sockets-builder/executed.md              |    37 +
+ agents/03-sockets-builder/requested.md             |    18 +
+ agents/03-sockets-builder/response.md              |     4 +
+ agents/04-native-attendance/executed.md            |    13 +
+ agents/04-native-attendance/response.md            |    10 +
+ agents/05-admin-app-builder/executed.md            |    66 +
+ agents/05-admin-app-builder/requested.md           |    12 +
+ agents/05-admin-app-builder/response.md            |    15 +
+ agents/06-student-app-builder/executed.md          |    12 +
+ agents/06-student-app-builder/requested.md         |    12 +
+ agents/06-student-app-builder/response.md          |    15 +
+ agents/07-web-builder/executed.md                  |    66 +
+ agents/07-web-builder/requested.md                 |     6 +
+ agents/07-web-builder/response.md                  |    20 +
+ agents/08-qa/executed.md                           |     6 +
+ agents/08-qa/response.md                           |    15 +
+ agents/09-security-reviewer/response.md            |    10 +
+ agents/10-independent-reviewer/executed.md         |    18 +
+ agents/10-independent-reviewer/requested.md        |    14 +
+ agents/10-independent-reviewer/response.md         |     5 +
+ backend/.env.example                               |     3 +
+ backend/config/middlewares.ts                      |    17 +-
+ backend/dist/config/middlewares.js                 |     4 +
+ .../api/admn-setting/controllers/admn-setting.js   |    28 +-
+ .../src/api/queue/content-types/queue/schema.json  |    11 +-
+ backend/dist/src/api/queue/controllers/queue.js    |    90 +-
+ backend/dist/src/api/queue/routes/queue.js         |     8 +-
+ backend/dist/src/index.js                          |    87 +-
+ backend/dist/tsconfig.tsbuildinfo                  |     2 +-
+ backend/package-lock.json                          | 24359 +++++++++----------
+ backend/package.json                               |    31 +
+ .../api/admn-setting/controllers/admn-setting.ts   |    77 +-
+ .../src/api/admn-setting/routes/admn-setting.ts    |    11 +-
+ .../content-types/attendance-record/schema.json    |    36 +
+ .../controllers/attendance-record.ts               |    78 +-
+ .../attendance-record/routes/attendance-record.ts  |    22 +-
+ .../services/attendance-record.ts                  |   419 +-
+ backend/src/api/branch/routes/branch.ts            |    11 +-
+ backend/src/api/building/routes/building.ts        |    11 +-
+ backend/src/api/country/routes/country.ts          |    11 +-
+ backend/src/api/course/routes/course.ts            |    18 +-
+ .../src/api/face-template/routes/face-template.ts  |    11 +-
+ backend/src/api/lecture/routes/lecture.ts          |    11 +-
+ .../otp-code/content-types/otp-code/schema.json    |     7 +-
+ backend/src/api/otp-code/routes/otp-code.ts        |    11 +-
+ backend/src/api/program/routes/program.ts          |    11 +-
+ .../src/api/queue-entry/controllers/queue-entry.ts |   111 +-
+ backend/src/api/queue-entry/routes/queue-entry.ts  |    11 +-
+ .../src/api/queue-entry/services/queue-entry.ts    |   352 +-
+ .../src/api/queue/content-types/queue/schema.json  |    11 +-
+ backend/src/api/queue/controllers/queue.ts         |   156 +-
+ backend/src/api/queue/routes/queue.ts              |    20 +-
+ backend/src/api/room/controllers/room.ts           |    51 +-
+ backend/src/api/room/routes/room.ts                |    11 +-
+ .../api/staff-member/controllers/staff-member.ts   |    56 +-
+ .../src/api/staff-member/routes/staff-member.ts    |    22 +-
+ .../api/student/content-types/student/schema.json  |     9 +
+ backend/src/api/student/controllers/student.ts     |    71 +-
+ backend/src/api/student/routes/student.ts          |    22 +-
+ backend/src/api/student/services/student.ts        |   228 +-
+ backend/src/api/town/routes/town.ts                |    11 +-
+ backend/src/api/university/routes/university.ts    |    11 +-
+ backend/src/index.ts                               |   164 +-
+ docs/INDEX.md                                      |    34 +
+ docs/api-contract.md                               |   185 +-
+ docs/decisions.md                                  |    25 +-
+ docs/evidence/G2/backend-build.log                 |     2 +-
+ docs/evidence/G3/admin-front-screen.png            |   Bin 41395 -> 46406 bytes
+ docs/evidence/G3/backend-start.log                 |    17 +
+ docs/heavy-jobs.md                                 |    18 +-
+ docs/needs-human.md                                |    35 +-
+ docs/review-log.md                                 |     4 +
+ docs/socket-events.md                              |    59 +-
+ docs/status.md                                     |     2 +-
+ docs/test-plan.md                                  |    94 +
+ docs/web-spec.md                                   |    19 +-
+ frontend/README.md                                 |    45 +-
+ frontend/app/globals.css                           |  1568 +-
+ frontend/app/layout.js                             |     9 +-
+ frontend/app/page.js                               |    68 +-
+ sockets/device-socket-server/index.js              |   149 +-
+ sockets/main-socket/index.js                       |   217 +-
+ .../main-socket/node_modules/.package-lock.json    |    57 +
+ sockets/main-socket/package-lock.json              |    60 +-
+ sockets/main-socket/package.json                   |     6 +-
+ 92 files changed, 17458 insertions(+), 13153 deletions(-)

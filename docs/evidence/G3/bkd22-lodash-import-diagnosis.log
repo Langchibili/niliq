@@ -1,0 +1,11 @@
+Task: BKD-22 startup follow-up; read-only module probe (no Strapi process started)
+Command: In backend/, node -e "import('@strapi/strapi').catch((error) => { console.error(error.stack || error); process.exitCode = 1; })"
+Node: v24.19.0
+Exit code: 1
+Result:
+file:///C:/Users/langson/Desktop/Projects/niliq/backend/node_modules/@strapi/core/dist/configuration/get-dirs.mjs:2
+import { get } from 'lodash';
+         ^^^
+SyntaxError: The requested module 'lodash' does not provide an export named 'get'
+
+Qualification: The production `strapi start` CLI command inspected here uses its CommonJS command and `@strapi/core` entrypoints. This ESM import failure is verified but is not proven to be the cause of the failed production start. The approved start's stdout/stderr are empty, and no startup marker identified the blocking internal/plugin step. No dependency or backend runtime workaround was applied without evidence that it fixes the production path.

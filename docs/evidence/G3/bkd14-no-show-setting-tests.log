@@ -1,0 +1,22 @@
+Task: BKD-14 queue no-show wait resolution
+Command: npm run test:queue-no-show
+Exit code: 0
+Tests: 3 passed, 0 failed.
+Coverage verifies the 0.5-minute platform default for campus queues, branch precedence over university/platform settings, and preservation of an explicit zero branch override.
+
+Command: node_modules/.bin/tsc.cmd --noEmit --incremental false
+Exit code: 0
+
+Command: npm run test:queue-requirements
+Exit code: 0
+Tests: 7 passed, 0 failed.
+
+Command: npm run test:route-inventory
+Exit code: 0
+Tests: 2 passed, 0 failed.
+
+Command: git diff --check
+Exit code: 0 (existing LF-to-CRLF warnings only)
+
+Implementation: queue creation fills queueNoShowMinutes from the effective branch > university > country > platform setting only when the request omitted it. The resolved wait is stored on the queue.
+Not run: queue creation through HTTP/database, queue join/position/Done/next, no-show requeue, queue-admin email linkage or socket event delivery.

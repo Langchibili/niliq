@@ -1,0 +1,1 @@
+COMMAND: git diff --check and verify P-0024/P-0025 ledgers | EXIT: 0 | DATE: 2026-12-10T01:45:49+02:00 RESULT: PASS P-0024 HISTORY: | P-0024 | 2026-12-10 | 02-backend-builder | Bounded read-only diagnosis of backend lockfile churn | ANSWERED | P-0025 REQUEST LOCATIONS: 20, 320, 321 P-0025 reservation is requested, not yet opened

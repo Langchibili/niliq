@@ -11,9 +11,11 @@
   },
   "pluginOptions": {},
   "attributes": {
-    "queueName": {
+    "queueTitle": {
       "type": "string",
-      "required": true
+      "required": true,
+      "minLength": 3,
+      "maxLength": 120
     },
     "queueDate": {
       "type": "date",
@@ -42,6 +44,11 @@
       "type": "relation",
       "relation": "manyToOne",
       "target": "api::staff-member.staff-member"
+    },
+    "queueRequirements": {
+      "type": "component",
+      "repeatable": true,
+      "component": "queue.requirement"
     },
     "queueEntries": {
       "type": "relation",

@@ -1,0 +1,77 @@
+{
+  "kind": "collectionType",
+  "collectionName": "attendance_sessions",
+  "info": {
+    "singularName": "attendance-session",
+    "pluralName": "attendance-sessions",
+    "displayName": "Attendance Session"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "attendanceSessionState": {
+      "type": "enumeration",
+      "enum": ["open", "closed"],
+      "default": "open",
+      "required": true
+    },
+    "attendanceSessionStartedAt": {
+      "type": "datetime",
+      "required": true
+    },
+    "attendanceSessionClosedAt": {
+      "type": "datetime"
+    },
+    "attendanceSessionOpenKey": {
+      "type": "string",
+      "unique": true,
+      "private": true
+    },
+    "attendanceSessionSecret": {
+      "type": "string",
+      "private": true,
+      "required": true
+    },
+    "attendanceSessionBluetoothEnabled": {
+      "type": "boolean",
+      "required": true
+    },
+    "attendanceSessionRotationIntervalSeconds": {
+      "type": "integer",
+      "min": 1,
+      "max": 3600,
+      "required": true
+    },
+    "attendanceSessionSettingsSnapshot": {
+      "type": "json",
+      "private": true,
+      "required": true
+    },
+    "attendanceSessionLecture": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::lecture.lecture",
+      "required": true
+    },
+    "attendanceSessionLecturer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::staff-member.staff-member",
+      "required": true
+    },
+    "attendanceSessionRoom": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::room.room",
+      "required": true
+    },
+    "attendanceSessionRecords": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::attendance-record.attendance-record",
+      "mappedBy": "attendanceRecordSession"
+    }
+  }
+}

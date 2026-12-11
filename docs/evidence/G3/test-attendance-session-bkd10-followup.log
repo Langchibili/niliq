@@ -1,0 +1,20 @@
+
+> backend@0.1.0 test:attendance-session
+> node --experimental-strip-types --import ./tests/attendance-record-register-loader.mjs --test tests/attendance-session-service.test.ts
+
+? session start stores a unique open key and emits failure without failing the committed start (778.6871ms)
+? session start maps a database unique-key race to a conflict (3.6895ms)
+? session start omits the Bluetooth token when that check is disabled (1.0559ms)
+(node:12884) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/langson/Desktop/Projects/niliq/backend/tests/attendance-session-service.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\langson\Desktop\Projects\niliq\backend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+? tests 3
+? suites 0
+? pass 3
+? fail 0
+? cancelled 0
+? skipped 0
+? todo 0
+? duration_ms 4141.8575
+exit=0

@@ -1,0 +1,21 @@
+﻿Exit code: 0
+
+> backend@0.1.0 test:otp-auth
+> node --test --experimental-strip-types tests/otp-auth.test.ts
+
+(node:49556) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/langson/Desktop/Projects/niliq/backend/tests/otp-auth.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\langson\Desktop\Projects\niliq\backend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ OTP is six digits (285.6522ms)
+✔ stored OTP hash verifies only the matching code (1.2222ms)
+✔ OTP expiry is ten minutes (0.7627ms)
+✔ three wrong attempts is represented as a lock threshold (0.3233ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 598.4953

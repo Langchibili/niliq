@@ -1,0 +1,10 @@
+Task: BKD-06 authentication follow-up
+Command: npm run test:otp-auth
+Exit code: 0
+Tests: 11 passed, 0 failed.
+The controller-level mock test verifies successful sign-in calls the JWT issuer with `expiresIn: '365d'` and includes the user's current tokenVersion in its payload.
+
+Command: node_modules/.bin/tsc.cmd --noEmit --incremental false
+Exit code: 0
+
+Not run: decoding a live Strapi-issued JWT or HTTP verification after sign-out/revocation. All test database and messaging operations are stubs.

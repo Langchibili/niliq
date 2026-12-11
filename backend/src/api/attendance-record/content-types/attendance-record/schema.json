@@ -43,6 +43,36 @@
       "type": "boolean",
       "default": false
     },
+    "attendanceRecordLocationMocked": {
+      "type": "boolean"
+    },
+    "attendanceRecordChecksRequired": {
+      "type": "json"
+    },
+    "attendanceRecordChecksPassed": {
+      "type": "json"
+    },
+    "attendanceRecordFaceModelVersion": {
+      "type": "string"
+    },
+    "attendanceRecordBindingId": {
+      "type": "string"
+    },
+    "attendanceRecordIdempotencyKey": {
+      "type": "string",
+      "unique": true,
+      "private": true
+    },
+    "attendanceRecordLectureStudentKey": {
+      "type": "string",
+      "unique": true,
+      "private": true
+    },
+    "attendanceRecordPeerSlotKey": {
+      "type": "string",
+      "unique": true,
+      "private": true
+    },
     "attendanceRecordDeviceId": {
       "type": "string"
     },
@@ -57,6 +87,12 @@
       "relation": "manyToOne",
       "target": "api::lecture.lecture",
       "inversedBy": "lectureAttendanceRecords"
+    },
+    "attendanceRecordSession": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::attendance-session.attendance-session",
+      "inversedBy": "attendanceSessionRecords"
     },
     "attendanceRecordStudent": {
       "type": "relation",

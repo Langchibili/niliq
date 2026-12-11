@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "absence_reasons",
+  "info": {
+    "singularName": "absence-reason",
+    "pluralName": "absence-reasons",
+    "displayName": "Absence Reason"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "absenceReasonText": {
+      "type": "text",
+      "required": true
+    },
+    "absenceReasonStudent": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::student.student",
+      "required": true
+    },
+    "absenceReasonLecture": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::lecture.lecture",
+      "required": true
+    }
+  }
+}

@@ -143,3 +143,147 @@ DONE: Added the 15 previously unindexed student Android build, prebuild, CMake, 
 EVIDENCE: Recursive docs inventory comparison: 83 files, 83 index rows, zero missing and zero extra; docs/evidence/ORC-08-index-comparison.txt.
 FILES CHANGED: docs/INDEX.md; docs/evidence/ORC-08-index-comparison.txt; agents/00-orchestrator/executed.md
 
+### ORC-14-NEW-REQUEST-QUEUE-RECONCILIATION | 2026-12-04 | STATUS: PARTIAL
+ASKED: Answer the latest 02, 05 and 06 heavy-job requests, close the STU-01 install result accurately, and continue only where the queue permits.
+DONE: Closed the STU-01 physical-device install/screen row as PARTIAL. Replied to 02 that BKD-04 cannot be reserved while PID 18752 is an unaccounted active NILIQ Strapi listener on port 1387, and that no second Strapi start or reservation is allowed without a fresh owner verdict. Added NH-026 for active-listener ownership. Replied to 05 and 06 with the partial install/screen status. Did not stop PID 18752 or start any build/service.
+EVIDENCE: PID 18752 command line niliq/backend/node_modules/@strapi/strapi/bin/strapi.js develop; port 1387 listener confirmed; ports 3014/3005/3008/8081 free. docs/heavy-jobs.md; docs/needs-human.md NH-026; agents/02-backend-builder/response.md; agents/05-admin-app-builder/response.md; agents/06-student-app-builder/response.md.
+FILES CHANGED: docs/heavy-jobs.md; docs/needs-human.md; agents/02-backend-builder/response.md; agents/05-admin-app-builder/response.md; agents/06-student-app-builder/response.md; agents/00-orchestrator/executed.md
+
+### ORC-15-NH026-ORDERED-HEAVY-JOBS | 2026-12-05 | STATUS: PARTIAL
+ASKED: Record the owner's NH-026 verdict, clear the BKD-04 ownership block, and sequence heavy jobs as 06 phone screen, 05 phone screen, 07 Next build, then 02 Strapi start.
+DONE: Recorded NH-026 ANSWERED using the owner's selected option "MINE, I am stopping it now"; preflight confirms port 1387 is free. Also marked NH-025 ANSWERED with the new production-mode, <=10-minute authorization and owner-ordered fourth position. Added one queued reservation for the first job only (06 STU-01 screen), not started because ADB currently shows no attached devices. Appended requests to 06, 05 and 07 enforcing the sequence and reservation gating. Told 02 NH-026 clears the BKD-04 block but heavy work must wait for its fourth position; Strapi approval is production mode only because howtoai forbids dev mode, one start <=10 minutes, stop only own PID, preserve ports 1387/3014. No other job was reserved or started.
+EVIDENCE: docs/needs-human.md NH-025 and NH-026 ANSWERED; docs/heavy-jobs.md queued STU-01 first-screen reservation; `adb devices -l` returned "List of devices attached" with no device; port preflight 1387/3014/3005/3008/8081 all free. No build/server run.
+FILES CHANGED: docs/needs-human.md; docs/heavy-jobs.md; agents/02-backend-builder/response.md; agents/06-student-app-builder/requested.md; agents/05-admin-app-builder/requested.md; agents/07-web-builder/requested.md; agents/00-orchestrator/executed.md
+
+### ORC-16-VERIFY-NH026-PID-EXIT | 2026-12-05 | STATUS: DONE
+ASKED: Verify the selected NH-026 resolution and accurately record whether PID 18752 exited.
+DONE: Follow-up PowerShell process query confirmed PID 18752 is absent; port 1387 is free. Updated NH-026 evidence wording and informed 02. The first ordered job remains queued for 06, since no ADB device is currently attached.
+EVIDENCE: PID check output: "PID 18752 is no longer present."; port check 1387 free; `adb devices -l` listed no devices; docs/needs-human.md NH-026; docs/heavy-jobs.md first-screen reservation.
+FILES CHANGED: docs/needs-human.md; agents/02-backend-builder/response.md; agents/00-orchestrator/executed.md
+
+### ORC-05-G2-20261205 | 2026-12-05 | STATUS: PARTIAL
+ASKED: Re-run ORC-05 for G2 by opening every log under docs/evidence/G2/, checking commands and exit results, and requesting independent review without recording PASS before the reviewer responds.
+DONE: Opened all 27 current G2 logs. Observed successful current results for backend build (two logs), admin/student TypeScript checks, socket syntax checks and web build; four backend prior build logs and eight student Android build attempts failed, student retry7 remains pending/interrupted, and retry9 Android APK build succeeded. Classified Android build/prebuild, dependency install, Gradle-help/CMake config and BKD-04 static checks as supplemental, not substitutes for G2's five named categories. Current canonical evidence has inconsistent command/exit placement relative to agents/README.md: backend canonical exit appears on first line without command; socket and admin logs separate command and exit; student tsc has both on first line; web exit is at the end. Added the two new G2 logs missing from docs/INDEX.md. Sent REQ-ORC-G2-20261205 to the independent reviewer with all results and requested an explicit gate verdict. G2 remains not run pending the response; docs/status.md unchanged.
+EVIDENCE: All 27 files in docs/evidence/G2/ opened; `Get-ChildItem`/PowerShell audit confirms 27 logs. docs/evidence/G2/backend-build.log; backend-build-20261205.log; sockets-check.log; admin-tsc.log; admin-tsc-2026-12-02.log; student-tsc.log; web-build.log; student Android retry logs; agents/README.md G2 format; agents/10-independent-reviewer/requested.md REQ-ORC-G2-20261205. docs/status.md G2 remains not run.
+FILES CHANGED: docs/INDEX.md; agents/10-independent-reviewer/requested.md; agents/00-orchestrator/executed.md
+
+### ORC-05-G2-REVIEW-RESPONSE | 2026-12-06 | STATUS: DONE
+ASKED: Record the independent reviewer's new G2 verdict and continue only after the response.
+DONE: Opened the reviewer response RES-REQ-ORC-G2-20261205 in agents/00-orchestrator/response.md and REV-02 G2 re-audit 2026-12-05 in docs/review-log.md. The reviewer returned FAIL for G2 acceptance: student TypeScript evidence is compliant, while backend, sockets, admin TypeScript and web logs remain format-deficient; G2 must remain not run pending corrected evidence. Left docs/status.md unchanged.
+EVIDENCE: agents/00-orchestrator/response.md RES-REQ-ORC-G2-20261205; docs/review-log.md REV-02 G2 re-audit 2026-12-05; docs/status.md G2 remains not run.
+FILES CHANGED: agents/00-orchestrator/executed.md
+
+### ORC-15-OWNER-ORDERED-WEB-BUILD | 2026-12-06 | STATUS: PARTIAL
+ASKED: Continue the owner-directed heavy-job order after the G2 review: 06 screen, 05 screen, 07 Next build, 02 Strapi start.
+DONE: Confirmed both 06 and 05 screen rows are closed. Port/process preflight found ports 1387, 3014, 3005, 3008 and 8081 free and no frontend build process. Added only the third job reservation for agent 07 (`npm run build`); notified 07 in its response.md to run only the build, save dated first-line command+exit evidence without overwriting existing logs, and close the row. Did not start the build; the fourth Strapi job remains unreserved until WEB-01 closes. G2 remains not run.
+EVIDENCE: docs/heavy-jobs.md 06 screen, 05 screen, and WEB-01 reservation rows; port/process preflight; agents/07-web-builder/response.md RES-REQ-00-OWNER-ORDERED-WEB-BUILD-07; docs/status.md G2 remains not run.
+FILES CHANGED: docs/heavy-jobs.md; agents/07-web-builder/response.md; agents/00-orchestrator/executed.md
+
+### ORC-01-OWNER-VERDICTS-20261206 | 2026-12-06 | STATUS: DONE
+ASKED: Record the owner's 2026-12-06 verdicts in the human-item and decision registers, notify affected agents in their response files, and leave NH-013 open.
+DONE: Marked NH-002, NH-004, NH-005, NH-008, NH-010, NH-012, NH-014, NH-016, NH-017, NH-018, NH-019, NH-021, NH-022, NH-023, NH-024 and NH-026 ANSWERED with the 2026-12-06 verdict date. Kept NH-013 OPEN for pre-pilot legal review. Updated DEC-005, DEC-016, DEC-019..026 with confirmed details and added DEC-028..031 for the Android-only device workflow, iPhone foreground warning, data retention/signature use, and face/peer limits. Appended targeted notifications to agents 02, 04, 05, 06, 07, 08 and 09 response.md. Preserved all gate statuses.
+EVIDENCE: docs/decisions.md DEC-005, DEC-016, DEC-019..031; docs/needs-human.md NH-002, NH-004..005, NH-008, NH-010, NH-012..014, NH-016..019, NH-021..024 and NH-026 ANSWERED; NH-013 remains OPEN. Agent responses contain RES-OWNER-VERDICTS-20261206 entries. docs/status.md checked unchanged: G0/G1 PASS, G2 onward not run.
+FILES CHANGED: docs/decisions.md; docs/needs-human.md; agents/02-backend-builder/response.md; agents/04-native-attendance/response.md; agents/05-admin-app-builder/response.md; agents/06-student-app-builder/response.md; agents/07-web-builder/response.md; agents/08-qa/response.md; agents/09-security-reviewer/response.md; agents/00-orchestrator/executed.md
+
+### ORC-01-NH001-VERDICT-20261206 | 2026-12-06 | STATUS: DONE
+ASKED: Record the owner's NH-001 verdict and clear any block on ORC-01.
+DONE: Marked NH-001 ANSWERED with the owner verdict that the root howtoai.md is the machine-safety reference and must be read directly, not copied into generated files. Removed its ORC-01 block; ORC-01 was already recorded DONE.
+EVIDENCE: howtoai.md read directly at the project root; docs/needs-human.md NH-001 ANSWERED with blocks none; agents/00-orchestrator/executed.md ORC-01 entries marked DONE.
+FILES CHANGED: docs/needs-human.md; agents/00-orchestrator/executed.md
+
+### ORC-16-SOCKET-BKD16-DEPENDENCY-20261206 | 2026-12-06 | STATUS: BLOCKED
+ASKED: Unblock socket work so agent 03 can provide the event contract and authenticated ingress required before BKD-16 can proceed.
+DONE: Reconciled the dependency from BKD-16 and SKT-03. SKT-03 requires G4, and G4 is not run; G3 is also not run and NH-015 remains OPEN. Appended a P1 gate-safe request to agent 03 and a blocker notice to agent 02. Did not start socket services, backend, database, build or any heavy job. Did not alter gate statuses or bypass the gate protocol.
+EVIDENCE: docs/status.md G3/G4 not run; docs/needs-human.md NH-015 OPEN; agents/03-sockets-builder/tasks.md SKT-03; agents/03-sockets-builder/requested.md REQ-02-backend-builder-011 and REQ-00-SOCKET-BKD16-001; agents/02-backend-builder/response.md RES-REQ-00-SOCKET-BKD16-001; agents/02-backend-builder/executed.md BKD-16/BKD-29.
+FILES CHANGED: agents/03-sockets-builder/requested.md; agents/02-backend-builder/response.md; agents/00-orchestrator/executed.md
+
+### ORC-08-INDEX-VERIFY-20261205 | 2026-12-05 | STATUS: DONE
+ASKED: Keep docs/INDEX.md complete after new evidence files appeared during the G2 audit.
+DONE: Added 32 unindexed evidence files under G3, G5 and WEB-PORTS-FOUNDATION, as well as the two new G2 logs added during this audit. Recorded the zero-byte student screen-check image as invalid, not gate evidence.
+EVIDENCE: Recursive docs comparison: 117 files, 117 index entries, 0 missing and 0 extra; docs/evidence/ORC-08-index-comparison.txt.
+FILES CHANGED: docs/INDEX.md; docs/evidence/ORC-08-index-comparison.txt; agents/00-orchestrator/executed.md
+
+### ORC-05-G2-20261207 | 2026-12-07 | STATUS: PARTIAL
+ASKED: Re-run ORC-05 for G2, open every log under docs/evidence/G2/, check commands and exits against the G2 meaning, and send a fresh independent audit request.
+DONE: Opened and read all 28 G2 files. Current named evidence findings: admin TypeScript logs name npx tsc --noEmit and exit 0; both backend logs have exit 0 and backend build output, but command/exit are not together on line 1; sockets log names both node --check commands and exit 0 but command/exit are not together on line 1; student TypeScript log has command and exit 0 together on line 1; web log names npm run build on line 1 and exit 0 at the end, not together on line 1. Four historical backend prior logs exit 1. Android/build/prebuild/CMake/Gradle/install and BKD-04 static logs are supplemental and do not replace the five G2 categories. Sent REQ-ORC-G2-20261207 to 10-independent-reviewer. G2 remains not run and was not changed.
+EVIDENCE: All 28 files under docs/evidence/G2/ opened/read by PowerShell full-text audit; canonical files include backend-build.log, backend-build-20261205.log, sockets-check.log, admin-tsc.log, admin-tsc-2026-12-02.log, student-tsc.log, and web-build.log. agents/README.md G2 meaning requires command and exit code on the first line. docs/status.md G2 remains not run.
+FILES CHANGED: agents/10-independent-reviewer/requested.md; agents/00-orchestrator/executed.md
+
+### P-0001-DEC032-W2-20261208 | 2026-12-08 | STATUS: DONE
+ASKED: Record owner waiver DEC-032 and the W2 gate-verification rule, clean stale STU-01 heavy-job rows after confirming no project-owned process is running, and notify every agent.
+DONE: Added DEC-032 to docs/decisions.md. Recorded W2 as active: gates G2-G11 may be lead-verified and recorded as LEAD-VERIFIED rows, while G12/G13 remain reviewer-gated. Confirmed no running process outside the audit shell has a NILIQ project path, and ports 1387, 3014, 3005, 3008 and 8081 are free. Closed/superseded the stale queued STU-01 physical-device APK install-only row. Left FAST-MODE-RULES.md unchanged, did not edit G12/G13, and did not change any gate status.
+EVIDENCE: docs/decisions.md DEC-032 and W2 rule; docs/heavy-jobs.md STU-01 stale row end state; process audit found no project-owned process; port audit found ports 1387, 3014, 3005, 3008 and 8081 free; LeadAgentDocs/FAST-MODE-RULES.md W2; LeadAgentDocs/LEAD-CLEARANCES.md CLR-001.
+FILES CHANGED: docs/decisions.md; docs/heavy-jobs.md; agents/00-orchestrator/executed.md
+
+### P-0002-G2-W2-20261208 | 2026-12-08 | STATUS: DONE
+ASKED: Under W2, verify the named G2 evidence set and record G2 as PASS.
+DONE: Opened all five named evidence files and confirmed command and exit 0 evidence for backend, both sockets, admin, student and web. Recorded G2 with status text "LEAD-VERIFIED 2026-12-08, evidence <paths>" and W2 reviewer-response text. Appended the orchestrator response entry. G12/G13 remained unchanged and not run.
+EVIDENCE: docs/evidence/G2/backend-build-20261205.log; docs/evidence/lead/2026-12-08/sockets-node-check.log; docs/evidence/lead/2026-12-08/admin-tsc.log; docs/evidence/G2/student-tsc.log; docs/evidence/G2/web-build-20261207.log; docs/status.md G2.
+FILES CHANGED: docs/status.md; agents/00-orchestrator/response.md; agents/00-orchestrator/executed.md
+
+### P-0018-BKD22-DIRECT-CORE-RESERVE | 2026-12-09 | STATUS: DONE
+ASKED: Check the serialized heavy-job queue and relevant project processes, then append exactly one restore reservation for agent 02 if clear; otherwise report a blocker. No build/server/database/dependency-command/.env action.
+DONE: Confirmed P-0013 is ended incomplete/blocked and no project-relevant process was found. Confirmed ports 1387, 3014, 3005, 3008, and 8081 are free. Appended exactly one P-0018 direct-Core restore reservation with one-install scope and the specified abort conditions. Appended the reservation response to agent 02.
+EVIDENCE: docs/heavy-jobs.md P-0018 row at 2026-12-09T19:26:14+02:00; process and port preflight: no project-relevant process; all five relevant ports free; agents/02-backend-builder/response.md RES-P-0018-BKD22-DIRECT-CORE-RESERVE.
+FILES CHANGED: docs/heavy-jobs.md; agents/02-backend-builder/response.md; agents/00-orchestrator/executed.md
+
+### P-0023-MVP-DECISIONS-AND-BKD22-HANDOFF | 2026-12-10 | STATUS: DONE
+ASKED: Record owner MVP objective/defaults and conditional dependency recovery authorization, preserve NH-015 until actual G3 observation and legal review as pre-pilot condition, request agent 02's bounded read-only diagnosis, and stop without running recovery.
+DONE: Added DEC-033..036; answered NH-007, NH-009 and NH-020; kept NH-015 OPEN pending G3 observation and NH-013 OPEN pending qualified legal review before pilot; added conditional recovery record NH-027. Appended a staged Phase-1 read-only diagnosis and conditional recovery authorization/stop-condition request to agents/02-backend-builder/requested.md. Broadcast the owner defaults and recovery restrictions to agents 01-10. No dependency recovery command or deletion was performed and no recovery heavy-job reservation was opened; Phase 1 is read-only and any later recovery requires fresh preflight/reservation. G12/G13 unchanged.
+EVIDENCE: docs/decisions.md DEC-033..036; docs/needs-human.md NH-007, NH-009, NH-013, NH-015, NH-020, NH-027; agents/02-backend-builder/requested.md REQ-00-P0023-BKD22-DIAGNOSIS-RECOVERY; agents/01-documenter through agents/10-independent-reviewer response.md RES-P-0023-MVP-DECISIONS-AND-BKD22-HANDOFF.
+FILES CHANGED: docs/decisions.md; docs/needs-human.md; agents/02-backend-builder/requested.md; agents/01-documenter through agents/10-independent-reviewer response.md; agents/00-orchestrator/response.md; agents/00-orchestrator/executed.md
+
+### P-0023-REQUEST-LEDGER-EOF-CORRECTION | 2026-12-10 | STATUS: DONE
+ASKED: Ensure agent 02 has the P-0023 read-only diagnosis/recovery request at the end of requested.md without altering protected history.
+DONE: The original detailed request was present near the top rather than the EOF. Preserved it unchanged and appended REQ-00-P0023-BKD22-DIAGNOSIS-RECOVERY-EOF at the end as an explicit pointer carrying the same read-only phase and conditional recovery restrictions.
+EVIDENCE: agents/02-backend-builder/requested.md REQ-00-P0023-BKD22-DIAGNOSIS-RECOVERY and final entry REQ-00-P0023-BKD22-DIAGNOSIS-RECOVERY-EOF.
+FILES CHANGED: agents/02-backend-builder/requested.md; agents/00-orchestrator/executed.md
+
+### P-0025-BKD22-DEC036-LOCKFILE-RECOVERY-RESERVATION | 2026-12-10 | STATUS: DONE
+ASKED: After P-0024 diagnosis, freshly check the heavy-job queue, NILIQ processes and ports 1387/3014/3005/3008/8081; reserve one bounded DEC-036/NH-027 lockfile recovery only if clear; notify agent 02; do not execute recovery.
+DONE: P-0024 confirms broad lockfile churn remains unexplained, patch success is ambiguous, and no safe in-place repair is supported. Fresh preflight at 2026-12-10T01:49:37+02:00 found zero blank-ended heavy-job rows, zero non-self process command lines matching the NILIQ project root, and ports 1387, 3014, 3005, 3008, 8081 all free. Appended exactly one P-0025 reservation for 02, bounded to evidence/hash preservation, deletion of only backend/package-lock.json, exactly one npm install, specified verification and stop-on-failure; no retry/repair/build/server/database/.env action. Replied in agent 02 response.md; no recovery step was run.
+EVIDENCE: docs/heavy-jobs.md P-0025 row; docs/evidence/G3/bkd22-p0024-readonly-recovery-diagnosis-20261210.log; agents/02-backend-builder/response.md RES-P-0025-BKD22-DEC036-LOCKFILE-RECOVERY; preflight output timestamp 2026-12-10T01:49:37+02:00.
+FILES CHANGED: docs/heavy-jobs.md; agents/02-backend-builder/response.md; agents/00-orchestrator/executed.md
+
+### P-0021-DEC032-W2-PKG-BLOCK | 2026-12-09 | STATUS: DONE
+ASKED: Confirm DEC-032 and W2 are present, verify no project-owned process or stale heavy-job row remains active, record cleanup if needed, notify every agent of the package/lock block, and preserve G12/G13.
+DONE: Confirmed DEC-032 in docs/decisions.md and W2 in docs/decisions.md plus LeadAgentDocs/FAST-MODE-RULES.md. Process/port preflight found no project-owned process and no listeners on 1387, 3014, 3005, 3008 or 8081. P-0018 is closed incomplete/blocked and no heavy-job end cell remains blank, so no stale cleanup was needed. Appended the P-0021 package/lock block notice to agents 01-10 and orchestrator response records. G12/G13 were not changed and remain not run.
+EVIDENCE: docs/decisions.md DEC-032 and W2; LeadAgentDocs/FAST-MODE-RULES.md W2; LeadAgentDocs/LEAD-CLEARANCES.md; docs/heavy-jobs.md; docs/status.md G12/G13; process/port preflight: no project-owned process; 1387/3014/3005/3008/8081 free; agents/01-documenter through agents/10-independent-reviewer response.md RES-P-0021-PKG-LOCK-BLOCK.
+FILES CHANGED: agents/01-documenter/response.md through agents/10-independent-reviewer/response.md; agents/00-orchestrator/response.md; agents/00-orchestrator/executed.md
+
+### P-0022-DEC032-W2-HEAVY-JOB-RECONCILIATION | 2026-12-10 | STATUS: DONE
+ASKED: Confirm DEC-032/W2 in LeadAgentDocs, reconcile stale heavy-job rows against matching running NILIQ processes, notify agents 01-10, preserve G12/G13 and stop.
+DONE: Confirmed DEC-032/W2 references in LeadAgentDocs/LEAD-CLEARANCES.md and LeadAgentDocs/FAST-MODE-RULES.md. Verified no project-owned process and no matching stale active heavy-job row; no row was closed or marked stale and no process was stopped. Appended P-0022 broadcast entries to agents 01-10 and orchestrator response. G12/G13 remain not run and unchanged.
+EVIDENCE: LeadAgentDocs/LEAD-CLEARANCES.md; LeadAgentDocs/FAST-MODE-RULES.md W2/W3; docs/heavy-jobs.md; docs/status.md G12/G13; process/port preflight found no project-owned process and ports 1387, 3014, 3005, 3008, 8081 free; agents/01-documenter through 10-independent-reviewer response.md RES-P-0022-LEAD-WAIVER-HEAVY-JOB-RECONCILIATION.
+FILES CHANGED: agents/01-documenter/response.md through agents/10-independent-reviewer/response.md; agents/00-orchestrator/response.md; agents/00-orchestrator/executed.md
+
+### P-0020-RECONCILE-P0018-RESTORE | 2026-12-09 | STATUS: DONE
+ASKED: Reconcile the open P-0018 restore reservation using agent 02's P-0019 evidence; close it at 2026-12-09T20:02:03+02:00 as incomplete/blocked and reply to agent 02. Do not authorize any further build, dependency work, import check, service, database, or .env action.
+DONE: Verified one npm install exit 0, unexpectedly broad incremental lockfile diff (8,965 additions/10,316 removals), ambiguous postinstall marker, and no import check. Closed P-0018 at the evidence-supported timestamp as incomplete/blocked. Replied to agent 02 to preserve current files and wait for separate owner/lead review before any further dependency work.
+EVIDENCE: docs/evidence/G3/bkd22-p0018-npm-install-20261209.log; docs/evidence/G3/bkd22-p0018-incremental-assessment-20261209.log; docs/heavy-jobs.md P-0018 row; agents/02-backend-builder/response.md RES-REQ-02-BKD22-PATCH-004.
+FILES CHANGED: docs/heavy-jobs.md; agents/02-backend-builder/response.md; agents/00-orchestrator/executed.md
+
+### P-0026-P0025-CLOSE-NEXT-MVP | 2026-12-11 | STATUS: DONE
+ASKED: Confirm P-0025 is closed incomplete/blocked with no active DEC-036/NH-027 reservation, and identify the highest-priority MVP task that can proceed without BKD-22 package state, G3 backend runtime, G12/G13 decisions or unresolved human decisions.
+DONE: Confirmed the P-0025 ledger row end state is 2026-12-10T02:10:11+02:00, ended incomplete/blocked after one install exited 0 but patch-package remained ambiguous and the import check was stopped. The P-0025 end cell is populated and no active P-0025 reservation remains. Confirmed G12/G13 remain not run and NH-013/NH-015 remain OPEN but do not block the selected feasibility task. Selected NAT-01 as the highest-priority next task: G2 is LEAD-VERIFIED, NH-002 and NH-007 are ANSWERED, and the task is a G2-gated wave-2 Bluetooth feasibility spike that does not require G3 backend runtime or BKD-22 package recovery. No heavy job was started or authorized and no product/gate file was changed.
+EVIDENCE: docs/heavy-jobs.md P-0025 row; agents/02-backend-builder/response.md RES-P-0025-BKD22-LOCKFILE-RECOVERY-RESULT; agents/02-backend-builder/executed.md P-0025 entry; docs/status.md G2 and G12/G13; docs/needs-human.md NH-002, NH-007, NH-013, NH-015; agents/04-native-attendance/tasks.md NAT-01.
+FILES CHANGED: agents/00-orchestrator/executed.md
+
+### P-0028-NAT01-PREFLIGHT-BLOCKED | 2026-12-11 | STATUS: DONE
+ASKED: For CLR-003 NAT-01, freshly check the serialized heavy-job queue and relevant processes, check ADB USB/wireless, determine whether a second phone is available, and reserve only if queue/device prerequisites are clear.
+DONE: Preflight found zero blank-ended heavy-job rows and netstat found no listener on ports 1387, 3014, 3005, 3008 or 8081. A project-root process scan showed only the current PowerShell probe command line containing the project root, not a separate running NILIQ service or heavy job. ADB USB/wireless discovery listed only the Infinix X6819 (device model X6819-OP, Android 12/API 31 from the recorded device context) through an `_adb-tls-connect._tcp` wireless connection; no second phone/device was available for the advertiser/scanner pair. Left NAT-01 unreserved and did not start a build, package/dependency command, backend service, product edit or gate change.
+EVIDENCE: docs/heavy-jobs.md P-0025 closed and no blank-ended row; netstat target-port check showed no listeners on 1387, 3014, 3005, 3008 or 8081; project scan at 2026-12-11T02:59:39+02:00 found only the current PowerShell probe; ADB `adb devices -l` and `adb mdns services` showed one Infinix X6819 and no second device; agents/04-native-attendance/tasks.md NAT-01 and its two-phone acceptance criterion.
+FILES CHANGED: agents/00-orchestrator/executed.md
+
+### P-0029-NEXT-MVP-RECOMMENDATION | 2026-12-11 | STATUS: DONE
+ASKED: Leave NAT-01 blocked/unreserved, review task/gate/dependency records, and recommend the highest-priority MVP task that avoids a second phone, BKD-22 package state/backend runtime, unresolved human decisions, and G12/G13. Recommendation only.
+DONE: Selected SEC-01 Threat model for agent 09-security-reviewer. G1 is PASS; SEC-01 is G1-gated and has no execution entry. The bounded prompt is to map each section-15 threat row to existing control, responsible agent/task owner, and an existing test ID; record gaps without inventing controls or claiming implementation/verification; leave NH-013 open; avoid G12/G13 decisions, product edits, runtime/tests and package files. NAT-01 remains blocked for lack of a second phone and unreserved. No task was assigned or started, no heavy job or service was started, and no product, package, or gate file was changed.
+EVIDENCE: docs/status.md G1 PASS, G12/G13 not run; agents/09-security-reviewer/tasks.md SEC-01 and executed.md; docs/project-plan.md section 15; docs/test-plan.md G12-T01; docs/needs-human.md NH-013; agents/04-native-attendance/tasks.md NAT-01; docs/heavy-jobs.md P-0025 closed with no NAT-01 reservation.
+FILES CHANGED: agents/00-orchestrator/response.md; agents/00-orchestrator/executed.md
+
+### CLR-005-NAT03-PREFLIGHT | 2026-12-11 | STATUS: BLOCKED
+ASKED: For CLR-005, freshly inspect heavy-job queue and relevant NILIQ processes; confirm Infinix X6819 over ADB; check for an already-installed suitable mock-location app. Reserve one bounded job only if prerequisites are clear; do not start work.
+DONE: Queue inspection found no active blank-ended row. Process/port preflight found only the probe PowerShell process command line matching the project root and no listeners on 1387, 3014, 3005, 3008 or 8081. ADB confirmed Infinix X6819, Android 12/API 31, connected over wireless debugging. Read-only package checks found no suitable mock-location app; the only GPS-named package was com.lenovo.anyshare.gps, whose listed activities are file-sharing/PDF functions. Android secure mock_location is 0. No app was installed and no reservation or NAT-03 work was started. Reported that owner approval is required before installing an app; any later work requires a fresh preflight/reservation. NAT-01 remains blocked/unreserved; NH-013 remains OPEN; P-0025 remains consumed; G12/G13 unchanged.
+EVIDENCE: docs/heavy-jobs.md (queue tail, all rows ended and P-0025 closed); current process/port preflight; `adb devices -l`, `adb mdns services`, `pm list packages`, `dumpsys package com.lenovo.anyshare.gps`, and `settings get secure mock_location`; LeadAgentDocs/LEAD-CLEARANCES.md CLR-005; docs/status.md; docs/needs-human.md NH-013.
+FILES CHANGED: agents/04-native-attendance/requested.md; agents/00-orchestrator/response.md; agents/00-orchestrator/executed.md
+

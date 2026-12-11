@@ -1,0 +1,2 @@
+npx tsc --noEmit --incremental false: exit 0, no diagnostics.
+git diff --check: exit 0.

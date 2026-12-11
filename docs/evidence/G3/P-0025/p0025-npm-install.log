@@ -1,0 +1,30 @@
+COMMAND: npm install | EXIT: 0 | START: 2026-12-10T02:02:20+02:00 | END: 2026-12-10T02:10:11+02:00
+
+> backend@0.1.0 postinstall
+> patch-package
+
+patch-package 8.0.1
+Applying patches...
+@strapi/core@5.64.0 ?
+
+up to date, audited 1499 packages in 8m
+
+293 packages are looking for funding
+  run `npm fund` for details
+
+30 vulnerabilities (11 moderate, 19 high)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues (including breaking changes), run:
+  npm audit fix --force
+
+Run `npm audit` for details.
+npm warn allow-scripts 4 packages have install scripts not yet covered by allowScripts:
+npm warn allow-scripts   @swc/core@1.16.22 (postinstall: node postinstall.js)
+npm warn allow-scripts   core-js-pure@3.51.0 (postinstall: node -e "try{require('./postinstall')}catch(e){}")
+npm warn allow-scripts   esbuild@0.28.2 (postinstall: node install.js)
+npm warn allow-scripts   esbuild@0.25.12 (postinstall: node install.js)
+npm warn allow-scripts
+npm warn allow-scripts Run `npm approve-scripts --allow-scripts-pending` to review, or `npm approve-scripts <pkg>` to allow.
