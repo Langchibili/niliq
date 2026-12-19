@@ -1,0 +1,29 @@
+﻿# Live Strapi /admin diagnosis
+
+COMMAND: Inspect live listeners and GET http://127.0.0.1:1387/admin and :1388/admin; inspect process metadata (PID, executable, parent PID, creation time, CLI mode only).
+EXIT: 0
+DATE: 2026-12-18T20:19+02:00 (observed during this task; local time)
+RESULT: 1387 -> PID 6604 node.exe (C:\Program Files\nodejs\node.exe), parent 29112, created 2026-12-18 08:40:27, Strapi CLI `start`; GET 200, application/json, 293 bytes: JSON representation of fs.ReadStream with path C:\Users\langson\Desktop\Projects\niliq\backend\dist\build\index.html. 1388 -> PID 29856 node.exe, parent 11776, created 2026-12-18 14:32:29, Strapi CLI `develop`; GET 200, text/html with Vite dev-client scripts. No raw process command lines or environment variables recorded.
+
+COMMAND: Inspect backend/config/server.ts, backend/tsconfig.json, Strapi 5.64.0 installed build context and Vite output configuration; check generated admin output paths.
+EXIT: 0
+DATE: 2026-12-18T20:19+02:00 (local time)
+RESULT: server default port is 1387; tsconfig outDir is `dist`. Strapi build context computes `distPath = join(strapiInstance.dirs.dist.root, 'build')`, and Vite build uses that path. `backend/dist/build/index.html` and `backend/build/index.html` are absent; `backend/.strapi/client/index.html` exists and corresponds to dev template. This is not evidence of an incorrect build-root configuration; production admin output is currently missing.
+
+COMMAND: Inspect source/test and timestamps for stream-preserving fix.
+EXIT: 0
+DATE: 2026-12-18T20:19+02:00 (local time)
+RESULT: `backend/src/utils/auth-policy.ts` already returns non-plain objects unchanged, and `backend/tests/auth-policy.test.ts` asserts a Node Readable is preserved. Source mtime is 08:54:26, after PID 6604 started at 08:40:27. Current live 1387 still serializes its stream, so it has not demonstrated the fixed behavior. No application source or build-root config was changed.
+
+COMMAND: cd backend; npm run test:policies
+EXIT: 0
+DATE: 2026-12-18T20:19+02:00 (local time)
+RESULT: 17 tests passed, including `private-field stripping preserves Node streams used for HTML responses`; 0 failed.
+
+COMMAND: cd backend; npm run build
+EXIT: NOT RUN
+DATE: 2026-12-18T20:19+02:00 (local time)
+RESULT: Not run: the user prohibited reading any `.env` file, and Strapi's build context calls `env.loadEnv(cwd)`. No process was stopped/restarted and no database was accessed or changed. Safe next action: when authorized, run the production build under the intended environment, verify `backend/dist/build/index.html` is created, then restart only the known 1387 Strapi `start` process so it loads the existing stream-preserving source; recheck `/admin`. Keep 1388 unchanged.
+
+CORRECTION (DATE): 2026-12-18T20:26:44.1877352+02:00
+The DATE values above identify the local task/session window, not per-command start times. Per-command timestamps were not captured; the verified execution date for all listed commands is 2026-12-18. This correction is append-only.

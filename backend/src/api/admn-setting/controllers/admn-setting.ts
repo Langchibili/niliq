@@ -58,6 +58,9 @@ export default factories.createCoreController('api::admn-setting.admn-setting', 
     const data = body.data ?? {};
     const error = settingValidationError(data);
     if (error) return ctx.badRequest(error);
+    if (data.admnSettingValue !== null && data.admnSettingValue !== undefined) {
+      data.admnSettingValue = JSON.stringify(data.admnSettingValue);
+    }
     return super.create(ctx);
   },
 
@@ -73,6 +76,9 @@ export default factories.createCoreController('api::admn-setting.admn-setting', 
     }
     const error = settingValidationError(data);
     if (error) return ctx.badRequest(error);
+    if (data.admnSettingValue !== null && data.admnSettingValue !== undefined) {
+      data.admnSettingValue = JSON.stringify(data.admnSettingValue);
+    }
     return super.update(ctx);
   },
 }));

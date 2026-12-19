@@ -7,7 +7,6 @@ export default {
       path: '/records',
       handler: 'records.list',
       config: {
-        auth: true,
         policies: [
           'global::not-revoked',
           { name: 'global::has-role', config: { roles: readerRoles } },
@@ -19,7 +18,6 @@ export default {
       path: '/records/print',
       handler: 'records.print',
       config: {
-        auth: true,
         policies: [
           'global::not-revoked',
           { name: 'global::has-role', config: { roles: readerRoles } },
@@ -31,10 +29,20 @@ export default {
       path: '/records/missed-lectures',
       handler: 'records.missedLectures',
       config: {
-        auth: true,
         policies: [
           'global::not-revoked',
           { name: 'global::has-role', config: { roles: ['student'] } },
+        ],
+      },
+    },
+    {
+      method: 'GET',
+      path: '/records/signatures/:signatureId',
+      handler: 'records.signature',
+      config: {
+        policies: [
+          'global::not-revoked',
+          { name: 'global::has-role', config: { roles: readerRoles } },
         ],
       },
     },

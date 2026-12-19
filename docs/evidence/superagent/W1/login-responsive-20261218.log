@@ -1,0 +1,33 @@
+NILIQ frontend live login/responsive checks
+Date: 2026-12-18
+
+Commands and results:
+- `npm run build` in `frontend`: exit 0. Next.js compiled successfully,
+  completed TypeScript, generated 11 static pages, and reported the routes
+  `/`, `/attendance`, `/courses`, `/embed/attendance`, `/embed/queues`,
+  `/portal`, `/queues`, and `/settings`.
+- `npm run start` in `frontend`: Next.js production server ready on port 3014.
+- `GET http://127.0.0.1:3014/`: HTTP 200, text/html.
+- `GET http://127.0.0.1:3014/queues`: HTTP 200, text/html. Browser navigation
+  while unauthenticated returned to `/`; protected queue content was not
+  accessed.
+
+Computer-use checks:
+- At a restored Chrome viewport of approximately 939 CSS pixels, the login
+  page initially showed horizontal overflow and clipped the right-side
+  marketing text.
+- Updated `app/globals.css` to allow the two columns to shrink at widths up to
+  1000px, reduce side-panel padding at those widths, and constrain the side
+  content width.
+- After rebuilding and reloading, the same viewport showed both panels without
+  horizontal overflow; heading and supporting text wrapped within the panel.
+- Switching to Queue admin showed Full name and Work email; switching back to
+  Lecturer or school admin removed Full name. Labels and CTA remained visible.
+- No login, OTP request, or form submission was performed. The mobile breakpoint
+  below 720px was not exercised.
+
+Result:
+- Tablet-width login layout issue fixed and visually rechecked.
+- W1 remains NOT RUN as a complete check because a saved screenshot and
+  zero-console-error report are not available; mobile-width and authenticated
+  flows remain untested.

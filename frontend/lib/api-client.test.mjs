@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { ApiRequestError, apiRequest } from "./api-client.mjs";
+import { ApiRequestError, apiRequest, apiRequestBlob } from "./api-client.mjs";
 
 test("defaults API requests to the local Strapi port", async () => {
   const originalApiUrl = process.env.NEXT_PUBLIC_API_URL;
@@ -122,6 +122,37 @@ test("surfaces API errors with their status and response details", async () => {
       assert.deepEqual(error.body, { error: { message: "Forbidden" } });
       return true;
     });
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
+test("requests authorized signature bytes as an image blob", async () => {
+  const originalFetch = globalThis.fetch;
+  let requestUrl;
+  let requestOptions;
+  globalThis.fetch = async (url, options) => {
+    requestUrl = url;
+    requestOptions = options;
+    return new Response(new Uint8Array([137, 80, 78, 71]), {
+      status: 200,
+      headers: { "content-type": "image/png" },
+    });
+  };
+
+  try {
+    const blob = await apiRequestBlob("/api/records/signatures/101", {
+      token: "test-token",
+      query: {
+        lectureDocumentId: "lecture-1",
+        studentDocumentId: "student-1",
+      },
+    });
+    assert.equal(blob.type, "image/png");
+    assert.equal(requestUrl.searchParams.get("lectureDocumentId"), "lecture-1");
+    assert.equal(requestUrl.searchParams.get("studentDocumentId"), "student-1");
+    assert.equal(requestOptions.headers.get("Accept"), "image/*");
+    assert.equal(requestOptions.headers.get("Authorization"), "Bearer test-token");
   } finally {
     globalThis.fetch = originalFetch;
   }

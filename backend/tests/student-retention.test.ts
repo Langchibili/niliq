@@ -174,7 +174,7 @@ test('expired retention purges face template and unshared signature, then audits
   assert.deepEqual(studentUpdates, [
     { studentSignature: null, studentSensitiveDataDeletedAt: purgedAt.toISOString() },
   ]);
-  assert.deepEqual(userUpdates, [{ signatureReference: null }]);
+  assert.deepEqual(userUpdates, [{ signature: null, signatureReference: null }]);
   assert.equal(auditRows.length, 1);
   assert.equal(auditRows[0].auditAction, 'student.sensitive-data.deleted');
   assert.equal(auditRows[0].auditNewValue && 'faceTemplateDeleted' in (auditRows[0].auditNewValue as object), true);

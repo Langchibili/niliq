@@ -1,0 +1,5 @@
+﻿COMMAND: Start task-owned main/device sockets and local Strapi; probe /health and /_health | EXIT: 1 | DATE: 2026-12-18T05:02:15+02:00
+MAIN_SOCKET_PID=28464 HEALTH=True
+DEVICE_SOCKET_PID=11332 BRIDGE_CONNECTED=True
+BACKEND_PID=30744 HEALTH=False
+DATABASE_PREFLIGHT=local MySQL, database niliq

@@ -2,7 +2,28 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 const strapi_1 = require("@strapi/strapi");
 const queue_access_1 = require("../../../utils/queue-access");
+const queue_no_show_1 = require("../../../utils/queue-no-show");
 const queue_validation_1 = require("../../../utils/queue-validation");
+function emitQueueUpdated(strapi, payload) {
+    try {
+        strapi.eventHub.emit('queue:updated', payload);
+    }
+    catch (error) {
+        const detail = error instanceof Error ? `${error.name}: ${error.message}` : 'Unknown error';
+        strapi.log.warn(`[queue-event] queue:updated delivery failed: ${detail.replace(/[\r\n]/g, ' ').slice(0, 200)}`);
+    }
+}
+function requirementsPayload(value) {
+    if (!Array.isArray(value))
+        return [];
+    return value
+        .filter((item) => Boolean(item) &&
+        typeof item === 'object' &&
+        typeof item.text === 'string' &&
+        typeof item.order === 'number')
+        .map(({ text, order }) => ({ text, order }))
+        .sort((left, right) => left.order - right.order);
+}
 exports.default = strapi_1.factories.createCoreController('api::queue.queue', ({ strapi }) => ({
     async create(ctx) {
         const userId = ctx.state.user?.id;
@@ -18,11 +39,23 @@ exports.default = strapi_1.factories.createCoreController('api::queue.queue', ({
         if (!(0, queue_access_1.canManageQueue)(access, branchId)) {
             return ctx.forbidden('Only the queue admin for this branch or an app admin may create a queue');
         }
+        if (data.queueNoShowMinutes === undefined || data.queueNoShowMinutes === null) {
+            data.queueNoShowMinutes = await (0, queue_no_show_1.resolveQueueNoShowWait)(strapi, branchId);
+        }
         data.queueTitle = validated.title;
         data.queueRequirements = validated.requirements;
         ctx.request.body = { data };
         ctx.query.populate = ['queueRequirements', 'queueBranch', 'queueEntries'];
-        return super.create(ctx);
+        const response = await super.create(ctx);
+        const created = response?.data;
+        if (created && typeof created === 'object' && typeof created.documentId === 'string') {
+            emitQueueUpdated(strapi, {
+                queueDocumentId: created.documentId,
+                queueTitle: created.queueTitle,
+                queueRequirements: requirementsPayload(created.queueRequirements),
+            });
+        }
+        return response;
     },
     async update(ctx) {
         const userId = ctx.state.user?.id;
@@ -63,7 +96,22 @@ exports.default = strapi_1.factories.createCoreController('api::queue.queue', ({
         }
         ctx.request.body = { data };
         ctx.query.populate = ['queueRequirements', 'queueBranch', 'queueEntries'];
-        return super.update(ctx);
+        const response = await super.update(ctx);
+        if ('queueTitle' in data || 'queueRequirements' in data) {
+            const updated = response?.data;
+            emitQueueUpdated(strapi, {
+                queueDocumentId: updated && typeof updated === 'object' && typeof updated.documentId === 'string'
+                    ? updated.documentId
+                    : ctx.params.documentId,
+                queueTitle: updated && typeof updated === 'object' && typeof updated.queueTitle === 'string'
+                    ? updated.queueTitle
+                    : data.queueTitle ?? queue.queueTitle,
+                queueRequirements: requirementsPayload(updated && typeof updated === 'object' && Array.isArray(updated.queueRequirements)
+                    ? updated.queueRequirements
+                    : data.queueRequirements ?? queue.queueRequirements),
+            });
+        }
+        return response;
     },
     async find(ctx) {
         ctx.query.populate = ['queueRequirements', 'queueBranch'];

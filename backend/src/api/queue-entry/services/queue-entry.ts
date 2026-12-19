@@ -20,8 +20,23 @@ type QueueEntry = {
   queueEntryRequeueCount?: number | null;
 };
 
+type EntrySummary = {
+  documentId: string;
+  position: number;
+  state: string;
+};
+
+type ActiveEntrySummary = EntrySummary & {
+  calledAt: Date | string | null;
+  studentName: string;
+  studentNumber: string;
+};
+
 type WorkflowResult =
-  | { ok: true; data: Record<string, unknown> }
+  | {
+      ok: true;
+      data: EntrySummary | ActiveEntrySummary[] | (EntrySummary & { next: EntrySummary | null });
+    }
   | { ok: false; error: 'not-found' | 'forbidden' | 'disabled' | 'closed' | 'conflict' };
 
 const activeStates = ['waiting', 'called'];
@@ -93,7 +108,7 @@ export default ({ strapi }: { strapi: Core.Strapi }) => {
     });
   }
 
-  function entrySummary(entry: QueueEntry) {
+  function entrySummary(entry: QueueEntry): EntrySummary {
     return {
       documentId: entry.documentId,
       position: entry.queueEntryPosition,
@@ -102,6 +117,50 @@ export default ({ strapi }: { strapi: Core.Strapi }) => {
   }
 
   return {
+    async entries(input: {
+      queueDocumentId: string;
+      page?: number;
+      pageSize?: number;
+    }): Promise<WorkflowResult> {
+      const queue = await findQueue(input.queueDocumentId);
+      if (!queue) return { ok: false, error: 'not-found' };
+
+      const page = Math.max(1, Math.floor(input.page ?? 1));
+      const pageSize = Math.min(100, Math.max(1, Math.floor(input.pageSize ?? 100)));
+      const active = await entries.findMany({
+        where: {
+          queueEntryQueue: { id: queue.id },
+          queueEntryState: { $in: activeStates },
+        },
+        select: ['documentId', 'queueEntryPosition', 'queueEntryState', 'queueEntryCalledAt'],
+        populate: {
+          queueEntryStudent: {
+            select: ['studentNumber', 'studentFullName'],
+          },
+        },
+        orderBy: [
+          { queueEntryState: 'asc' },
+          { queueEntryPosition: 'asc' },
+        ],
+        limit: pageSize,
+        offset: (page - 1) * pageSize,
+      }) as Array<QueueEntry & {
+        queueEntryStudent?: { studentNumber?: string; studentFullName?: string } | null;
+      }>;
+
+      return {
+        ok: true,
+        data: active.map((entry) => ({
+          documentId: entry.documentId,
+          position: entry.queueEntryPosition,
+          state: entry.queueEntryState,
+          calledAt: entry.queueEntryCalledAt ?? null,
+          studentName: entry.queueEntryStudent?.studentFullName ?? '',
+          studentNumber: entry.queueEntryStudent?.studentNumber ?? '',
+        })),
+      };
+    },
+
     async join(input: { queueDocumentId: string; userId: number }): Promise<WorkflowResult> {
       return strapi.db.transaction(async (): Promise<WorkflowResult> => {
         const queue = await findQueue(input.queueDocumentId);
@@ -233,19 +292,21 @@ export default ({ strapi }: { strapi: Core.Strapi }) => {
         };
       });
       if (result.ok && queuePayload) {
-        emitQueueEvent(strapi, 'queue:updated', {
-          ...queuePayload,
-          entry: {
-            documentId: result.data.documentId,
-            position: result.data.position,
-            state: result.data.state,
-          },
-        });
-        if (result.data.next && typeof result.data.next === 'object') {
-          emitQueueEvent(strapi, 'queue:up-next', {
+        if (!Array.isArray(result.data)) {
+          emitQueueEvent(strapi, 'queue:updated', {
             ...queuePayload,
-            entry: result.data.next,
+            entry: {
+              documentId: result.data.documentId,
+              position: result.data.position,
+              state: result.data.state,
+            },
           });
+          if ('next' in result.data && result.data.next) {
+            emitQueueEvent(strapi, 'queue:up-next', {
+              ...queuePayload,
+              entry: result.data.next,
+            });
+          }
         }
       }
       return result;

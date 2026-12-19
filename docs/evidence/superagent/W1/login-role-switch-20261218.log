@@ -1,0 +1,8 @@
+COMMAND: Computer Use inspection of http://localhost:3014/ and login-role toggle | EXIT: N/A (interactive UI observation) | DATE: 2026-12-18 09:50:11 +02:00
+
+- The home/login page rendered its NILIQ branding, welcome heading, role controls, email field, Send verification code button, and explanatory text.
+- Selecting Queue admin displayed the Full name field.
+- Switching back to Lecturer or school admin removed the Full name field.
+- No email was entered and the verification-code button was not submitted. No login, OTP, or account creation was performed.
+- The page was observed at the available desktop viewport only; no responsive-width or browser-console/network audit was captured.
+- The screenshot was inspected through Computer Use but was not saved as a file.

@@ -1,0 +1,10 @@
+COMMAND: GET Expo entry bundle and check literal/module symbols | EXIT: 0 | DATE: 2026-12-18 20:50:55 +02:00
+HTTP: 200
+Content-Length: 6885959
+Choose a different role occurrences=0
+Lecturer sign-in occurrences=0
+Send verification code occurrences=0
+Choose your role occurrences=0
+EXPO_PUBLIC_API_BASE_URL occurrences=1
+router.replace occurrences=4
+lecturer occurrences=0

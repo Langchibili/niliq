@@ -2,6 +2,7 @@ const http = require("http");
 const crypto = require("crypto");
 const { Server } = require("socket.io");
 
+const host = process.env.HOST || "0.0.0.0";
 const port = Number(process.env.MAIN_SOCKET_PORT || 3005);
 const backendUrl = (process.env.BACKEND_URL || "http://127.0.0.1:1387").replace(/\/$/, "");
 const backendIngressSecret = process.env.SOCKET_BACKEND_SECRET || "";
@@ -47,6 +48,32 @@ function secretMatches(header) {
   const expected = Buffer.from(backendIngressSecret);
   return supplied.length === expected.length &&
     crypto.timingSafeEqual(supplied, expected);
+}
+
+function sanitizeQueueRequirements(requirements) {
+  if (!Array.isArray(requirements)) return null;
+  const sanitized = [];
+  for (const requirement of requirements) {
+    if (
+      !requirement ||
+      typeof requirement !== "object" ||
+      typeof requirement.text !== "string" ||
+      requirement.text.trim().length === 0 ||
+      requirement.text.trim().length > 100 ||
+      typeof requirement.order !== "number" ||
+      !Number.isSafeInteger(requirement.order) ||
+      requirement.order < 0
+    ) {
+      return null;
+    }
+    sanitized.push({ text: requirement.text.trim(), order: requirement.order });
+  }
+  sanitized.sort((left, right) => left.order - right.order);
+  return sanitized;
+}
+
+function isFiniteNumber(value) {
+  return typeof value === "number" && Number.isFinite(value);
 }
 
 function readJson(request) {
@@ -137,17 +164,59 @@ const server = http.createServer((request, response) => {
           if (Number.isSafeInteger(userId) && userId > 0) io.to(`user:${userId}`).emit(eventName, safePayload);
         } else {
           const queueId = eventPayload.queueDocumentId;
+          const queueTitle = typeof eventPayload.queueTitle === "string"
+            ? eventPayload.queueTitle.trim()
+            : "";
+          const queueRequirements = sanitizeQueueRequirements(eventPayload.queueRequirements);
+          if (
+            typeof queueId !== "string" ||
+            queueTitle.length < 3 ||
+            queueTitle.length > 120 ||
+            queueRequirements === null
+          ) {
+            response.writeHead(400, { "Content-Type": "application/json" });
+            response.end(JSON.stringify({ error: "invalid queue event" }));
+            return;
+          }
+          let safeEntry;
+          if (eventPayload.entry !== undefined) {
+            const entry = eventPayload.entry;
+            if (
+              !entry ||
+              typeof entry !== "object" ||
+              typeof entry.documentId !== "string" ||
+              typeof entry.position !== "number" ||
+              !Number.isSafeInteger(entry.position) ||
+              entry.position < 1 ||
+              typeof entry.state !== "string" ||
+              entry.state.length === 0 ||
+              entry.state.length > 30
+            ) {
+              response.writeHead(400, { "Content-Type": "application/json" });
+              response.end(JSON.stringify({ error: "invalid queue entry" }));
+              return;
+            }
+            safeEntry = {
+              documentId: entry.documentId,
+              position: entry.position,
+              state: entry.state
+            };
+          }
+          if (eventName === "queue:up-next" && !safeEntry) {
+            response.writeHead(400, { "Content-Type": "application/json" });
+            response.end(JSON.stringify({ error: "queue up-next requires an entry" }));
+            return;
+          }
           const safePayload = {
             queueDocumentId: queueId,
-            queueTitle: eventPayload.queueTitle,
-            queueRequirements: Array.isArray(eventPayload.queueRequirements)
-              ? eventPayload.queueRequirements
-              : [],
-            ...(eventPayload.entry ? { entry: eventPayload.entry } : {})
+            queueTitle,
+            queueRequirements,
+            ...(safeEntry ? { entry: safeEntry } : {})
           };
-          if (typeof queueId === "string") io.to(`queue:${queueId}`).emit(eventName, safePayload);
+          io.to(`queue:${queueId}`).emit(eventName, safePayload);
         }
 
+        console.info(`[main-socket] backend event accepted event=${eventName}`);
         response.writeHead(202, { "Content-Type": "application/json" });
         response.end(JSON.stringify({ accepted: true }));
       })
@@ -181,6 +250,11 @@ const io = new Server(server, {
 });
 
 io.on("connection", (socket) => {
+  console.info(`[main-socket] client connected id=${socket.id}`);
+  socket.on("disconnect", (reason) => {
+    console.info(`[main-socket] client disconnected id=${socket.id} reason=${reason}`);
+  });
+
   void (async () => {
     if (
       socket.handshake.auth?.service === "device-socket" &&
@@ -188,11 +262,22 @@ io.on("connection", (socket) => {
       secretMatches(socket.handshake.auth.secret)
     ) {
       socket.data.deviceBridge = true;
+      console.info(`[main-socket] device socket connected id=${socket.id}`);
       socket.on("location:update", (payload) => {
         const userId = Number(payload && payload.userId);
-        if (!Number.isSafeInteger(userId) || userId <= 0) return;
+        if (
+          !payload ||
+          !Number.isSafeInteger(userId) ||
+          userId <= 0 ||
+          typeof payload.deviceId !== "string" ||
+          payload.deviceId.trim().length === 0 ||
+          !isFiniteNumber(payload.latitude) ||
+          !isFiniteNumber(payload.longitude) ||
+          !isFiniteNumber(payload.accuracyMeters) ||
+          typeof payload.recordedAt !== "string"
+        ) return;
         io.to(`user:${userId}`).emit("location:update", {
-          deviceId: payload.deviceId,
+          deviceId: payload.deviceId.trim(),
           userId,
           latitude: payload.latitude,
           longitude: payload.longitude,
@@ -211,6 +296,7 @@ io.on("connection", (socket) => {
       return;
     }
     socket.data.userId = verified.id;
+    console.info(`[main-socket] authenticated client connected userId=${verified.id}`);
     socket.join(`user:${verified.id}`);
   })();
 
@@ -263,6 +349,6 @@ io.on("connection", (socket) => {
   });
 });
 
-server.listen(port, "127.0.0.1", () => {
-  console.log(`NILIQ main socket listening on http://127.0.0.1:${port}`);
+server.listen(port, host, () => {
+  console.log(`NILIQ main socket listening on http://${host}:${port}`);
 });

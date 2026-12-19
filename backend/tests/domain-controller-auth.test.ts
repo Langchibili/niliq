@@ -58,6 +58,6 @@ test('records controller scopes requests using authenticated user, not query use
   assert.deepEqual(received, {
     userId: 7,
     accountType: 'student',
-    query: ctx.query,
+    query: { page: '1' },
   });
 });

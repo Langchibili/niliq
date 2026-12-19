@@ -73,6 +73,7 @@ test('every custom route is documented and has an explicit policy', () => {
       const routePath = declaration[2];
       const end = declarations[index + 1]?.index ?? source.length;
       const definition = source.slice(declaration.index, end);
+      assert.doesNotMatch(definition, /auth:\s*true/, `Invalid Strapi auth config: ${method} ${routePath}`);
       assert.match(definition, /config:\s*\{[\s\S]*?policies:\s*\[/, `${method} ${routePath}`);
       assert.ok(
         contract.includes(`\`${method} /api${routePath}\``),
@@ -90,7 +91,6 @@ test('every custom route is documented and has an explicit policy', () => {
       ) {
         assert.match(definition, /global::enrollment-token/);
       } else {
-        assert.match(definition, /auth:\s*true/);
         assert.match(definition, /global::not-revoked/);
       }
     });

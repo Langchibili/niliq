@@ -27,6 +27,17 @@ export type SettingsRow = {
   admnSettingBranch?: { id: number } | number | null;
 };
 
+function normalizeJsonSettingValue(value: unknown): SettingsValue | null {
+  if (typeof value === 'boolean' || typeof value === 'number') return value;
+  if (typeof value !== 'string') return null;
+  try {
+    const parsed = JSON.parse(value);
+    return typeof parsed === 'boolean' || typeof parsed === 'number' ? parsed : null;
+  } catch {
+    return null;
+  }
+}
+
 export type EffectiveSetting = {
   value: SettingsValue;
   level: SettingsLevel;
@@ -73,8 +84,9 @@ export function resolveSettingsRows(
           : relationId(row.admnSettingBranch) === ids.branchId;
       });
 
-      if (matchingRow?.admnSettingValue !== null && matchingRow?.admnSettingValue !== undefined) {
-        selected = { value: matchingRow.admnSettingValue, level };
+      const normalizedValue = normalizeJsonSettingValue(matchingRow?.admnSettingValue);
+      if (normalizedValue !== null) {
+        selected = { value: normalizedValue, level };
       }
     }
 

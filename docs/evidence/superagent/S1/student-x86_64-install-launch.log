@@ -1,0 +1,23 @@
+﻿COMMAND: aapt dump badging; adb -s emulator-5556 install -r; launch and verify process | EXIT: RUNNING | DATE: 2026-12-18T03:30:03+02:00
+APK SHA256: FEAD5B1FA9BE2930C0EC4F3841D864D85B37FE976ED8D58BECF1464D56C13500
+APK native-code: 'x86_64'
+Performing Streamed Install
+Success
+  bash arg: -p
+  bash arg: com.langson.niliqstudent
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.langson.niliqstudent, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.langson.niliqstudent"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.langson.niliqstudent"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=1095ms (0ms mobile, 0ms wifi, 1095ms not connected)
+APP_PID: 4898
+VERIFY: installed APK reports x86_64 native code; app process remains alive; no matching fatal native-load exception.
+EXIT: 0

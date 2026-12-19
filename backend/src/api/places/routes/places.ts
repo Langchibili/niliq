@@ -20,7 +20,6 @@ export default {
       path: '/places/in-bounds',
       handler: 'places.inBoundsUniversities',
       config: {
-        auth: true,
         policies: [
           'global::not-revoked',
           { name: 'global::has-role', config: { roles: accountRoles } },
@@ -32,7 +31,6 @@ export default {
       path: '/places/search',
       handler: 'places.search',
       config: {
-        auth: true,
         policies: [
           'global::not-revoked',
           { name: 'global::has-role', config: { roles: accountRoles } },

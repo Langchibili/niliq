@@ -1,0 +1,15 @@
+Command: node --experimental-strip-types --test src/lib/admin-policy.test.ts
+Exit code: 0
+tests: 4
+pass: 4
+fail: 0
+skipped: 0
+Static coverage:
+- only Lecturer and App admin are exposed
+- attendance start is refused when allowAttendanceTaking is false
+- Bluetooth advertising is disabled when Bluetooth is not required
+- strictness warnings describe the off behavior
+- branch/university/app scope checks enforce ownership
+Diff check: git diff --check passed for index.tsx and admin-policy source/test
+Runtime checks: not run
+No Metro, emulator, APK build, device, backend, database or package command was run

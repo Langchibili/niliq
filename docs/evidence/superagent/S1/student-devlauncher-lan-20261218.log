@@ -1,0 +1,11 @@
+COMMAND: node .\node_modules\expo\bin\cli start --dev-client --host lan --port 8081 | EXIT: N/A (long-running process; startup verified before intentional stop) | DATE: 2026-12-18 09:50:11 +02:00
+
+Task-owned Metro PID 28908 started with EXPO_PUBLIC_API_URL=http://192.168.43.207:1387/api and EXPO_PUBLIC_ONBOARDING_COMPLETE=false.
+- Metro reported Waiting on http://localhost:8081 and listened on port 8081.
+- GET http://localhost:8081/status -> HTTP 200.
+- GET http://192.168.43.207:8081/status -> HTTP 200.
+- The student emulator remained on the Expo DevLauncher. Fetch development servers did not find a server. The manual server URL field was not completed; no student bundle or app screen loaded.
+- No OTP was requested, no account was created, and no student flow was exercised.
+- Metro was stopped after the attempt; listener cleanup is recorded in runtime-continuation-20261218.log.
+
+The emulator screenshot was inspected through the Computer Use UI, but no screenshot file was saved. No shell/ADB UI interaction or screenshot capture was used.

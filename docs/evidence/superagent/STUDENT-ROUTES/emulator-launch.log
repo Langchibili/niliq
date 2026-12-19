@@ -1,0 +1,11 @@
+COMMAND: adb -s emulator-5554 shell monkey -p com.langson.niliqstudent 1 | EXIT: 0 | DATE: 2026-12-19T00:48:18.6631901+02:00
+  bash arg: -p
+  bash arg: com.langson.niliqstudent
+  bash arg: 1
+args: [-p, com.langson.niliqstudent, 1]
+ arg: "-p"
+ arg: "com.langson.niliqstudent"
+ arg: "1"
+data="com.langson.niliqstudent"
+Events injected: 1
+## Network stats: elapsed time=435ms (0ms mobile, 0ms wifi, 435ms not connected)

@@ -1,0 +1,18 @@
+WEB-LIVE-20261216-001 integrated browser verification
+
+Production build: npm run build in frontend/; exit 0.
+Production server: npm run start on port 3014; Next.js reported Ready in 9.5s. Task-owned PID 25404 was stopped after verification. Final check: port 3014 had no listener and PID 25404 had exited.
+
+GET http://localhost:3014/
+- HTTP 200; final URL http://localhost:3014/; title NILIQ | Campus services.
+- Sign-in heading and Work email field each appeared once.
+- Screenshot: docs/evidence/WEB-LIVE-20261216-001-login-staff.png (402396 bytes).
+- Queue-admin mode showed Full name and Work email fields; screenshot: docs/evidence/WEB-LIVE-20261216-001-login-queue-admin.png (409857 bytes).
+
+Unauthenticated navigation to http://localhost:3014/portal
+- HTTP 200; client resolved to http://localhost:3014/ and showed the sign-in heading once.
+
+Browser console errors: 0. Unhandled page errors: 0. Failed requests: 0. Responses >= 400: 0.
+No OTP was requested or submitted. APIACCESSTOKEN was missing; authenticated/API/role/persistence flows were not run.
+
+Build warning: Next.js noted that C:\Users\langson\package-lock.json is outside the frontend Git repository and was ignored. The build and browser pages succeeded; no frontend defect was reproduced.

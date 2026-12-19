@@ -1,0 +1,12 @@
+DATE=2026-12-17T08:46:22+02:00
+PIDS_MOCK=18216
+PIDS_MAIN=16092
+PIDS_DEVICE=11440
+MAIN_HEALTH={"status":"ok","service":"main-socket"}
+DEVICE_HEALTH={"status":"ok","service":"device-socket-server","mainSocketConnected":true}
+DATE=2026-12-17T08:46:22+02:00
+PIDS_MOCK=18216
+PIDS_MAIN=16092
+PIDS_DEVICE=11440
+MAIN_HEALTH={"status":"ok","service":"main-socket"}
+DEVICE_HEALTH={"status":"ok","service":"device-socket-server","mainSocketConnected":true}

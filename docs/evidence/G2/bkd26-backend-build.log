@@ -1,0 +1,21 @@
+﻿Exit code: 0
+Command: cd backend && npm run build
+
+
+> backend@0.1.0 build
+> strapi build
+
+npm.cmd : - Compiling TS
+At line:2 char:247
++ ... vidence\G2\bkd26-backend-build.log'; & npm.cmd run build 2>&1 | Tee-O ...
++                                          ~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (- Compiling TS:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+√ Compiling TS (71506ms)
+- Building build context
+
+√ Building build context (7805ms)
+- Building admin panel
+
+√ Building admin panel (565417ms)

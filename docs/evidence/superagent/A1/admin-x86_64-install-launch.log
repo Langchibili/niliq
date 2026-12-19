@@ -1,0 +1,25 @@
+﻿COMMAND: aapt dump badging; adb -s emulator-5556 install -r; launch and verify process | EXIT: RUNNING | DATE: 2026-12-17T22:46:30+02:00
+APK SHA256: 2B85E93AE439511C216CB9829CC2F9EC8DE25420AEEFC4D7EE908F37E9537720
+APK native-code: 'x86_64'
+Performing Streamed Install
+Success
+  bash arg: -p
+  bash arg: com.langson.niliqadmin
+  bash arg: -c
+  bash arg: android.intent.category.LAUNCHER
+  bash arg: 1
+args: [-p, com.langson.niliqadmin, -c, android.intent.category.LAUNCHER, 1]
+ arg: "-p"
+ arg: "com.langson.niliqadmin"
+ arg: "-c"
+ arg: "android.intent.category.LAUNCHER"
+ arg: "1"
+data="com.langson.niliqadmin"
+data="android.intent.category.LAUNCHER"
+Events injected: 1
+## Network stats: elapsed time=1689ms (0ms mobile, 0ms wifi, 1689ms not connected)
+APP_PID: 23273
+ERROR: null root node returned by UiTestAutomationBridge.
+adb: error: failed to stat remote object '/sdcard/admin-ui-after-fix.xml': No such file or directory
+VERIFY: installed APK reports x86_64 native code; app process remains alive; no matching fatal native-load exception.
+EXIT: 0

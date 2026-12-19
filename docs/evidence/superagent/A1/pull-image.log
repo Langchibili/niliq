@@ -1,0 +1,7 @@
+adb.exe : /sdcard/admin-front-screen.png: 1 file pulled, 0 skipped. 0.1 MB/s (38070 bytes in 0.416s)
+At line:2 char:206
++ ... encap.log"; & adb -s emulator-5556 pull /sdcard/admin-front-screen.pn ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (/sdcard/admin-f...ytes in 0.416s):String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

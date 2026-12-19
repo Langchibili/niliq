@@ -1,0 +1,10 @@
+Command: npm run test:queue-entry
+Exit code: 0
+Result: 9 tests passed, 0 failed
+Focused cases: no-show timeout, no-show branch override, display-safe active queue entries, student join idempotency, next/done workflow, authenticated user identity, queue validation, role denial and canonical queue update payload.
+
+Command: npm run build
+Working directory: frontend
+Exit code: 0
+Result: Next.js production build compiled successfully and generated 11 static pages, including /queues.
+No live server, database, socket, device or HTTP flow was run.

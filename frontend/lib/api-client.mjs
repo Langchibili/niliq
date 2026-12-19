@@ -115,3 +115,38 @@ export async function apiRequest(path, { token, headers, ...options } = {}) {
 
   return responseBody;
 }
+
+export async function apiRequestBlob(path, { token, headers, ...options } = {}) {
+  const url = createApiUrl(path);
+  const { query, ...fetchOptions } = options;
+  if (query !== undefined) {
+    if (!query || typeof query !== "object" || Array.isArray(query)) {
+      throw new TypeError("API query parameters must be an object.");
+    }
+    for (const [key, value] of Object.entries(query)) {
+      if (
+        !/^[A-Za-z0-9_\[\].-]+$/.test(key) ||
+        (typeof value !== "string" &&
+          typeof value !== "number" &&
+          typeof value !== "boolean")
+      ) {
+        throw new TypeError("API query parameters must use safe string keys and scalar values.");
+      }
+      url.searchParams.set(key, String(value));
+    }
+  }
+  const requestHeaders = new Headers(headers);
+  requestHeaders.set("Accept", "image/*");
+  if (token) requestHeaders.set("Authorization", `Bearer ${token}`);
+  const response = await fetch(url, {
+    ...fetchOptions,
+    headers: requestHeaders,
+    credentials: "include",
+    cache: "no-store",
+  });
+  if (!response.ok) {
+    const body = await readResponseBody(response);
+    throw new ApiRequestError(getErrorMessage(body, response.status), response.status, body);
+  }
+  return response.blob();
+}

@@ -48,6 +48,31 @@ export default factories.createCoreController('api::queue-entry.queue-entry', ({
   }
 
   return {
+    async entries(ctx: QueueEntryContext & { query?: Record<string, unknown> }) {
+      const user = ctx.state.user;
+      if (!user) return ctx.unauthorized('Authentication required');
+      const queueDocumentId = documentId(ctx.params?.documentId);
+      if (!queueDocumentId) return ctx.badRequest('A valid queue documentId is required');
+      const access = await canManage(queueDocumentId, user.id);
+      if (!access.queue) return ctx.notFound('Queue not found');
+      if (!access.allowed) return ctx.forbidden('Queue administrator access required');
+
+      const rawQuery = ctx.query ?? {};
+      const rawPage = rawQuery['pagination[page]'];
+      const rawPageSize = rawQuery['pagination[pageSize]'];
+      const page = typeof rawPage === 'number' ? rawPage : Number(rawPage ?? 1);
+      const pageSize =
+        typeof rawPageSize === 'number' ? rawPageSize : Number(rawPageSize ?? 100);
+      return respond(
+        ctx,
+        await service.entries({
+          queueDocumentId,
+          page: Number.isFinite(page) ? page : 1,
+          pageSize: Number.isFinite(pageSize) ? pageSize : 100,
+        }),
+      );
+    },
+
     async join(ctx: QueueEntryContext) {
       const user = ctx.state.user;
       if (!user) return ctx.unauthorized('Authentication required');

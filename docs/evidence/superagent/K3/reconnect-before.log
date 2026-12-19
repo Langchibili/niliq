@@ -1,0 +1,3 @@
+CLIENT_PID=8540
+BEFORE={"service":"device-socket-server","connectedSockets":0,"registeredDevices":0,"mainSocketConnected":true}
+DATE=12/17/2026 08:54:27.ToString('yyyy-MM-ddTHH:mm:sszzz')

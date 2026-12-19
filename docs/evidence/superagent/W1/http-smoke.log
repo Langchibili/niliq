@@ -1,0 +1,4 @@
+﻿Date: 2026-12-17T09:18:29+02:00
+Production server port: 3014
+GET / | HTTP 200 | Final URI http://127.0.0.1:3014/ | Bytes 7813
+GET /portal | HTTP 200 | Final URI http://127.0.0.1:3014/portal | Bytes 6869

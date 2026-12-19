@@ -26,7 +26,7 @@ export async function ensurePlatformDefaults(strapi: Core.Strapi): Promise<void>
           data: {
             admnSettingScope: 'platform',
             admnSettingKey: key,
-            admnSettingValue: value,
+            admnSettingValue: JSON.stringify(value),
           },
         });
       }

@@ -1,0 +1,15 @@
+Command: node --experimental-strip-types --test modules/niliq-attendance/src/attendance-policy.test.ts
+Exit code: 0
+tests: 13
+pass: 13
+fail: 0
+skipped: 0
+Static coverage:
+- home areas derive from parsed allowAttendanceTaking/allowQueueManagement policy
+- fallback policy values preserve missing snapshot booleans
+- enrollment requires consent, face template and signature
+- absence reason rejects blank and overlong text
+- face threshold and guest-template rules remain enforced
+Diff check: git diff --check passed for the five changed student source/test files
+Runtime checks: not run
+No Metro, emulator, APK build, device, backend, database or package command was run

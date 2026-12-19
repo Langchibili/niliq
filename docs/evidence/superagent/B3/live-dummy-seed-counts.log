@@ -1,0 +1,6 @@
+GET /api/countries ERROR=403
+GET /api/towns ERROR=403
+GET /api/universities ERROR=403
+GET /api/branches ERROR=403
+GET /api/buildings ERROR=403
+GET /api/rooms ERROR=403

@@ -1,0 +1,40 @@
+COMMAND: Read-only socket source/env.example inspection; GET /health on existing 127.0.0.1:3005 and :3008; scoped git status | EXIT: 0 | DATE: 2026-12-18T20:24:17+02:00
+
+Observed:
+- Main socket `http://127.0.0.1:3005/health`: HTTP 200,
+  `{"status":"ok","service":"main-socket"}`.
+- Device socket `http://127.0.0.1:3008/health`: HTTP 200,
+  `{"status":"ok","service":"device-socket-server","mainSocketConnected":false}`.
+- No listener was stopped/restarted. No database was accessed or written.
+- Current source authenticates the device-to-main bridge with the same
+  non-empty `SOCKET_BACKEND_SECRET` on both sockets. Device uses
+  `MAIN_SOCKET_URL` (default `http://127.0.0.1:3005`).
+- Backend-to-main is HTTP POST to `/internal/events`, not a persistent socket
+  connection. The backend logs `connected to main socket` on first successful
+  event delivery; main logs each accepted event. Device logs connect/disconnect
+  and main logs a successfully authenticated device socket.
+- The three inspected `.env.example` files agree on the shared secret variable,
+  and the socket samples specify ports 3005/3008 and backend URL port 1387.
+  Their secret values are placeholders. No runtime `.env` file or secret was
+  read.
+- Prior evidence `docs/evidence/superagent/X2/task-owned-socket-connections-20261218.log`
+  shows current source on isolated ports 3006/3009 connected (`mainSocketConnected=true`),
+  while the pre-existing 3008 service remained false.
+- Scoped git status showed the inspected main/device source and env examples,
+  plus `backend/.env.example`, already modified/untracked. None were edited.
+
+Conclusion:
+- The live 3008 process is not connected to its main socket, but this alone
+  does not distinguish an absent/mismatched runtime shared secret, an incorrect
+  `MAIN_SOCKET_URL`, or a pre-existing process running stale configuration.
+  The actual startup blocker cannot be proven without examining runtime
+  configuration/process logs, which was out of scope.
+- Safe next action: an authorized operator should verify (without printing or
+  sharing the value) that both socket processes use the same non-empty
+  `SOCKET_BACKEND_SECRET`, and that the device points at the intended main
+  socket; then refresh the services under the applicable approval and confirm
+  `/health` reports `mainSocketConnected:true`. Trigger an authorized backend
+  event to observe the HTTP bridge logs.
+
+NOT RUN: No backend event was triggered; no listener was restarted; no source
+or example configuration was changed.

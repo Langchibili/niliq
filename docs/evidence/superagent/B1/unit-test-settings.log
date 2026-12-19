@@ -1,0 +1,32 @@
+﻿COMMAND: npm run test:settings | EXIT: 0 | DATE: 2026-12-17T03:57:31.4736611+02:00
+
+> backend@0.1.0 test:settings
+> node --test --experimental-strip-types tests/settings-resolver.test.ts
+
+(node:18492) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///C:/Users/langson/Desktop/Projects/niliq/backend/tests/settings-resolver.test.ts is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to \\?\C:\Users\langson\Desktop\Projects\niliq\backend\package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ platform defaults apply when no scoped rows exist (5.3071ms)
+✔ country values override platform (4.7166ms)
+✔ university values override country (54.6321ms)
+✔ branch values override university (0.8626ms)
+✔ null falls through to the next level (59.2938ms)
+✔ false and zero are retained (1.1871ms)
+✔ unknown branch falls back to university, country or platform (42.4155ms)
+✔ missing country falls back to platform (0.7409ms)
+✔ all three without-settings resolve through the correct level (0.8268ms)
+✔ face threshold rejects 84 and accepts 85 (0.8026ms)
+✔ face threshold rejects nonnumeric values (0.4534ms)
+✔ geofence margin is limited to 50-100 metres (0.416ms)
+✔ peer check-in cap is an integer from 3 to 5 (0.6496ms)
+✔ session maximum duration is an integer no greater than 365 days (47.4247ms)
+✔ null scoped session duration inherits the platform maximum (1.1782ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3404.622

@@ -1,0 +1,8 @@
+Starting: Intent { act=android.intent.action.VIEW dat=niliqstudent:///... pkg=com.langson.niliqstudent }
+Warning: Activity not started, intent has been delivered to currently running top-most instance.
+Status: ok
+LaunchState: UNKNOWN (0)
+Activity: com.langson.niliqstudent/.MainActivity
+TotalTime: 0
+WaitTime: 101
+Complete

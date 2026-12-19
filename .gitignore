@@ -49,6 +49,7 @@
 *.zip
 *.txt
 !/to-set.txt
+archives
 !backend-permissions-matrix.txt
 backend/node_modules
 backend/src-old
@@ -58,6 +59,8 @@ backend/.strapi
 backend/.strapi-updater.json
 backend/build
 backend/.env
+backend/.dev-otp/
+backend/runtime/otp-messages.log
 backend/config-old
 backend/dist
 

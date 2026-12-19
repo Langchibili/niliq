@@ -1,0 +1,19 @@
+﻿COMMAND: npm run build | EXIT: 0 | DATE: 2026-12-18T08:58:32.3543719+02:00
+
+> backend@0.1.0 build
+> strapi build
+
+node.exe : - Compiling TS
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (- Compiling TS:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+√ Compiling TS (10991ms)
+- Building build context
+
+√ Building build context (1232ms)
+- Building admin panel
+
+√ Building admin panel (109066ms)

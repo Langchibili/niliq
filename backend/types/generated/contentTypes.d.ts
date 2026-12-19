@@ -480,6 +480,45 @@ export interface AdminUser extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiAbsenceReasonAbsenceReason
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'absence_reasons';
+  info: {
+    displayName: 'Absence Reason';
+    pluralName: 'absence-reasons';
+    singularName: 'absence-reason';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    absenceReasonLecture: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::lecture.lecture'
+    > &
+      Schema.Attribute.Required;
+    absenceReasonStudent: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::student.student'
+    > &
+      Schema.Attribute.Required;
+    absenceReasonText: Schema.Attribute.Text & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::absence-reason.absence-reason'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiAdmnSettingAdmnSetting extends Struct.CollectionTypeSchema {
   collectionName: 'admn_settings';
   info: {
@@ -539,20 +578,31 @@ export interface ApiAttendanceRecordAttendanceRecord
   attributes: {
     attendanceRecordAbsenceReason: Schema.Attribute.Text;
     attendanceRecordAbsenceReasonAt: Schema.Attribute.DateTime;
+    attendanceRecordBindingId: Schema.Attribute.String;
     attendanceRecordBleVerified: Schema.Attribute.Boolean &
       Schema.Attribute.DefaultTo<false>;
     attendanceRecordCheckedInAt: Schema.Attribute.DateTime;
+    attendanceRecordChecksPassed: Schema.Attribute.JSON;
+    attendanceRecordChecksRequired: Schema.Attribute.JSON;
     attendanceRecordDeviceId: Schema.Attribute.String;
+    attendanceRecordFaceModelVersion: Schema.Attribute.String;
     attendanceRecordFaceScore: Schema.Attribute.Decimal;
     attendanceRecordHostStudent: Schema.Attribute.Relation<
       'manyToOne',
       'api::student.student'
     >;
+    attendanceRecordIdempotencyKey: Schema.Attribute.String &
+      Schema.Attribute.Private &
+      Schema.Attribute.Unique;
     attendanceRecordLatitude: Schema.Attribute.Decimal;
     attendanceRecordLecture: Schema.Attribute.Relation<
       'manyToOne',
       'api::lecture.lecture'
     >;
+    attendanceRecordLectureStudentKey: Schema.Attribute.String &
+      Schema.Attribute.Private &
+      Schema.Attribute.Unique;
+    attendanceRecordLocationMocked: Schema.Attribute.Boolean;
     attendanceRecordLongitude: Schema.Attribute.Decimal;
     attendanceRecordMethod: Schema.Attribute.Enumeration<['self', 'peer']>;
     attendanceRecordOutcome: Schema.Attribute.Enumeration<
@@ -560,6 +610,13 @@ export interface ApiAttendanceRecordAttendanceRecord
     > &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'absent'>;
+    attendanceRecordPeerSlotKey: Schema.Attribute.String &
+      Schema.Attribute.Private &
+      Schema.Attribute.Unique;
+    attendanceRecordSession: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::attendance-session.attendance-session'
+    >;
     attendanceRecordStudent: Schema.Attribute.Relation<
       'manyToOne',
       'api::student.student'
@@ -571,6 +628,115 @@ export interface ApiAttendanceRecordAttendanceRecord
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::attendance-record.attendance-record'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiAttendanceSessionAttendanceSession
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'attendance_sessions';
+  info: {
+    displayName: 'Attendance Session';
+    pluralName: 'attendance-sessions';
+    singularName: 'attendance-session';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    attendanceSessionBluetoothEnabled: Schema.Attribute.Boolean &
+      Schema.Attribute.Required;
+    attendanceSessionClosedAt: Schema.Attribute.DateTime;
+    attendanceSessionLecture: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::lecture.lecture'
+    > &
+      Schema.Attribute.Required;
+    attendanceSessionLecturer: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::staff-member.staff-member'
+    > &
+      Schema.Attribute.Required;
+    attendanceSessionOpenKey: Schema.Attribute.String &
+      Schema.Attribute.Private &
+      Schema.Attribute.Unique;
+    attendanceSessionRecords: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::attendance-record.attendance-record'
+    >;
+    attendanceSessionRoom: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::room.room'
+    > &
+      Schema.Attribute.Required;
+    attendanceSessionRotationIntervalSeconds: Schema.Attribute.Integer &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 3600;
+          min: 1;
+        },
+        number
+      >;
+    attendanceSessionSecret: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Private;
+    attendanceSessionSettingsSnapshot: Schema.Attribute.JSON &
+      Schema.Attribute.Required &
+      Schema.Attribute.Private;
+    attendanceSessionStartedAt: Schema.Attribute.DateTime &
+      Schema.Attribute.Required;
+    attendanceSessionState: Schema.Attribute.Enumeration<['open', 'closed']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'open'>;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::attendance-session.attendance-session'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiAuditLogAuditLog extends Struct.CollectionTypeSchema {
+  collectionName: 'audit_logs';
+  info: {
+    displayName: 'Audit Log';
+    pluralName: 'audit-logs';
+    singularName: 'audit-log';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    auditAction: Schema.Attribute.String & Schema.Attribute.Required;
+    auditActor: Schema.Attribute.Relation<
+      'manyToOne',
+      'plugin::users-permissions.user'
+    >;
+    auditNewValue: Schema.Attribute.JSON;
+    auditOldValue: Schema.Attribute.JSON;
+    auditScope: Schema.Attribute.String & Schema.Attribute.Required;
+    auditScopeId: Schema.Attribute.Integer;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::audit-log.audit-log'
     > &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
@@ -890,11 +1056,65 @@ export interface ApiOtpCodeOtpCode extends Struct.CollectionTypeSchema {
     otpCodeHash: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.Private;
+    otpCodePlain: Schema.Attribute.String & Schema.Attribute.Private;
     otpCodePurpose: Schema.Attribute.Enumeration<
-      ['student_login', 'staff_login', 'peer_login', 'enrollment']
+      [
+        'student_login',
+        'staff_login',
+        'peer_login',
+        'enrollment',
+        'enrollment_phone',
+      ]
     > &
       Schema.Attribute.Required;
     otpCodeTarget: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiPendingEnrollmentPendingEnrollment
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'pending_enrollments';
+  info: {
+    displayName: 'Pending Enrollment';
+    pluralName: 'pending-enrollments';
+    singularName: 'pending-enrollment';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::pending-enrollment.pending-enrollment'
+    > &
+      Schema.Attribute.Private;
+    pendingEnrollmentCredentialHash: Schema.Attribute.String &
+      Schema.Attribute.Private;
+    pendingEnrollmentData: Schema.Attribute.JSON & Schema.Attribute.Private;
+    pendingEnrollmentEmail: Schema.Attribute.Email &
+      Schema.Attribute.Required &
+      Schema.Attribute.Private;
+    pendingEnrollmentExpiresAt: Schema.Attribute.DateTime &
+      Schema.Attribute.Required &
+      Schema.Attribute.Private;
+    pendingEnrollmentPhone: Schema.Attribute.String & Schema.Attribute.Private;
+    pendingEnrollmentPhoneVerifiedAt: Schema.Attribute.DateTime &
+      Schema.Attribute.Private;
+    pendingEnrollmentState: Schema.Attribute.Enumeration<['pending']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.Private &
+      Schema.Attribute.DefaultTo<'pending'>;
+    pendingEnrollmentStudentId: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
@@ -1015,7 +1235,6 @@ export interface ApiQueueQueue extends Struct.CollectionTypeSchema {
       'oneToMany',
       'api::queue-entry.queue-entry'
     >;
-    queueName: Schema.Attribute.String & Schema.Attribute.Required;
     queueNoShowMinutes: Schema.Attribute.Decimal &
       Schema.Attribute.SetMinMax<
         {
@@ -1023,9 +1242,16 @@ export interface ApiQueueQueue extends Struct.CollectionTypeSchema {
         },
         number
       >;
+    queueRequirements: Schema.Attribute.Component<'queue.requirement', true>;
     queueState: Schema.Attribute.Enumeration<['open', 'paused', 'closed']> &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'open'>;
+    queueTitle: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.SetMinMaxLength<{
+        maxLength: 120;
+        minLength: 3;
+      }>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1159,6 +1385,7 @@ export interface ApiStudentStudent extends Struct.CollectionTypeSchema {
       'manyToMany',
       'api::course.course'
     >;
+    studentDataDeletionRequestedAt: Schema.Attribute.DateTime;
     studentDeviceId: Schema.Attribute.String & Schema.Attribute.Private;
     studentEmail: Schema.Attribute.Email & Schema.Attribute.Required;
     studentEnrolledBy: Schema.Attribute.Relation<
@@ -1185,6 +1412,7 @@ export interface ApiStudentStudent extends Struct.CollectionTypeSchema {
       'oneToMany',
       'api::queue-entry.queue-entry'
     >;
+    studentSensitiveDataDeletedAt: Schema.Attribute.DateTime;
     studentSignature: Schema.Attribute.Media<'images'>;
     studentUniversity: Schema.Attribute.Relation<
       'manyToOne',
@@ -1194,6 +1422,7 @@ export interface ApiStudentStudent extends Struct.CollectionTypeSchema {
       'oneToOne',
       'plugin::users-permissions.user'
     >;
+    studentWithdrawnAt: Schema.Attribute.DateTime;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1759,47 +1988,58 @@ export interface PluginUsersPermissionsUser
   };
   options: {
     draftAndPublish: false;
-    timestamps: true;
   };
   attributes: {
-    blocked: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
-    confirmationToken: Schema.Attribute.String & Schema.Attribute.Private;
-    confirmed: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    accountType: Schema.Attribute.Enumeration<
+      [
+        'student',
+        'lecturer',
+        'queueAdmin',
+        'appAdmin',
+        'universityAdmin',
+        'branchAdmin',
+      ]
+    >;
+    bindingId: Schema.Attribute.String;
+    branch: Schema.Attribute.Relation<'manyToOne', 'api::branch.branch'>;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    email: Schema.Attribute.Email &
-      Schema.Attribute.Required &
-      Schema.Attribute.SetMinMaxLength<{
-        minLength: 6;
-      }>;
+    devicePublicKey: Schema.Attribute.Text & Schema.Attribute.Private;
+    emailVerified: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    fullName: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'plugin::users-permissions.user'
     > &
       Schema.Attribute.Private;
-    password: Schema.Attribute.Password &
-      Schema.Attribute.Private &
-      Schema.Attribute.SetMinMaxLength<{
-        minLength: 6;
-      }>;
-    provider: Schema.Attribute.String;
+    phoneNumber: Schema.Attribute.String;
     publishedAt: Schema.Attribute.DateTime;
-    resetPasswordToken: Schema.Attribute.String & Schema.Attribute.Private;
     role: Schema.Attribute.Relation<
       'manyToOne',
       'plugin::users-permissions.role'
     >;
+    signature: Schema.Attribute.Media<'images'>;
+    signatureReference: Schema.Attribute.Media<'images'>;
+    status: Schema.Attribute.Enumeration<['active', 'revoked', 'disabled']> &
+      Schema.Attribute.DefaultTo<'active'>;
+    studentId: Schema.Attribute.String;
+    tokenVersion: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<0>;
+    university: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::university.university'
+    >;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    username: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.Unique &
-      Schema.Attribute.SetMinMaxLength<{
-        minLength: 3;
-      }>;
   };
 }
 
@@ -1815,8 +2055,11 @@ declare module '@strapi/strapi' {
       'admin::transfer-token': AdminTransferToken;
       'admin::transfer-token-permission': AdminTransferTokenPermission;
       'admin::user': AdminUser;
+      'api::absence-reason.absence-reason': ApiAbsenceReasonAbsenceReason;
       'api::admn-setting.admn-setting': ApiAdmnSettingAdmnSetting;
       'api::attendance-record.attendance-record': ApiAttendanceRecordAttendanceRecord;
+      'api::attendance-session.attendance-session': ApiAttendanceSessionAttendanceSession;
+      'api::audit-log.audit-log': ApiAuditLogAuditLog;
       'api::branch.branch': ApiBranchBranch;
       'api::building.building': ApiBuildingBuilding;
       'api::country.country': ApiCountryCountry;
@@ -1824,6 +2067,7 @@ declare module '@strapi/strapi' {
       'api::face-template.face-template': ApiFaceTemplateFaceTemplate;
       'api::lecture.lecture': ApiLectureLecture;
       'api::otp-code.otp-code': ApiOtpCodeOtpCode;
+      'api::pending-enrollment.pending-enrollment': ApiPendingEnrollmentPendingEnrollment;
       'api::program.program': ApiProgramProgram;
       'api::queue-entry.queue-entry': ApiQueueEntryQueueEntry;
       'api::queue.queue': ApiQueueQueue;

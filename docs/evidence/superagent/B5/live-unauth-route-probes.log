@@ -1,0 +1,5 @@
+GET /api/places/detect STATUS=403
+GET /api/auth-flow/me STATUS=403
+GET /api/settings/effective/999999 STATUS=403
+GET /api/countries STATUS=403
+GET /api/queues STATUS=403

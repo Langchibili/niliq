@@ -1,0 +1,5 @@
+COMMAND: curl -L probes for three backend admin URLs | EXIT: 0 | DATE: 2026-12-18 22:41:08 +02:00
+Port 1387: GET /admin -> HTTP 200 application/json (293 bytes); response still contains serialized fs.ReadStream (fd=null) despite dist/build/index.html existing.
+Port 1387 LAN: GET http://192.168.43.207:1387/admin -> same JSON stream error.
+Port 1388: GET /admin -> HTTP 200 text/html, Strapi development admin page.
+Conclusion: production-like listener process loaded before rebuilt output remains stale. It was not restarted because it was not started by this task.

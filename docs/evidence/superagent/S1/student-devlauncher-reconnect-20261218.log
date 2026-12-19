@@ -1,0 +1,43 @@
+Student Android DevLauncher reconnection checks
+Date: 2026-12-18
+
+Environment:
+- x86_64 Pixel_3a_API_33 emulator; app package com.langson.niliqstudent.
+- Existing emulator ADB reverse tcp:8081 was present.
+- Student project: niliqstudent.
+
+Checks and results:
+- Started task-owned Metro with `npx expo start --dev-client --host lan --clear`.
+  Metro reported `Waiting on http://localhost:8081`; the emulator DevLauncher
+  did not leave its `Reloading...` screen.
+- Restarted task-owned Metro with `npx expo start --dev-client --host localhost`.
+  Metro again reported ready on port 8081; manual DevLauncher entries for
+  `127.0.0.1:8081` and `10.0.2.2:8081` still did not load the app.
+- Host and LAN requests to `/status` returned HTTP 200. An HTTP `/status`
+  request from the emulator to `10.0.2.2:8081` also returned HTTP 200.
+- Emulator HTTP traffic to `127.0.0.1:8081` returned no response even though
+  `adb reverse --list` showed tcp:8081.
+- A raw WebSocket upgrade from the emulator to `10.0.2.2:8081/message` returned
+  HTTP 101. The running DevLauncher nevertheless logged connection resets for
+  its Metro `/message` and `/inspector/network` WebSockets.
+- During an earlier Metro session, a direct request for
+  `/index.bundle?platform=android&dev=true&minify=false`
+  returned HTTP 404 because this Expo Router project has no root `index` file.
+  The correct Expo Router entry bundle at
+  `/node_modules/expo-router/entry.bundle?platform=android&dev=true&minify=false`
+  returned HTTP 200 (6,886,279 bytes); Metro logged `Android Bundled` with
+  1,432 modules. This verifies bundle compilation, not app launch; no bundle
+  request was logged by the later explicit `--dev-client` server sessions.
+- Reopening the installed student app and selecting the available development
+  server still displayed `Reloading...`; no student screen or app flow was
+  verified. No APK was installed or app data cleared.
+
+Conclusion:
+- S1 remains NOT RUN: a clean usable first screen was not observed.
+- S2-S9 remain NOT RUN. The failure is not explained by a simple Metro
+  availability or JavaScript bundle-compilation failure; the DevLauncher
+  transport/reload issue remains unresolved.
+- No additional OTP, account, or enrollment data was created during these
+  checks. The already-created pending development enrollment and ignored local
+  OTP outbox from the prior continuation were left intact as requested. No OTP
+  value is included in this evidence.

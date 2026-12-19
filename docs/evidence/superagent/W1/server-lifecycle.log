@@ -1,0 +1,4 @@
+﻿Stopped at: 2026-12-17T09:20:20+02:00
+Task-owned process tree: cmd 28108 -> npm node 32716 -> cmd 34184 -> Next node 17620
+Process check: TASK_OWNED_PROCESS_TREE_STOPPED
+Port 3014: NO_LISTENER 

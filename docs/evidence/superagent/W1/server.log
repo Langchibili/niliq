@@ -1,0 +1,9 @@
+
+> frontend@0.1.0 start
+> next start --port 3014
+
+▲ Next.js 16.4.6
+- Local:         http://localhost:3014
+- Network:       http://192.168.43.207:3014
+✓ Ready in 4.6s
+✓ Running next.config.mjs took 157ms

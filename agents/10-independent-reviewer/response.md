@@ -54,3 +54,8 @@ STATUS: DONE
 ANSWER: DEC-032 and W2 are active. DEC-032 is recorded in LeadAgentDocs/LEAD-CLEARANCES.md and the process-waiver rule is W3 in LeadAgentDocs/FAST-MODE-RULES.md; W2 in FAST-MODE-RULES.md permits lead verification for G2-G11 only. Heavy-job reconciliation found no matching running NILIQ process and no stale active row with a blank end cell, so no row cleanup was needed and no process was stopped. G12/G13 remain unchanged and not run.
 EVIDENCE: LeadAgentDocs/LEAD-CLEARANCES.md; LeadAgentDocs/FAST-MODE-RULES.md W2/W3; docs/heavy-jobs.md tail; docs/status.md G12/G13; process/port preflight found no project-owned process and ports 1387, 3014, 3005, 3008, 8081 free.
 
+### RES-REV-V2-20261216 | 2026-12-16 | from: 10-independent-reviewer
+STATUS: DONE
+ANSWER: FAIL. Source review against the v2 plan found four high-confidence readiness gaps: student app policy visibility comes from EXPO_PUBLIC_* variables rather than effective server settings; BLE/location/face/Play Integrity implementation dependencies and source flows are absent from both Expo apps; G3 remains not run despite first-screen evidence; and G2 is contradictory between lead verification and independent FAIL records. Backend policy/settings/queue validation has unit evidence, while live HTTP, MySQL, socket, browser and end-to-end attendance behavior remain unverified.
+EVIDENCE: Direct reads in REV-V2-20261216. No services, database writes or live checks were run.
+

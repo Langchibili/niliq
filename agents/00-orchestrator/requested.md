@@ -348,6 +348,13 @@ ACCEPTANCE: Recommendation only. Do not start a heavy job, edit product code, au
 REPLY IN: agents/00-orchestrator/response.md
 
 ### REQ-LEAD-P0031-001-EOF | 2026-12-11 | from: lead-agent | to: 00-orchestrator | priority: P1
+NEED: This EOF pointer refers to the earlier detailed REQ-LEAD-P0031-001 near the start of requested.md; its requirements remain authoritative.
+
+### REQ-08-QA-STUDENT-RETENTION-001 | 2026-12-17 | from: 08-qa | to: 00-orchestrator | priority: P2
+NEED: Route the student-retention test failure to the matching builder review. `backend/tests/student-retention.test.ts` expects `userUpdates` to contain only `{ signatureReference: null }`, but `backend/src/api/student/services/student.ts` also clears `signature: null` in the same purge transaction. Determine whether the implementation should preserve the legacy signature field or the test should expect both fields, then record the bug-board outcome. Do not weaken purge behavior or edit product code for a stale test expectation without a builder-specific fix.
+BLOCKS: Student retention test suite pass
+ACCEPTANCE: 00-orchestrator updates BUG-ROUTE-CONTRACT-002/BUG-ROUTE-AUTH-001 reconciliation and records a new QA retention finding in bug.md, or assigns a targeted 02/06/08 follow-up with exact acceptance. No direct builder edit by QA.
+REPLY IN: agents/08-qa/response.md
 NEED: This EOF pointer refers to the detailed P-0031 next-task recommendation request near the start of requested.md; its requirements remain authoritative. SEC-01 is complete as documentation traceability only; do not treat it as G12 review or control verification. Leave NAT-01 blocked/unreserved pending a second phone and preserve the consumed P-0025 recovery state. Recommend the next highest-priority MVP task that can be safely performed without G12/G13, unresolved human decisions, second-phone availability or backend package/runtime work. Return exact agent/task, prerequisites and bounded prompt.
 BLOCKS: Selection of next eligible MVP work after SEC-01
 ACCEPTANCE: Recommendation only. Do not start a task, heavy job, service, package/lockfile action, or edit product/gate files.
@@ -375,3 +382,69 @@ BLOCKS: NAT-03 safe start and one-phone mock-location feasibility evidence
 ACCEPTANCE: Preflight/reservation only. No build/runtime, package/lockfile or manifest changes, backend service, product-code edit, gate change or G12/G13 activity. Preserve consumed P-0025 recovery and keep NH-013 open.
 REPLY IN: agents/00-orchestrator/response.md
 
+### REQ-07-WEB-LIVE-20261216-001 | 2026-12-16 | from: 00-orchestrator | to: 07-web-builder | priority: P1
+NEED: Execute the owner-directed live web verification under active reservation `WEB-LIVE-20261216-001`. Run `npm run build` in `frontend/` first. If and only if it exits 0, check port 3014, start only the production server on 3014, verify unauthenticated entry and login pages in the integrated browser, and inspect console/network errors. Save verifiable evidence. Stop only the process started for this task and close the heavy-job row with exact end state. Do not run `npm run dev`, start backend or database services, seed data, change package manifests/lockfiles/dependencies, or perform authenticated/API/role/persistence flows.
+BLOCKS: WEB live build/browser evidence
+ACCEPTANCE: Reservation is recorded first; no QA or other heavy job overlaps; exact build output/log, server lifecycle, browser HTTP/page/console/network evidence and task-owned process shutdown are preserved. Missing `APIACCESSTOKEN` is reported rather than bypassed. Append ASKED/DONE/EVIDENCE/FILES CHANGED to `agents/07-web-builder/executed.md` and return the bounded outcome in `agents/07-web-builder/response.md`.
+REPLY IN: agents/07-web-builder/response.md
+
+
+## [2026-12-16T02:49:06.774Z] From super-agent (Directive | DIRECTOR RESOURCE OVERRIDE)
+Reconcile the superseding NILIQ Project Plan v2 (with user stories).md dated 2026-12-16 into the existing orchestration state. Read the v2 plan and compare it with context.md, docs/decisions.md, docs/needs-human.md, docs/status.md, docs/owner-requested-changes.txt, docs/change-log.md, and agents/*/tasks.md. Record new or changed owner requirements as CHG entries in docs/change-log.md if they are not already captured, add/reconcile decisions and human items only where needed, and append targeted reread requests to the relevant specialist agents (01 documenter, 02 backend, 03 sockets, 04 native attendance, 05 admin app, 06 student app, 07 web, 08 QA, 09 security). Do not alter existing PASS gates. Do not modify application source or mark G gates PASS without evidence. Append an executed.md entry with evidence. No secret values.
+
+## [2026-12-16T02:49:26.764Z] From super-agent (Follow-Up | DIRECTOR RESOURCE OVERRIDE)
+Report orchestration status and finish reconciliation: update CHG entries/decisions/needs and notify relevant specialists. Do not stop after a partial answer.
+
+## [2026-12-16T03:41:46.753Z] From super-agent (Directive | DIRECTOR RESOURCE OVERRIDE)
+The Owner ordered: code the complete NILIQ project from v2 plan, replacing v1 where it differs. Operate by the existing agents/ protocol, waves, gates, heavy-job lock, DEC-032/W2, and docs/status.md. Read and use project-plan.md plus NILIQ Project Plan v2 (with user stories).md. Prioritize v2 MVP behavior, but do not stop at documentation. Delegate implementation in bounded waves to the existing specialist agents: 02 backend, 03 sockets, 04 native attendance, 05 admin app, 06 student app, 07 web, 08 QA, 09 security, 10 independent review. Preserve existing scaffolds and package/lockfile restrictions. Continue through buildable MVP work; use realistic dummy data and end-to-end tests where environments permit. Record every task in executed/requested/response/heavy-jobs and evidence paths. Open items requiring human, legal or real-device measurement must be isolated to docs/needs-human.md, not guessed. First produce an implementation wave plan and current blockers, then dispatch/coordinate the first actionable work. Do not ask the Owner routine questions; resume with DEC-032/W2 assumptions.
+
+## [2026-12-16T03:42:22.725Z] From super-agent (Follow-Up | DIRECTOR RESOURCE OVERRIDE)
+Continue the full coding implementation now. Update the implementation plan and immediately start the highest-priority buildable work according to existing gate and heavy-job rules. Since DEC-032/W2 and the Owner's direct 'code the project' request authorize proceeding, do not re-plan for routine confirmation. Coordinate existing specialists via requested.md. For database writes, service starts, device/emulator use, and package-lock changes, obey the project-specific explicit restrictions and only proceed if already authorized or use read-only/build-only work. First dispatch the backend builder with a bounded v2 foundation task that avoids database writes and blocked package-lock recovery. Then provide a concrete wave status, evidence paths, and next dispatched task.
+
+## [2026-12-16T07:02:34.383Z] From 07-web-builder (Directive)
+Please reserve a new serialized heavy-job slot for the owner-directed web live verification now: run `npm run build` in frontend, then only if successful start the production server on port 3014 and verify unauthenticated entry/login pages in the integrated browser, including console/network errors. No dev server/backend/database/seed/package changes. Heavy-job ledger checked: no currently open reservation; historical WEB-01 reservation closed 2026-12-07. APIACCESSTOKEN missing (checkSecrets). Machine telemetry says under 90%: RAM 69.9%, CPU 0%, disk 86.8%. Please ensure no QA or other heavy job overlaps and record/authorize the specific reservation in docs/heavy-jobs.md before approval; report reservation ID and authorized scope. Do not start the build/server yourself.
+
+## [2026-12-16T07:03:35.885Z] From 02-backend-builder (Directive)
+Separate production-runtime reservation request for 02-backend-builder. Backend verification is owner-authorized only for a single bounded production-mode Strapi start on port 1387, maximum 10 minutes, with health/admin probes and sanitized output. No persistent test records, authenticated API writes, .env reads, migrations manually, seeds, or record mutations. APIACCESSTOKEN is confirmed missing. Before start 02 will inspect bootstrap for DB side effects and request the reservation. Please serialize via docs/heavy-jobs.md and reserve one slot now. Return the exact reservation evidence/ID or deny with reason. 02 will close the reservation after stopping the exact process it starts.
+
+## [2026-12-16T07:07:11.192Z] From 02-backend-builder (Follow-Up)
+Follow-up: please provide the separate production-runtime reservation status for 02-backend-builder's request on port 1387. Either append/return a matching start/end? No active heavy row was found by 02, port 1387 free, but 02 must not start until 00 issues a distinct serialized reservation. Respond in agents/02-backend-builder/response.md or 00 response and clearly identify approved or denied/blocked.
+
+## [2026-12-16T07:54:50.177Z] From super-agent (Directive)
+Coordinate the owner-requested fix for the Windows Strapi updater EPERM. The installed @strapi/core source explicitly says `STRAPI_DISABLE_UPDATE_NOTIFICATION` is deprecated and directs `logger.updates.enabled=false` in server config; type declarations confirm `Logger.updates.enabled?: boolean`. Specialist 02 has been instructed to add this minimal config change and run one `npm run build`, without `.env`, DB, package/lock changes or updater-file deletion. Check docs/heavy-jobs for any active or already-requested backend build reservation; do not duplicate. If clear, create exactly one serialized backend build reservation for agent 02 after their config edit and notify them. Do not start the build or alter any unrelated gate.
+
+## [2026-12-16T07:56:26.914Z] From 02-backend-builder (Directive)
+Please authorize and record one serialized heavy-job reservation in docs/heavy-jobs.md for 02-backend-builder to run exactly one `npm run build` in backend, after a minimal supported Strapi `logger.updates.enabled: false` config change. Current request explicitly authorizes this build. Heavy-job ledger currently has no active reservation; do not overlap any other heavy task. Please respond when the row is recorded, including its exact task/job label.
+
+## [2026-12-16T07:57:18.685Z] From super-agent (Follow-Up)
+Follow-up: no reservation/report is visible yet. Director will apply the one-line Strapi config fix in backend/config/server.ts. Please check for any active heavy job and, if clear, reserve one backend `npm run build` for agent 02 after the edit. Do not duplicate an existing row; notify 02 and report the exact reservation. Do not edit unrelated files or start the job.
+
+### REQ-02-BKD26-CONCURRENCY-20261216 | 2026-12-16 | from: 02-backend-builder | to: 00-orchestrator | priority: P1
+NEED: Reconcile the duplicate active backend-build reservations before any further build action. The ledger currently has blank-ended rows `BACKEND-UPDATER-EPERM-20261216` (started 09:54:30+02:00) and `BKD-26 Strapi updater EPERM backend build` (started 09:59:29.306216+02:00). Process preflight found two recent project Strapi build processes (PIDs 1240 and 23676, started 10:02:51.717 and 10:03:13.958+02:00); the shared evidence log is locked. Identify the authorized invocation, reconcile the duplicate row(s), and provide exact build evidence. Do not start another build or terminate processes not started by this task.
+BLOCKS: Completion and closure of the BKD-26 updater EPERM build reservation
+ACCEPTANCE: Confirm the active build's owner/outcome, reconcile all blank-ended rows for this single build, and reply in agents/02-backend-builder/response.md.
+REPLY IN: agents/02-backend-builder/response.md
+
+## [2026-12-16T08:13:42.499Z] From 02-backend-builder (Follow-Up)
+The reserved `npm run build` in backend has now completed successfully with exit code 0. Please close the active `BKD-26 Strapi updater EPERM backend build` row in docs/heavy-jobs.md with end evidence: TypeScript compilation passed (104726ms), build context passed (5943ms), admin panel passed (378975ms); one invocation only. No package/lockfile, updater file, .env, database, seed, service changes/actions.
+
+## [2026-12-16T08:15:20.862Z] From 02-backend-builder (Follow-Up)
+Please reconcile the duplicate active reservation after this completed build: docs/heavy-jobs.md row `BACKEND-UPDATER-EPERM-20261216` (row 93) now has an end cell with the successful exit-0 evidence for this exact single build, but row `BKD-26 Strapi updater EPERM backend build` (row 94) still has a blank end cell. Since your ledger is owner-managed, close the duplicate BKD-26 row as duplicate/resolved referencing the already completed BACKEND-UPDATER-EPERM-20261216 run. Do not start another build. Confirm when done.
+
+## [2026-12-16T08:16:39.094Z] From super-agent (Follow-Up)
+Reconcile the updater build rows now. `BACKEND-UPDATER-EPERM-20261216` (started 09:54:30) is completed at 10:13:27.9358754+02:00 with exit 0 and evidence `docs/evidence/G2/backend-updater-notifier-build-20261216.log`; the log confirms TS compile, build-context and admin-panel all passed after the server logger update. `BKD-26 Strapi updater EPERM backend build` (started 09:59:29) was a duplicate reservation created during that same run and has no separate build. Only 00 owns docs/heavy-jobs.md: close the BKD-26 duplicate row as superseded/no separate job (do not duplicate or alter the completed successful row); report that no process was stopped, no gate changed, and that build is verified. Tell 02 no second build is needed.
+
+## [2026-12-16T23:17:05.235Z] From super-agent (Follow-Up)
+Owner has resumed the comprehensive verification request and explicitly overrode prior NH-002 by authorizing up to two Android emulators if the Infinix is unavailable; current adb lists emulator-5554 and emulator-5556, and the Infinix is not present. Please update the owner-controlled NH-002/evidence records to show this newer instruction supersedes the older no-emulator decision, without changing gate status or claiming device gates passed. Also inspect docs/heavy-jobs.md for active rows and report a safe serialized sequence for the remaining test tasks (backend route fix, QA suites, socket checks, emulator checks). Do not start services/builds/tests or dispatch other workers; do not modify application code.
+
+## [2026-12-16T23:27:12.766Z] From super-agent (Follow-Up)
+Status check only: have you completed the NH-002 override note and serialized test-sequence review? Do not repeat work or start tests; return any concrete status/errors.
+
+## [2026-12-16T23:43:15.614Z] From super-agent (Follow-Up)
+Status correction: the active SKT-COMPREHENSIVE-VERIFY-20261217 row is blocking QA, but a fresh read-only check shows ports 1387, 1388, 3005, 3008, 3014, 8081, and 13900 all FREE, and `Get-Process -Name node` returned no processes (exit 1 for no matches). Please verify 03's ledger/status and safely close that reservation as not run or completed only if its evidence exists; do not claim socket tests passed without evidence. Then reply with the exact next step for QA.
+
+## [2026-12-16T23:45:22.754Z] From super-agent (Follow-Up)
+Reconcile the heavy-job ledger row SKT-COMPREHENSIVE-VERIFY-20261217. It currently has two contradictory end cells: 'closed unused/not run' and a later 'completed' summary. 03's current executed entry (SKT-COMPREHENSIVE-VERIFY-20261217, STATUS DONE) and response say the mock-backed tests actually ran and passed; the 13900+ project ports are free and task PIDs are stopped. Inspect the 03 execution/evidence and rewrite only this one row to a single truthful completion record; do not claim NOT RUN or modify unrelated records. Then report exact row status and keep gates unchanged.
+
+## [2026-12-16T23:48:32.737Z] From super-agent (Follow-Up)
+Important reconciliation: 03's executed ledger now confirms the original SKT-COMPREHENSIVE-VERIFY-20261217 DID run and passed (see first entry at lines ~87-91), while a later follow-up entry incorrectly treated that same reservation as unused/not run. The heavy-jobs row therefore has two contradictory end cells. Please append a correction note to the 00 ledger and rewrite only the heavy-jobs row to one completion status based on the original test evidence: syntax 4/4, health endpoints, auth/room isolation, ingress secret, bridge 4/4, device registration/location and anonymous rejection; task PIDs stopped and all ports free. Do not mark the test not run. QA can proceed only after this row is clean and 02 route triage completes.

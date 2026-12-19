@@ -119,6 +119,61 @@ test('no-show requeue honors the queue snapshotted branch override', async () =>
   assert.equal(calledEntry.queueEntryPosition, 6);
 });
 
+test('entries returns only display-safe active student fields', async () => {
+  const queue = {
+    id: 4,
+    documentId: 'queue-1',
+    queueState: 'open',
+  };
+  const activeEntries = [
+    {
+      documentId: 'entry-1',
+      queueEntryPosition: 1,
+      queueEntryState: 'called',
+      queueEntryCalledAt: '2026-01-01T00:00:00.000Z',
+      queueEntryStudent: {
+        studentNumber: '20240001',
+        studentFullName: 'Test Student',
+        studentEmail: 'private@example.test',
+      },
+    },
+  ];
+  const entries = {
+    async findMany(params: Record<string, unknown>) {
+      assert.equal(params.limit, 100);
+      assert.equal(params.offset, 0);
+      return activeEntries;
+    },
+  };
+  const strapi = {
+    db: {
+      query(uid: string) {
+        if (uid === 'api::queue.queue') return { findOne: async () => queue };
+        if (uid === 'api::queue-entry.queue-entry') return entries;
+        throw new Error(`Unexpected query: ${uid}`);
+      },
+      async transaction<T>(callback: () => Promise<T>) {
+        return callback();
+      },
+    },
+  } as never;
+  const service = createQueueEntryService({ strapi });
+
+  assert.deepEqual(await service.entries({ queueDocumentId: 'queue-1' }), {
+    ok: true,
+    data: [
+      {
+        documentId: 'entry-1',
+        position: 1,
+        state: 'called',
+        calledAt: '2026-01-01T00:00:00.000Z',
+        studentName: 'Test Student',
+        studentNumber: '20240001',
+      },
+    ],
+  });
+});
+
 test('student join assigns a position and returns the existing active entry on retry', async () => {
   let created: Record<string, unknown> | undefined;
   let createCount = 0;

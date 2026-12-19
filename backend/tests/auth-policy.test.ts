@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync, sign } from 'node:crypto';
+import { Readable } from 'node:stream';
 import {
   hasRole,
   scopeMatches,
@@ -190,6 +191,11 @@ test('private fields are removed recursively', () => {
     nested: { otpCodeHash: 'secret-hash', name: 'safe' },
   });
   assert.deepEqual(cleaned, { id: 1, nested: { name: 'safe' } });
+});
+
+test('private-field stripping preserves Node streams used for HTML responses', () => {
+  const stream = Readable.from(['<html></html>']);
+  assert.equal(stripPrivateFields(stream), stream);
 });
 
 test('OTP place routes are rate limited after ten requests', async () => {

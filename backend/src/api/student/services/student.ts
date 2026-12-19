@@ -150,10 +150,15 @@ export default factories.createCoreService('api::student.student', ({ strapi }: 
           const user = await users.findOne({
             where: { id: studentUserId },
             select: ['id'],
-            populate: { signatureReference: { select: ['id'] } },
+            populate: {
+              signature: { select: ['id'] },
+              signatureReference: { select: ['id'] },
+            },
           });
-          userSignatureId = relationId(user?.signatureReference);
-          if (userSignatureId !== undefined) signatureIds.add(userSignatureId);
+          const signatureId =
+            relationId(user?.signature) ?? relationId(user?.signatureReference);
+          userSignatureId = signatureId;
+          if (signatureId !== undefined) signatureIds.add(signatureId);
         }
 
         for (const fileId of signatureIds) {
@@ -173,7 +178,10 @@ export default factories.createCoreService('api::student.student', ({ strapi }: 
             }),
             users.findMany({
               where: {
-                signatureReference: { id: fileId },
+                $or: [
+                  { signature: { id: fileId } },
+                  { signatureReference: { id: fileId } },
+                ],
                 id: { $ne: studentUserId ?? 0 },
               },
               select: ['id'],
@@ -190,7 +198,7 @@ export default factories.createCoreService('api::student.student', ({ strapi }: 
           if (studentUserId !== undefined && userSignatureId !== undefined) {
             await users.update({
               where: { id: studentUserId },
-              data: { signatureReference: null },
+              data: { signature: null, signatureReference: null },
             });
           }
           const faceTemplateId = relationId(student.studentFaceTemplate);

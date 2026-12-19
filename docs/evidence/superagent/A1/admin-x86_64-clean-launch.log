@@ -1,0 +1,41 @@
+﻿DATE=2026-12-18T04:07:35.2320474+02:00
+DEVICE=emulator-5556 ABI=x86_64 ANDROID=13
+APK=C:\Users\langson\Desktop\Projects\niliq\niliqadmin\android\app\build\outputs\apk\debug\app-debug.apk
+APK_SHA256=2B85E93AE439511C216CB9829CC2F9EC8DE25420AEEFC4D7EE908F37E9537720
+Performing Streamed Install
+
+Success
+  bash arg: -p
+
+  bash arg: com.langson.niliqadmin
+
+  bash arg: -c
+
+  bash arg: android.intent.category.LAUNCHER
+
+  bash arg: 1
+
+Events injected: 1
+
+## Network stats: elapsed time=1054ms (0ms mobile, 0ms wifi, 1054ms not connected)
+args: [-p, com.langson.niliqadmin, -c, android.intent.category.LAUNCHER, 1]
+
+ arg: "-p"
+
+ arg: "com.langson.niliqadmin"
+
+ arg: "-c"
+
+ arg: "android.intent.category.LAUNCHER"
+
+ arg: "1"
+
+data="com.langson.niliqadmin"
+
+data="android.intent.category.LAUNCHER"
+APP_PID=6485
+APP_PROCESS=RUNNING
+mCurrentFocus=Window{2d199ca u0 Application Not Responding: system}
+mFocusedApp=ActivityRecord{8a41f67 u0 com.langson.niliqstudent/.MainActivity} t28}
+APP_FATAL_OR_ANR_MATCHES=NONE
+SCREENSHOT=C:\Users\langson\Desktop\Projects\niliq\docs\evidence\superagent\A1\admin-screen-after-x86_64-restart.png SIZE=121477 EXIT=0

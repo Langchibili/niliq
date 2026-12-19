@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { apiRequest } from "../lib/api-client.mjs";
-import { accountRoles, unwrapData } from "../lib/session.mjs";
+import { choosePostSignInPath, unwrapData } from "../lib/session.mjs";
 import { useSession } from "./session-provider";
 
 export default function LoginForm() {
@@ -58,22 +58,8 @@ export default function LoginForm() {
       if (!response?.jwt || !response?.user) {
         throw new Error("The authentication response did not contain a session.");
       }
-      const roles = accountRoles(response.user);
-      const verifiedUser =
-        mode === "queueAdmin"
-          ? { ...response.user, roles: [...new Set([...roles, "queueAdmin"])] }
-          : response.user;
-      const verifiedRoles = accountRoles(verifiedUser);
-      establishSession(response.jwt, verifiedUser);
-      if (verifiedRoles.includes("queueAdmin") && verifiedRoles.some((role) => ["lecturer", "appAdmin"].includes(role))) {
-        router.replace("/portal");
-      } else if (verifiedRoles.includes("queueAdmin")) {
-        router.replace("/queues");
-      } else if (verifiedRoles.some((role) => ["lecturer", "appAdmin"].includes(role))) {
-        router.replace("/attendance");
-      } else {
-        router.replace("/portal");
-      }
+      establishSession(response.jwt, response.user);
+      router.replace(choosePostSignInPath(response.user, mode));
     } catch (requestError) {
       setError(requestError.message || "Sign-in failed. Check the code and try again.");
     } finally {

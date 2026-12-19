@@ -164,6 +164,7 @@ export function registerSocketEventBridge(
   }
 
   const fetcher = options.fetcher ?? fetch;
+  let mainSocketConnected = false;
   const forward = (sourceEvent: string, value: unknown) => {
     const socketEvent = toSocketEvent(sourceEvent, value);
     if (!socketEvent) {
@@ -184,13 +185,18 @@ export function registerSocketEventBridge(
           body: JSON.stringify(socketEvent),
           signal: controller.signal,
         });
+        await response.arrayBuffer();
         if (!response.ok) {
+          mainSocketConnected = false;
           strapi.log.warn(
             `[socket-bridge] delivery failed for ${socketEvent.event}: status=${response.status}`,
           );
+        } else if (!mainSocketConnected) {
+          mainSocketConnected = true;
+          strapi.log.info('[socket-bridge] connected to main socket');
         }
-        await response.arrayBuffer();
       } catch (error) {
+        mainSocketConnected = false;
         const errorType = error instanceof Error ? error.name : 'UnknownError';
         strapi.log.warn(
           `[socket-bridge] delivery failed for ${socketEvent.event}: ${errorType}`,

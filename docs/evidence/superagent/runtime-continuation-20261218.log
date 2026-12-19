@@ -1,0 +1,34 @@
+COMMAND: PowerShell HTTP probes and listener inspection | EXIT: 0 | DATE: 2026-12-18 09:50:11 +02:00
+
+Backend, over the supplied LAN IP:
+- http://192.168.43.207:1387/admin/init -> HTTP 200.
+- http://192.168.43.207:1387/admin -> HTTP 200, Content-Type application/json; body length 293. Chrome displayed the serialized ReadStream fields for backend/dist/build/index.html instead of the admin UI.
+- Listener: 0.0.0.0:1387, PID 6604 (pre-existing; not stopped or restarted).
+
+Sockets:
+- http://127.0.0.1:3005/health -> HTTP 200.
+- http://127.0.0.1:3008/health -> HTTP 200, mainSocketConnected=false.
+- The same health URLs over 192.168.43.207 failed to connect.
+- Listeners: 127.0.0.1:3005, PID 12356; 127.0.0.1:3008, PID 30296. Both pre-existed this task and were left untouched.
+
+Frontend:
+- http://localhost:3014/ -> HTTP 200.
+- http://192.168.43.207:3014/ -> HTTP 200.
+- Task-owned frontend PID 15344 was stopped after browser checks; port 3014 had no listener afterward.
+
+Cleanup:
+- Task-owned student Metro PID 28908 was stopped after checks; port 8081 had no listener afterward.
+- The three task-created emulator reverse mappings (tcp:8081, tcp:1387, tcp:3008) were removed; `adb -s emulator-5554 reverse --list` returned no mappings.
+- No pre-existing backend or socket process was stopped, restarted, or modified at runtime.
+
+Follow-up recheck: 2026-12-18
+
+- `GET http://127.0.0.1:1387/admin` -> HTTP 200, application/json, 293 bytes; this is still the pre-existing backend PID 6604 and still returns the serialized ReadStream object.
+- `GET http://127.0.0.1:1388/admin` -> HTTP 200, text/html; charset=utf-8, 1870 bytes. This is the task-owned development backend (listener PID 29856) running the source fix.
+- Chrome navigation to `http://localhost:1388/admin` redirected to `/admin/auth/login` and rendered the Strapi login form. No credentials were entered or submitted.
+- The main and device socket `/health` endpoints on loopback returned HTTP 200. The existing device socket still reports `mainSocketConnected=false`; existing socket PIDs 12356 and 30296 remain untouched.
+- Updated socket source was also started on isolated ports 3006/3009. The main socket logged its device client, the device socket logged its main-socket connection, and port 3009 reported `mainSocketConnected=true`; details are in `X2/task-owned-socket-connections-20261218.log`.
+- `frontend`: `npm run build` exited 0 after the responsive login adjustment. `npm run start` serves port 3014; `/` returned HTTP 200. `/queues` returned HTTP 200 but redirected to the login page when opened without a session.
+- Student Metro on port 8081 returned HTTP 200 from `/status`. The x86_64 emulator remained on the DevLauncher “Reloading...” screen; details are in `S1/student-devlauncher-reconnect-20261218.log`.
+- `adb reverse --list` currently shows `host-58 tcp:8081 tcp:8081`. The task-owned development backend, frontend and Metro are running for further local inspection; the pre-existing backend and socket processes were not restarted.
+- The pending development enrollment and ignored local OTP outbox from the earlier approved test remain in place. No additional OTP or account was created, and no OTP value was recorded here.

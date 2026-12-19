@@ -50,7 +50,6 @@ export default {
       path: '/auth-flow/me',
       handler: 'auth-flow.me',
       config: {
-        auth: true,
         policies: [
           'global::not-revoked',
           { name: 'global::has-role', config: { roles: accountRoles } },
@@ -62,7 +61,6 @@ export default {
       path: '/auth-flow/sign-out',
       handler: 'auth-flow.signOut',
       config: {
-        auth: true,
         policies: [
           'global::not-revoked',
           { name: 'global::has-role', config: { roles: accountRoles } },

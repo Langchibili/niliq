@@ -1,0 +1,13 @@
+COMMAND: npm run build | EXIT: 0 | DATE: 2026-12-18 21:48:10 +02:00
+
+> backend@0.1.0 build
+> strapi build
+
+- Compiling TS
+v Compiling TS (140401ms)
+- Building build context
+
+v Building build context (10960ms)
+- Building admin panel
+
+v Building admin panel (1448232ms)

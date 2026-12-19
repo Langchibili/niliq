@@ -70,7 +70,7 @@ test('bridge forwards allow-listed attendance payloads and excludes internal sec
 
 test('queue bridge strips unknown fields and requires an entry for up-next', async () => {
   const requests: string[] = [];
-  const { listeners } = makeBridge(async (_input, init) => {
+  const { listeners, logs } = makeBridge(async (_input, init) => {
     requests.push(String(init?.body));
     return new Response(null, { status: 202 });
   });
@@ -118,6 +118,7 @@ test('queue bridge strips unknown fields and requires an entry for up-next', asy
       entry: { documentId: 'entry-doc', position: 2, state: 'called' },
     },
   });
+  assert.equal(logs.includes('[socket-bridge] connected to main socket'), true);
 });
 
 test('missing secret disables registration and transport failures are logged without secret details', async () => {

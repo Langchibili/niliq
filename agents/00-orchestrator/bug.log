@@ -6,4 +6,5 @@ Agent 00-orchestrator appends here. Append only: never overwrite, edit or delete
 ~~~
 
 
+2026-12-16T08:56:19+02:00 | 08-qa | BUG-ROUTE-CONTRACT-002 | GET /api/queues/:documentId/entries is implemented but missing from docs/api-contract.md
 

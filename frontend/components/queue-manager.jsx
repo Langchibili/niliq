@@ -2,7 +2,13 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { apiRequest } from "../lib/api-client.mjs";
-import { accountRoles, queueRequirements, unwrapData, validateQueueDraft } from "../lib/session.mjs";
+import {
+  accountRoles,
+  normalizeQueueEntries,
+  queueRequirements,
+  unwrapData,
+  validateQueueDraft,
+} from "../lib/session.mjs";
 import { useSession } from "./session-provider";
 import SiteShell from "./site-shell";
 import StudentQueueCard, { StudentQueueRequirements } from "./student-queue-card";
@@ -38,19 +44,24 @@ export default function QueueManager() {
   const [selectedId, setSelectedId] = useState("");
   const [branchId, setBranchId] = useState("");
   const [title, setTitle] = useState("");
-  const [date, setDate] = useState(localDate);
+  const [date, setDate] = useState("");
   const [requirements, setRequirements] = useState([]);
   const [newRequirement, setNewRequirement] = useState("");
   const [editId, setEditId] = useState("");
   const [entriesAvailable, setEntriesAvailable] = useState(true);
   const [entriesPolling, setEntriesPolling] = useState(false);
-  const [now, setNow] = useState(Date.now());
+  const [now, setNow] = useState(0);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const activeQueueId = useRef(selectedId);
   activeQueueId.current = selectedId;
+
+  useEffect(() => {
+    setDate(localDate());
+    setNow(Date.now());
+  }, []);
 
   const selectedQueue = useMemo(
     () => queues.find((queue) => queue.documentId === selectedId),
@@ -90,7 +101,7 @@ export default function QueueManager() {
         query: { "pagination[page]": 1, "pagination[pageSize]": 100 },
       });
       if (activeQueueId.current === queueId) {
-        setEntries(collectionRows(response));
+        setEntries(normalizeQueueEntries(response));
         setEntriesAvailable(true);
         setEntriesPolling(true);
       }
@@ -386,7 +397,7 @@ export default function QueueManager() {
                 </p>
                 {!entriesAvailable ? (
                   <div className="notice notice-warning">
-                    Live entries are not available from the backend yet. Refresh after the queue-entry read route is enabled.
+                    Live entries could not be loaded. Refresh the page or try again.
                   </div>
                 ) : (
                   <>

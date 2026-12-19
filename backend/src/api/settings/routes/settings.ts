@@ -7,7 +7,6 @@ export default {
       path: '/settings/effective/:branchId',
       handler: 'settings.effectiveForBranch',
       config: {
-        auth: true,
         policies: [
           'global::not-revoked',
           { name: 'global::has-role', config: { roles: institutionRoles } },
@@ -23,7 +22,6 @@ export default {
       path: '/settings/effective/university/:universityId',
       handler: 'settings.effectiveForUniversity',
       config: {
-        auth: true,
         policies: [
           'global::not-revoked',
           { name: 'global::has-role', config: { roles: institutionRoles } },
@@ -39,7 +37,6 @@ export default {
       path: '/settings/university/:universityId/strictness',
       handler: 'strictness.updateUniversity',
       config: {
-        auth: true,
         policies: [
           'global::not-revoked',
           { name: 'global::has-role', config: { roles: institutionRoles } },
@@ -52,7 +49,6 @@ export default {
       path: '/settings/branch/:branchId/strictness',
       handler: 'strictness.updateBranch',
       config: {
-        auth: true,
         policies: [
           'global::not-revoked',
           { name: 'global::has-role', config: { roles: institutionRoles } },

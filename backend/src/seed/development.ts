@@ -31,22 +31,22 @@ export async function seedDevelopmentData(strapi: Core.Strapi): Promise<void> {
   const country = await findOrCreate(
     strapi,
     'api::country.country',
-    { countryName: 'Niliq Development Country' },
-    { countryName: 'Niliq Development Country' },
+    { countryName: 'DUMMY-Development Country' },
+    { countryName: 'DUMMY-Development Country' },
   );
   const town = await findOrCreate(
     strapi,
     'api::town.town',
-    { townName: 'Niliq Development Town' },
-    { townName: 'Niliq Development Town', townCountry: country.id },
+    { townName: 'DUMMY-Development Town' },
+    { townName: 'DUMMY-Development Town', townCountry: country.id },
   );
   const university = await findOrCreate(
     strapi,
     'api::university.university',
-    { universityName: 'Niliq Development University' },
+    { universityName: 'DUMMY-Development University' },
     {
-      universityName: 'Niliq Development University',
-      universityShortName: 'NDU',
+      universityName: 'DUMMY-Development University',
+      universityShortName: 'DUM',
       universityType: 'university',
       universityCountry: country.id,
     },
@@ -55,12 +55,12 @@ export async function seedDevelopmentData(strapi: Core.Strapi): Promise<void> {
     strapi,
     'api::branch.branch',
     {
-      branchName: 'Niliq Development North campus',
+      branchName: 'DUMMY-Development North campus',
       branchUniversity: { id: university.id },
       branchTown: { id: town.id },
     },
     {
-      branchName: 'Niliq Development North campus',
+      branchName: 'DUMMY-Development North campus',
       branchUniversity: university.id,
       branchTown: town.id,
     },
@@ -69,12 +69,12 @@ export async function seedDevelopmentData(strapi: Core.Strapi): Promise<void> {
     strapi,
     'api::branch.branch',
     {
-      branchName: 'Niliq Development South campus',
+      branchName: 'DUMMY-Development South campus',
       branchUniversity: { id: university.id },
       branchTown: { id: town.id },
     },
     {
-      branchName: 'Niliq Development South campus',
+      branchName: 'DUMMY-Development South campus',
       branchUniversity: university.id,
       branchTown: town.id,
     },
@@ -83,11 +83,11 @@ export async function seedDevelopmentData(strapi: Core.Strapi): Promise<void> {
     strapi,
     'api::building.building',
     {
-      buildingName: 'Niliq Development Building',
+      buildingName: 'DUMMY-Development Building',
       buildingBranch: { id: northBranch.id },
     },
     {
-      buildingName: 'Niliq Development Building',
+      buildingName: 'DUMMY-Development Building',
       buildingBranch: northBranch.id,
     },
   );
@@ -112,11 +112,11 @@ export async function seedDevelopmentData(strapi: Core.Strapi): Promise<void> {
       strapi,
       'api::room.room',
       {
-        roomName: `Niliq Development Room ${roomNumber}`,
+        roomName: `DUMMY-Development Room ${roomNumber}`,
         roomBuilding: { id: building.id },
       },
       {
-        roomName: `Niliq Development Room ${roomNumber}`,
+        roomName: `DUMMY-Development Room ${roomNumber}`,
         roomGeofence: roomPolygons[index],
         roomGeofenceSource: 'owner',
         roomBuilding: building.id,

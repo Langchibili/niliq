@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { apiRequest } from "../lib/api-client.mjs";
+import { apiRequest, apiRequestBlob } from "../lib/api-client.mjs";
 import { accountRoles, unwrapData } from "../lib/session.mjs";
 import SiteShell from "./site-shell";
 import { useSession } from "./session-provider";
@@ -68,9 +68,55 @@ export default function AttendanceBrowser() {
   const [loading, setLoading] = useState(true);
   const [recordsLoading, setRecordsLoading] = useState(false);
   const [error, setError] = useState("");
+  const [signatureUrls, setSignatureUrls] = useState({});
   const activeLectureId = useRef(lectureId);
   const recordsRequestId = useRef(0);
   activeLectureId.current = lectureId;
+
+  useEffect(() => {
+    if (!token || !lectureId || records.length === 0) {
+      setSignatureUrls({});
+      return undefined;
+    }
+    let active = true;
+    const objectUrls = [];
+    Promise.all(records.map(async (record) => {
+      const reference = record.signatureReference?.data ?? record.signatureReference;
+      const signatureId = reference?.id ?? record.signatureReferenceId;
+      const student = record.student?.data ?? record.student;
+      const profile = student?.attributes ? { ...student, ...student.attributes } : student;
+      const studentDocumentId =
+        record.studentDocumentId ??
+        profile?.documentId ??
+        profile?.studentDocumentId ??
+        record.student?.documentId;
+      if (!Number.isSafeInteger(Number(signatureId)) || !studentDocumentId) return null;
+      try {
+        const blob = await apiRequestBlob(`/api/records/signatures/${Number(signatureId)}`, {
+          token,
+          query: {
+            lectureDocumentId: lectureId,
+            studentDocumentId: String(studentDocumentId),
+          },
+        });
+        const objectUrl = URL.createObjectURL(blob);
+        objectUrls.push(objectUrl);
+        return [record.documentId || `${studentDocumentId}-${signatureId}`, objectUrl];
+      } catch {
+        return null;
+      }
+    })).then((entries) => {
+      if (!active) {
+        objectUrls.forEach((objectUrl) => URL.revokeObjectURL(objectUrl));
+        return;
+      }
+      setSignatureUrls(Object.fromEntries(entries.filter(Boolean)));
+    });
+    return () => {
+      active = false;
+      objectUrls.forEach((objectUrl) => URL.revokeObjectURL(objectUrl));
+    };
+  }, [lectureId, records, token]);
 
   const loadAllRecords = useCallback(async (path, requestedLectureId) => {
     const allRecords = [];
@@ -392,11 +438,36 @@ export default function AttendanceBrowser() {
                             <td>{studentNumber(record) || "—"}</td>
                             <td><span className={`status-label ${status.className}`}>{status.label}</span></td>
                             <td>
-                              {record.signatureImage ? (
-                                <span className="signature-pending">Secure signature retrieval pending</span>
-                              ) : (
-                                <span className="signature-empty">Not captured</span>
-                              )}
+                                {(() => {
+                                  if (!record.signatureReference) {
+                                    return <span className="signature-empty">Not captured</span>;
+                                  }
+                                  const reference =
+                                    record.signatureReference?.data ?? record.signatureReference;
+                                  const signatureId = reference?.id ?? record.signatureReferenceId;
+                                  const student = record.student?.data ?? record.student;
+                                  const profile =
+                                    student?.attributes ? { ...student, ...student.attributes } : student;
+                                  const studentDocumentId =
+                                    record.studentDocumentId ??
+                                    profile?.documentId ??
+                                    profile?.studentDocumentId ??
+                                    record.student?.documentId;
+                                  const key =
+                                    record.documentId ||
+                                    `${studentDocumentId ?? ""}-${signatureId ?? ""}`;
+                                  const signatureUrl = signatureUrls[key];
+                                  if (!signatureUrl) {
+                                    return <span className="signature-pending">Secure signature unavailable</span>;
+                                  }
+                                  return (
+                                    <img
+                                      className="signature-image"
+                                      src={signatureUrl}
+                                      alt={`Captured signature for ${displayName(record)}`}
+                                    />
+                                  );
+                                })()}
                             </td>
                           </tr>
                         );
@@ -406,7 +477,7 @@ export default function AttendanceBrowser() {
                 </div>
               )}
               <p className="print-only print-footnote">
-                Printed from NILIQ. Signature images are withheld until the scoped signature-media API is available.
+                Printed from NILIQ. Signature images are shown only through the authorized scoped media endpoint.
               </p>
             </section>
           )}

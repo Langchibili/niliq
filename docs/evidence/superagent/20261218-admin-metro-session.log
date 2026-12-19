@@ -1,0 +1,5 @@
+COMMAND: Expo start --lan --port 8082 in niliqadmin; emulator reverse tcp:8082; Metro bundle output | EXIT: 0 | DATE: 2026-12-18 20:33:12 +02:00
+Metro started on port 8082 and /status returned HTTP 200; X-React-Native-Project-Root identified niliqadmin.
+Metro output: Android Bundled 18831ms node_modules\\expo-router\\entry.js (1432 modules); two subsequent one-module incremental updates.
+The emulator's updated sign-in screen was not observable/confirmed; no OTP, login or account-creation form was submitted.
+Task-owned Metro process was stopped; tcp:8082 reverse was removed. Pre-existing student Metro on 8081 remains untouched.

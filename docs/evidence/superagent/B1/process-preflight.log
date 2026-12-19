@@ -1,0 +1,2 @@
+COMMAND: process preflight for PIDs 25636,12640,23772,29120 | EXIT: 3 | DATE: 2026-12-17T03:50:21+02:00
+RESULT: BLOCKED - all four PIDs active; no B1 evidence/output available; ownership/serialization could not be positively established; no build, typecheck, test, or process stop run.

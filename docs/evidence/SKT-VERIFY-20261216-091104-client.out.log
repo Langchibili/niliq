@@ -1,0 +1,2 @@
+PASS verified registration user=101
+PASS mock-backed location bridged only to user:101

@@ -55,12 +55,7 @@ export function SessionProvider({ children }) {
     }
     const nextSession = {
       ...session,
-      user: {
-        ...response,
-        ...(!Array.isArray(response.roles) && Array.isArray(session.user?.roles)
-          ? { roles: session.user.roles }
-          : {}),
-      },
+      user: response,
     };
     window.sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(nextSession));
     setSession(nextSession);

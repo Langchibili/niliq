@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { apiRequest } from "../lib/api-client.mjs";
-import { accountRoles, unwrapData } from "../lib/session.mjs";
+import { accountRoles, accountScopeDocumentIds, unwrapData } from "../lib/session.mjs";
 import SiteShell from "./site-shell";
 import { useSession } from "./session-provider";
 
@@ -46,11 +46,6 @@ function collectionRows(payload) {
   return Array.isArray(rows)
     ? rows.map((row) => ({ ...row, ...(row?.attributes ?? {}) }))
     : [];
-}
-
-function targetDocumentId(value) {
-  if (typeof value === "string" || typeof value === "number") return String(value);
-  return value?.documentId ? String(value.documentId) : "";
 }
 
 function normalizedSettings(payload) {
@@ -101,12 +96,9 @@ export default function PolicySettings() {
   const [notice, setNotice] = useState("");
   const settingsRequestId = useRef(0);
 
-  const ownBranchId = targetDocumentId(
-    session?.user?.branchDocumentId ?? session?.user?.branch,
-  );
-  const ownUniversityId = targetDocumentId(
-    session?.user?.universityDocumentId ?? session?.user?.university,
-  );
+  const ownScope = accountScopeDocumentIds(session?.user);
+  const ownBranchId = ownScope.branchDocumentId;
+  const ownUniversityId = ownScope.universityDocumentId;
   const isLockedScope = !appAdmin;
 
   useEffect(() => {

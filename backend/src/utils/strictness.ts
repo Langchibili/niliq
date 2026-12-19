@@ -57,7 +57,7 @@ export async function persistStrictnessUpdate(
       const data = {
         admnSettingScope: level,
         admnSettingKey: key,
-        admnSettingValue: update[key],
+        admnSettingValue: JSON.stringify(update[key]),
         [relationField]: scopeId,
       };
 

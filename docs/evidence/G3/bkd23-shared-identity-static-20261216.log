@@ -1,0 +1,11 @@
+Command: node --test --experimental-strip-types tests/user-lifecycle.test.ts
+Exit code: 0
+tests: 10
+pass: 10
+fail: 0
+skipped: 0
+Static shared-identity coverage:
+- shared lecturer and queue-admin flags resolve one staff account
+- newly created user can be linked to an existing staff record
+- a repeated link is recognized as already linked
+Runtime/database/package/environment checks: not run

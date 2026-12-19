@@ -96,3 +96,33 @@ Run only after G7 is PASS.
 | QA07-T02 | Test allowAttendanceTaking false and allowQueueManagement false. | Branch/university scope and web/mobile clients | Attendance/session and queue create/join are blocked and corresponding UI areas are hidden. | `docs/evidence/G7/qa07-feature-switches.log` |
 | QA07-T03 | Test borrowed-phone guest in every combination. | Host and guest physical phones | Guest face check is always required; guest template is removed after check-in. | `docs/evidence/G7/qa07-guest-matrix.log` |
 | QA07-T04 | Test strictness changes as branch admin, university admin and wrong admin. | niliqadmin and backend policy tests | Each admin changes only its scope; app admin can change anywhere; wrong scope and wrong role are rejected and audited. | `docs/evidence/G7/qa07-strictness-matrix.log` |
+
+## QA v2 focused automated coverage
+Static/unit checks below require no live service, database write, Metro server, dev server or device hardware.
+
+| Area | Existing or added test | Command | Requirement |
+|---|---|---|---|
+| Settings matrix | `backend/tests/settings-resolver.test.ts`; `backend/tests/checkin-policy.test.ts` | `npm run test:settings`; `npm run test:checkin-policy` | Platform/country/university/branch cascade, false/null/zero values, and all 8 attendance combinations |
+| Queue requirements | `backend/tests/queue-requirements.test.ts`; `backend/tests/queue-entry-service.test.ts`; `backend/tests/queue-no-show.test.ts` | `npm run test:queue-requirements`; `npm run test:queue-entry`; `npm run test:queue-no-show` | Title/requirements bounds, queue lifecycle, default and override no-show timing |
+| Enrollment atomicity | `backend/tests/enrollment.test.ts`; `backend/tests/enrollment-security.test.ts` | `npm run test:enrollment`; `npm run test:enrollment-security` | Pre-write validation, transaction rollback, encrypted template, duplicate ID and minimal audit |
+| Device binding | `backend/tests/strictness-rebind.test.ts`; `backend/tests/auth-policy.test.ts`; `backend/tests/bluetooth-token.test.ts` | `npm run test:strictness`; `npm run test:policies`; `npm run test:bluetooth-token` | Binding/rebind scope, Ed25519 signature and stale token/device key rules |
+| Peer face rules | `backend/tests/checkin-policy.test.ts`; `backend/tests/attendance-record-service.test.mjs`; native attendance test | `npm run test:checkin-policy`; `npm run test:checkin-service`; `npm run test:native-attendance` in student app | Peer face context, guest template memory, online-only guest flow and per-phone cap |
+| Routes/policies | `backend/tests/route-inventory.test.ts`; `backend/tests/auth-policy.test.ts`; `backend/tests/domain-controller-auth.test.ts` | `npm run test:route-inventory`; `npm run test:policies`; `npm run test:domain-controller-auth` | Every custom/core route is documented and explicit, public routes are allow-listed, and role scope denies wrong access |
+| App two-area behavior | `niliqstudent/modules/niliq-attendance/src/attendance-policy.test.ts` | `npm run test:native-attendance` | Attendance-only, queue-only, both, and neither home-area policy matrices; onboarding remains a prerequisite |
+
+## QA v2 static implementation plan
+
+| Area | Static/automated layer | Existing coverage | Missing or follow-up layer |
+|---|---|---|---|
+| Settings matrix | `backend/tests/settings-resolver.test.ts`; `backend/tests/checkin-policy.test.ts`; `backend/tests/qa-v2-static.test.ts` | Cascade fall-through, false/zero overrides, face floor, 8 combinations | Real G7 phone evidence remains required |
+| Queue requirements | `backend/tests/queue-requirements.test.ts`; `backend/tests/qa-v2-static.test.ts` | Title and requirement bounds, trim, order, duplicates, queue access | Live queue timing and branch/UI evidence remains G10 |
+| Enrollment atomicity | `backend/tests/enrollment.test.ts`; `backend/tests/enrollment-security.test.ts` | Pending state, encrypted face vector, duplicate checks, transaction rollback | Real onboarding stop/resume evidence remains G6 |
+| Device binding | `backend/tests/user-lifecycle.test.ts`; `backend/tests/strictness-rebind.test.ts`; `backend/tests/auth-policy.test.ts` | Binding ID format, key normalization, signed payload, rebind role | Physical two-phone and lost-phone rebind evidence remains G6/G7 |
+| Peer face rules | `backend/tests/checkin-policy.test.ts`; `niliqstudent/modules/niliq-attendance/src/attendance-policy.test.ts` | Peer face is mandatory, 85 percent floor, template memory clear, offline peer rejection | Host/guest host-online and template wipe runtime evidence remains G8 |
+| Routes/policies | `backend/tests/route-inventory.test.ts`; `backend/tests/auth-policy.test.ts`; `backend/tests/qa-v2-static.test.ts` | Public allow-list, explicit route policies, signed device evidence, role and record scope | Live route integration evidence remains G5 |
+| App two-area behavior | `niliqstudent/modules/niliq-attendance/src/attendance-policy.test.ts`; `niliqstudent/src/app/index.tsx`; `backend/tests/qa-v2-static.test.ts` | Policy-derived attendance/queue areas and neither-area message | Physical app rendering and navigation evidence remains G7/G10 |
+
+Command:
+`cd backend && npm run test:qa-v2-static`
+
+This plan adds no live service, database, Metro, emulator, browser, or hardware step. Gate status is unchanged.

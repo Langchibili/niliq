@@ -1,0 +1,7 @@
+COMMAND: PowerShell review of six env examples | EXIT: 0 | DATE: 2026-12-18 20:47:28 +02:00
+backend\.env.example : exists=True, hasSetupGuidance=True, has192LanIP=True, secretValuesNotRead=true
+frontend\.env.example : exists=True, hasSetupGuidance=True, has192LanIP=True, secretValuesNotRead=true
+niliqadmin\.env.example : exists=True, hasSetupGuidance=True, has192LanIP=True, secretValuesNotRead=true
+niliqstudent\.env.example : exists=True, hasSetupGuidance=True, has192LanIP=True, secretValuesNotRead=true
+sockets\main-socket\env.example : exists=True, hasSetupGuidance=True, has192LanIP=True, secretValuesNotRead=true
+sockets\device-socket-server\env.example : exists=True, hasSetupGuidance=True, has192LanIP=False, secretValuesNotRead=true

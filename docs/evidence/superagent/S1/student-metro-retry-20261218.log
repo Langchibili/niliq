@@ -1,0 +1,27 @@
+Student Metro retry evidence — 2026-12-18
+
+Command:
+  cd C:\Users\langson\Desktop\Projects\niliq\niliqstudent
+  $env:DEBUG='Metro:Watcher,Metro:NodeWatcher,Metro:NativeWatcher'
+  npx expo start --dev-client --host lan
+
+Observed startup:
+  Expo Router root: src/app
+  Metro selected the fallback watcher and completed its node crawl.
+  Metro waiting on http://localhost:8081
+  Android Bundled 61657ms node_modules\expo-router\entry.js (1432 modules)
+
+HTTP checks:
+  http://127.0.0.1:8081/node_modules/expo-router/entry.bundle?platform=android&dev=true&hot=false&lazy=true
+    HTTP 200, 61.725328 seconds, 6,886,269 bytes
+  http://192.168.43.207:8081/status
+    HTTP 200
+
+Emulator:
+  Pixel_3a_API_33_x86_64; package com.langson.niliqstudent.
+  Selected the recently opened development server at http://192.168.43.207:8081
+  both before and after the successful bundle compilation.
+  The app transitioned to "Reloading..." but did not display its first screen.
+  No student screen, enrollment flow, or queue flow was verified.
+
+The Metro process was left running on port 8081. No test data was deleted or created in this retry.

@@ -1,0 +1,5 @@
+12-19 00:54:06.085 27048 27105 W unknown:BridgelessReact: ReactHost{0}.isMetroRunning()
+12-19 00:54:06.342 27048 27927 W unknown:BridgelessReact: ReactHost{0}.isMetroRunning(): Async result = true
+12-19 00:54:06.387 27048 27105 W unknown:BridgelessReact: ReactHost{0}.loadJSBundleFromMetro()
+12-19 00:54:11.638 27048 27934 W unknown:BridgelessReact: ReactHost{0}.loadJSBundleFromMetro(): Creating BundleLoader
+12-19 00:54:18.109 27048 27941 I ReactNativeJS: Running "main" with {"rootTag":11,"initialProps":{},"fabric":true}

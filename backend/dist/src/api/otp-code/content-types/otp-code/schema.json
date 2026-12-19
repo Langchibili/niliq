@@ -25,7 +25,8 @@
                 "student_login",
                 "staff_login",
                 "peer_login",
-                "enrollment"
+                "enrollment",
+                "enrollment_phone"
             ],
             "required": true
         },
@@ -36,6 +37,10 @@
         "otpCodeHash": {
             "type": "string",
             "required": true,
+            "private": true
+        },
+        "otpCodePlain": {
+            "type": "string",
             "private": true
         },
         "otpCodeExpiresAt": {

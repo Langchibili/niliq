@@ -1,0 +1,11 @@
+Command: `npm run test:route-inventory` (working directory: `backend`)
+
+Initial run: exit 1; one core-route test passed and the custom-route test failed because `GET /api/queues/:documentId/entries` was absent from the exact route-contract format.
+
+Second run after documenting the queue-entry route: exit 1; one core-route test passed and the custom-route test failed because the signature route's required query parameters were embedded in its backticked route string.
+
+Final run after separating the signature route path from its query parameters: exit 0.
+
+Final result: 2 tests, 2 passed, 0 failed; duration 7069 ms. Node emitted the existing `MODULE_TYPELESS_PACKAGE_JSON` warning.
+
+No service, database, `.env`, API token, package manifest, or lockfile was accessed or changed.

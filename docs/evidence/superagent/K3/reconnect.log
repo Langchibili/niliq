@@ -1,0 +1,18 @@
+DATE=12/17/2026 08:56:48.ToString('yyyy-MM-ddTHH:mm:sszzz')
+MAIN_RESTART_PID=21760
+BEFORE={"service":"device-socket-server","connectedSockets":1,"registeredDevices":1,"mainSocketConnected":true}
+MAIN_HEALTH={"status":"ok","service":"main-socket"}
+DEVICE_HEALTH={"status":"ok","service":"device-socket-server","mainSocketConnected":false}
+AFTER={"service":"device-socket-server","connectedSockets":1,"registeredDevices":1,"mainSocketConnected":false}
+DATE=2026-12-17T08:57:51+02:00
+MAIN_RESTART_PID=21760
+MAIN_HEALTH={"status":"ok","service":"main-socket"}
+DEVICE_HEALTH={"status":"ok","service":"device-socket-server","mainSocketConnected":true}
+AFTER={"service":"device-socket-server","connectedSockets":1,"registeredDevices":1,"mainSocketConnected":true}
+RECONNECT_RESULT=PASS_NO_GHOST_ENTRIES
+
+
+DATE=2026-12-17T08:57:51+02:00
+AFTER_CLIENT_STOP={"service":"device-socket-server","connectedSockets":0,"registeredDevices":0,"mainSocketConnected":true}
+DATE=2026-12-17T08:58:21+02:00
+AFTER_CLIENT_STOP={"service":"device-socket-server","connectedSockets":0,"registeredDevices":0,"mainSocketConnected":true}

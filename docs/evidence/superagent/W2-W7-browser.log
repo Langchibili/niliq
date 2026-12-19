@@ -1,0 +1,10 @@
+﻿DATE=2026-12-17T09:24:03+02:00
+W2_QUEUE_ADMIN_UI=UI mode visible; full-name and work-email fields present
+W2_LIVE_OTP=NOT RUN: live backend failed to bind 1387; browser request showed CORS/failed fetch
+W3_DUAL_ROLE=NOT RUN: no live account/session or backend
+W4_REQUIREMENTS=NOT RUN: no live authenticated queue route/account; existing static/unit validation is separate
+W5_LIVE_LINE=NOT RUN: backend at 1387 unavailable; main and device socket /health passed 200 before task-owned cleanup
+W6_PRINT=NOT RUN: live lecturer account/attendance route unavailable; unauthenticated route redirected to login
+W7_SETTINGS=NOT RUN: live school-admin account/settings route unavailable; unauthenticated route redirected to login
+SCREENSHOT_FILES=
+queue-admin-login.png,staff-login.png,unauthenticated-route.png,unauthenticated-route.png

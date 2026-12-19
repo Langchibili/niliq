@@ -1,0 +1,31 @@
+Task-owned socket connection smoke test
+Date: 2026-12-18
+
+The pre-existing socket services on ports 3005 and 3008 were not restarted or
+modified. To verify the updated source without disturbing those services, the
+main and device socket packages were started on unused alternate ports:
+
+- Main socket: `HOST=0.0.0.0`, `MAIN_SOCKET_PORT=3006`, `npm start`.
+- Device socket: `HOST=0.0.0.0`, `DEVICE_SOCKET_PORT=3009`,
+  `MAIN_SOCKET_URL=http://127.0.0.1:3006`, `npm start`.
+- The existing `.env` files supplied the shared secret; its value is not
+  included here.
+
+Observed:
+- Main socket logged `NILIQ main socket listening on http://0.0.0.0:3006`.
+- Main socket logged a client connection and
+  `[main-socket] device socket connected` (ephemeral socket ID omitted).
+- Device socket logged
+  `NILIQ device socket listening on http://0.0.0.0:3009` and
+  `[device-socket] connected to main socket`.
+- `GET http://127.0.0.1:3009/health` returned HTTP 200 with
+  `mainSocketConnected=true`.
+- The existing port 3005 health endpoint returned HTTP 200. Existing port 3008
+  health returned HTTP 200 but still reported `mainSocketConnected=false`.
+
+Limit:
+- The task-owned backend on 1388 registered its event bridge, but no
+  authenticated queue/attendance mutation was performed to trigger a real event.
+  Its `[socket-bridge] connected to main socket` delivery log therefore remains
+  unverified. The existing production-like socket processes on 3005/3008 still
+  have not loaded the updated source.

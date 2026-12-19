@@ -19,6 +19,7 @@ Owner: 01-documenter. Only this agent edits this file; others ask through reques
 14. [Snippet pattern digest](snippet-patterns.md)
 15. [Plan digest](plan-digest.md)
 16. [Gap analysis](gap-analysis.md)
+17. [Owner requested feature update](owner-requested-feature-update-2026-12-19.md)
 
 ## Documents
 
@@ -30,6 +31,7 @@ Owner: 01-documenter. Only this agent edits this file; others ask through reques
 | [plan-digest.md](plan-digest.md) | 01-documenter | Summarize plan entities, relations, flows and key numbers |
 | [gap-analysis.md](gap-analysis.md) | 01-documenter | Compare section 5 entities and fields with the campus-backend schema |
 | [00-INDEX.md](00-INDEX.md) | 01-documenter | Provide document read order, source index and existence evidence |
+| [owner-requested-feature-update-2026-12-19.md](owner-requested-feature-update-2026-12-19.md) | 01-documenter | Document owner-requested settings, queue, permission, Metro, socket-env, and per-app env facts plus pending items |
 
 ## Files read
 
@@ -40,6 +42,7 @@ Owner: 01-documenter. Only this agent edits this file; others ask through reques
 - `niliq/agents/01-documenter/executed.md`
 - `niliq/agents/01-documenter/response.md`
 - `niliq/agents/01-documenter/requested.md`
+- `niliq/agents/01-documenter/response.md`
 - `niliq/agents/README.md`
 - `niliq/docs/heavy-jobs.md`
 - `niliq/docs/status.md`

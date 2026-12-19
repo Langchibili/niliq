@@ -2,6 +2,7 @@ const http = require("http");
 const { Server } = require("socket.io");
 const { io: createClient } = require("socket.io-client");
 
+const host = process.env.HOST || "0.0.0.0";
 const port = Number(process.env.DEVICE_SOCKET_PORT || 3008);
 const mainSocketUrl = process.env.MAIN_SOCKET_URL || "http://127.0.0.1:3005";
 const backendUrl = (process.env.BACKEND_URL || "http://127.0.0.1:1387").replace(/\/$/, "");
@@ -17,6 +18,13 @@ const mainSocket = createClient(mainSocketUrl, {
   reconnectionAttempts: Infinity,
   reconnectionDelay: 500,
   reconnectionDelayMax: 5000
+});
+
+mainSocket.on("connect", () => {
+  console.info("[device-socket] connected to main socket");
+});
+mainSocket.on("disconnect", (reason) => {
+  console.warn(`[device-socket] disconnected from main socket reason=${reason}`);
 });
 
 const server = http.createServer((request, response) => {
@@ -80,6 +88,7 @@ async function verifyJwt(token) {
 }
 
 io.on("connection", (socket) => {
+  console.info(`[device-socket] client connected id=${socket.id}`);
   const authentication = (async () => {
     const token = socket.handshake.auth?.token ||
       extractBearer(socket.handshake.headers.authorization);
@@ -90,6 +99,7 @@ io.on("connection", (socket) => {
       return null;
     }
     socket.data.userId = verified.id;
+    console.info(`[device-socket] authenticated client connected userId=${verified.id}`);
     return verified;
   })();
   socket.data.authentication = authentication;
@@ -119,6 +129,13 @@ io.on("connection", (socket) => {
         return;
       }
       const deviceId = payload.deviceId.trim();
+      const existing = devices.get(deviceId);
+      if (existing && existing.userId !== userId) {
+        if (typeof acknowledge === "function") {
+          acknowledge({ ok: false, error: "deviceId is registered to another account" });
+        }
+        return;
+      }
       devices.set(deviceId, {
         deviceId,
         userId,
@@ -187,6 +204,7 @@ io.on("connection", (socket) => {
   });
 
   socket.on("disconnect", () => {
+    console.info(`[device-socket] client disconnected id=${socket.id}`);
     for (const [deviceId, device] of devices.entries()) {
       if (device.socketId === socket.id) {
         devices.delete(deviceId);
@@ -195,6 +213,6 @@ io.on("connection", (socket) => {
   });
 });
 
-server.listen(port, "127.0.0.1", () => {
-  console.log(`NILIQ device socket listening on http://127.0.0.1:${port}`);
+server.listen(port, host, () => {
+  console.log(`NILIQ device socket listening on http://${host}:${port}`);
 });

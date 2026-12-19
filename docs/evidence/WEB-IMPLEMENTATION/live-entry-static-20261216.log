@@ -1,0 +1,13 @@
+Command: node --test lib/api-client.test.mjs lib/session.test.mjs
+Exit code: 0
+tests: 12
+pass: 12
+fail: 0
+skipped: 0
+Coverage: API URL/auth/query/error behavior and session routing/scope/queue normalization.
+Latest queue normalization cases:
+- nested data.entries payload support
+- terminal done state excluded
+- called entry sorted before waiting entries
+- display-safe name/number fields retained
+Server/browser/package/runtime checks: not run

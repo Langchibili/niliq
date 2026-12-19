@@ -40,7 +40,8 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "web": "expo start --web",
-    "lint": "expo lint"
+    "lint": "expo lint",
+    "test:native-bluetooth": "node --experimental-strip-types --test modules/niliq-bluetooth-advertiser/src/advertiser-policy.test.ts"
   },
   "private": true
 }

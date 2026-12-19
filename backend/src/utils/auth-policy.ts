@@ -35,6 +35,8 @@ export function scopeMatches(
 export function stripPrivateFields(value: unknown): unknown {
   if (Array.isArray(value)) return value.map(stripPrivateFields);
   if (!value || typeof value !== 'object') return value;
+  const prototype = Object.getPrototypeOf(value);
+  if (prototype !== Object.prototype && prototype !== null) return value;
 
   const privateKeys = new Set([
     'faceTemplateVector',

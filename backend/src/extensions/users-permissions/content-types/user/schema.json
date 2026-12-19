@@ -11,6 +11,13 @@
     "draftAndPublish": false
   },
   "attributes": {
+    "role": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.role",
+      "inversedBy": "users",
+      "configurable": false
+    },
     "fullName": { "type": "string" },
     "studentId": { "type": "string" },
     "phoneNumber": { "type": "string" },
@@ -32,6 +39,7 @@
     "tokenVersion": { "type": "integer", "default": 0, "min": 0 },
     "bindingId": { "type": "string" },
     "devicePublicKey": { "type": "text", "private": true },
+    "signature": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
     "signatureReference": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
     "status": {
       "type": "enumeration",

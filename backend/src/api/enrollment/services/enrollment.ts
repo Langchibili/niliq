@@ -386,6 +386,7 @@ export async function finalizeEnrollment(
       university: university.id,
       branch: branch.id,
       emailVerified: true,
+      signature: signature.id,
       signatureReference: signature.id,
       status: 'active',
     });

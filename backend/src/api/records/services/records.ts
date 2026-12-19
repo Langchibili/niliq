@@ -1,6 +1,9 @@
 import type { Core } from '@strapi/strapi';
+import fs from 'node:fs/promises';
+import path from 'node:path';
 import { buildAttendanceStatuses } from '../../../utils/attendance-record-status';
 import { findStaffMemberAccess } from '../../../utils/staff-member';
+import { localUploadFilePath, validateSignatureMediaRequest } from '../../../utils/signature-media';
 
 type Actor = { userId: number; accountType?: string };
 type QueryInput = {
@@ -371,6 +374,76 @@ export default ({ strapi }: { strapi: Core.Strapi }) => {
     };
   }
 
+  async function signatureMedia(input: Actor & {
+    signatureId: unknown;
+    lectureDocumentId: unknown;
+    studentDocumentId: unknown;
+  }) {
+    const request = validateSignatureMediaRequest(input);
+    if (!request) return { errorCode: 'INVALID_SIGNATURE_REQUEST' };
+
+    let lecturerId: number | undefined;
+    if (input.accountType !== 'appAdmin') {
+      const access = await findStaffMemberAccess(strapi, input.userId);
+      if (!access?.isLecturer) return { errorCode: 'FORBIDDEN' };
+      lecturerId = access.id;
+    }
+
+    const lecture = await lectureQuery.findOne({
+      where: {
+        documentId: request.lectureDocumentId,
+        ...(input.accountType !== 'appAdmin'
+          ? { lectureLecturer: { id: lecturerId } }
+          : {}),
+      },
+      populate: {
+        lectureCourse: {
+          populate: {
+            courseStudents: {
+              populate: { studentSignature: { select: ['id'] } },
+              select: ['id', 'documentId', 'studentSignature'],
+            },
+          },
+        },
+      },
+    }) as {
+      lectureCourse?: {
+        courseStudents?: Array<{
+          id: number;
+          documentId?: string;
+          studentSignature?: { id?: number } | null;
+        }>;
+      } | null;
+    } | null;
+    if (!lecture) return { errorCode: 'FORBIDDEN' };
+
+    const student = (lecture.lectureCourse?.courseStudents ?? []).find(
+      (candidate) =>
+        candidate.documentId === request.studentDocumentId &&
+        candidate.studentSignature?.id === request.signatureId,
+    );
+    if (!student) return { errorCode: 'FORBIDDEN' };
+
+    const file = await strapi.db.query('plugin::upload.file').findOne({
+      where: { id: request.signatureId },
+      select: ['id', 'mime', 'url'],
+    }) as { mime?: unknown; url?: unknown } | null;
+    if (!file || typeof file.mime !== 'string' || !file.mime.startsWith('image/')) {
+      return { errorCode: 'SIGNATURE_NOT_FOUND' };
+    }
+    const strapiDirs = (strapi as unknown as { dirs?: { public?: string } }).dirs;
+    const publicDirectory = strapiDirs?.public ?? path.join(process.cwd(), 'public');
+    const filePath = localUploadFilePath(publicDirectory, file.url);
+    if (!filePath) return { errorCode: 'SIGNATURE_NOT_LOCAL' };
+
+    try {
+      const bytes = await fs.readFile(filePath);
+      return { mime: file.mime, bytes };
+    } catch {
+      return { errorCode: 'SIGNATURE_NOT_FOUND' };
+    }
+  }
+
   return {
     listLectureRecords(input: Actor & { query: QueryInput }) {
       return readLectureRecords(input, input.query, false);
@@ -379,5 +452,6 @@ export default ({ strapi }: { strapi: Core.Strapi }) => {
       return readLectureRecords(input, input.query, true);
     },
     missedLectures,
+    signatureMedia,
   };
 };

@@ -1,0 +1,19 @@
+﻿Command: npm run build
+Working directory: backend
+Started: 2026-12-16T10:02:51.4655130+02:00
+--- output ---
+
+> backend@0.1.0 build
+> strapi build
+
+- Compiling TS
+√ Compiling TS (109001ms)
+- Building build context
+
+√ Building build context (8378ms)
+- Building admin panel
+
+√ Building admin panel (361474ms)
+--- result ---
+Exit code: 0
+Finished: 2026-12-16T10:13:27.9358754+02:00
