@@ -26,3 +26,8 @@ Verification:
 
 The backend process started for this check was left running. No account or test
 data was created or deleted during the verification.
+
+Runtime status after shell-session notification:
+  The first Strapi shell exited after the successful check. A 1387 listener
+  conflict was then observed because PID 2480 had already restarted/retained the
+  listener. The final probe returned HTTP 200 text/html for /admin on port 1387.

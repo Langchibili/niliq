@@ -1,0 +1,20 @@
+COMMAND: backend npm run build | EXIT: 0 | DATE: 2026-12-19
+
+The Strapi TypeScript compilation, build context, and admin panel build
+completed successfully. The raw output is in
+20261219-backend-socket-bridge-build.log.
+
+Verification: the rebuilt backend/dist/src/utils/socket-event-bridge.js now
+contains the startup GET to /internal/bridge/health and logs
+"[socket-bridge] connected to main socket" when the health check succeeds.
+Before this rebuild, the active dist file only logged a connection after an
+event delivery, which explained why no backend startup connection log appeared.
+
+After the stale main-socket listener was reloaded and the backend restarted,
+the backend startup log reported "[socket-bridge] connected to main socket";
+the main socket logged "[main-socket] backend bridge connected". See
+20261219-main-socket-bridge-start.log and
+20261219-backend-socket-bridge-restart-after-main-reload.log. The device
+reconnected and its health endpoint reported mainSocketConnected=true. Actual
+queue/attendance event forwarding remains unverified.
+

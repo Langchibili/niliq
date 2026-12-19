@@ -20,7 +20,7 @@ Source: owner directive `TASK D-OWNER-REQUESTS-01` (CLEARED by owner fast mode, 
 - Queue join appends the student to the end of the active line. `Done` advances the line transactionally. `Next` calls the earliest waiting entry.
 - The implemented no-show behavior moves a called entry to the end after the effective `queueNoShowWaitMinutes`; the scheduled sweep runs every 15 seconds.
 - The web queue manager shows `NOW SERVING`, a no-show countdown, active position, waiting position, and `Done`. The student app requests open queues from the backend, joins with its authenticated student token, and refreshes the student's position every 10 seconds.
-- The student app stores the sign-in JWT with Expo SecureStore. The queue screen shows the current position and a progress bar relative to the active queue length: red by default, yellow at 25%, blue at 50%, and green at position 1. It displays the backend's ETA in minutes when available; it does not invent an ETA when the backend omits one.
+- The student app stores the sign-in JWT with Expo SecureStore. The queue screen shows the current position and a progress bar relative to the active queue length: red by default, yellow at 25%, blue at 50%, and green at position 1. The 25%/50% boundaries and the 4-of-100 example are covered by a focused test. It displays the backend's ETA in minutes when available; it does not invent an ETA when the backend omits one.
 - Student sign-in uses the OTP request/verify endpoints. Enrollment remains a separate mock flow and is not end-to-end account creation.
 - Attendance and missed-lecture screens remain demo-only: missed lectures are hard-coded and saving a reason only validates local UI state. They are not live backend records or attendance submissions.
 - `queueSpeedInMinutes` is stored on a queue. After a `called` entry completes with `Done`, the latest measured service duration replaces it only when the queue had at least 5 active entries at completion.
@@ -38,14 +38,27 @@ Source: owner directive `TASK D-OWNER-REQUESTS-01` (CLEARED by owner fast mode, 
 - Effective university/branch settings require `appAdmin`, `universityAdmin`, or `branchAdmin`, plus institution scope.
 - The core `/api/admn-settings` CRUD family is app-admin-only.
 - Direct `/api/queue-entries` CRUD is denied; use queue workflow routes.
-- Permission policy implementation is source-based. Manual Strapi role permissions remain required and are not evidence of a granted role until verified in Strapi Admin.
+- Permission policy implementation is source-based. Public and Authenticated Strapi role grants were saved and reloaded on 2026-12-19; Admin and Super Admin were not changed. Exact selected actions and verification limits are in the [runtime permission evidence](../evidence/superagent/20261219-runtime-permissions-verification.log).
 - Source evidence: `backend/src/api/auth-flow/routes/auth-flow.ts`, `backend/src/api/places/routes/places.ts`, `backend/src/api/queue-entry/routes/custom-queue-entry.ts`, `backend/src/api/admn-setting/routes/admn-setting.ts`, `backend/src/api/settings/routes/settings.ts`, and `docs/api-contract.md`.
 
 ## Distinct Metro ports
 
 - The `niliqstudent` `npm start` script now runs Metro on port `8081`; the `niliqadmin` `npm start` script now runs Metro on port `8082`.
-- The scripts are configured in each app's `package.json`. On 2026-12-19, both `/status` endpoints returned `packager-status:running` simultaneously on ports 8081 and 8082. The student app's x86_64 development build completed and its home, sign-in validation, and unauthenticated queue view were opened in emulator-5554. The admin Metro endpoint is live, but admin UI verification remains pending; the prior admin APK was ARM64-only and could not run on the x86_64 emulator.
+- The scripts are configured in each app's `package.json`; the admin Android script explicitly passes `--port 8082` as well. On 2026-12-19, both `/status` endpoints returned `packager-status:running` simultaneously. Student home, sign-in, queue, attendance, enrollment, and missed-lecture screens were visually reached. The admin dev client was redirected from its saved 8081 URL to `http://192.168.43.207:8082`; its Lecturer/App admin choices and sign-in screen loaded. Queue administration is web-only. The admin UI is therefore reached, but authenticated flows and deeper admin actions remain unverified.
 - Requirement for implementation is to avoid simultaneous port reuse and preserve the existing backend/socket/frontend ports: `1387`, `3014`, `3005`, and `3008`.
+
+## App-flow verification boundaries
+
+- Student sign-in and queue access require an existing eligible student plus a delivered OTP. The queue screen uses the backend list/join/position API in source and renders the position progress bar/optional backend ETA, but no real student login, queue join, or backend queue-progress result was verified. Account creation was not completed; enrollment currently stops at an eight-step UI flow and is not end-to-end account creation.
+- The student attendance and missed-lecture pages are mock-only, including hard-coded lecture rows and local-only reason validation.
+- The admin app's course, geofence, strictness, and attendance pages are mock-only; their save actions do not persist to Strapi. Queue administrators use the web frontend, not the admin mobile app.
+
+## Live runtime and role-permission verification
+
+- Backend `1387`, main socket `3005`, device socket `3008`, frontend `3014`, student Metro `8081`, and admin Metro `8082` were live during the 2026-12-19 checks. Backend `/admin/init`, main/device `/health`, frontend `/`, and both Metro `/status` endpoints returned HTTP 200.
+- The backend startup log reports `[socket-bridge] connected to main socket`, the main socket logs `[main-socket] backend bridge connected`, and the device socket logs its connection to main. Device health reports `mainSocketConnected=true` without the earlier immediate disconnect. The backend bridge uses HTTP ingress; actual authenticated queue/attendance event delivery remains unverified.
+- Public grants include the OTP/sign-in actions and place detection. Authenticated grants include scoped auth, queue workflow, records, lookup, and custom settings actions. See the evidence log for the exact saved action list; route-level role and institution-scope policies remain in force.
+- Real OTP delivery/verification, student account creation, live queue join, admin authentication, and persistent attendance flows were not performed. The pending development enrollment and OTP outbox were left intact.
 
 ## Socket environment requirements
 

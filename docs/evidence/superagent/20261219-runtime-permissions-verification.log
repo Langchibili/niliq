@@ -1,0 +1,115 @@
+COMMAND: PowerShell listener/HTTP probes, Metro /status probes, Strapi Admin role save/reload, emulator UI inspection, backend build/targeted restarts, queue tests, and TypeScript checks | EXIT: 0 | DATE: 2026-12-19
+
+Live services
+-------------
+Listeners were present on backend 1387, main socket 3005, device socket 3008,
+web frontend 3014, student Metro 8081, and admin Metro 8082.
+
+- GET http://127.0.0.1:1387/admin/init -> HTTP 200; admin is initialized.
+- GET http://127.0.0.1:3005/health -> HTTP 200, status=ok, service=main-socket.
+- GET http://127.0.0.1:3008/health -> HTTP 200, status=ok,
+  service=device-socket-server, mainSocketConnected=true.
+- GET http://127.0.0.1:3014/ -> HTTP 200.
+- GET http://127.0.0.1:8081/status -> HTTP 200, packager-status:running.
+- GET http://127.0.0.1:8082/status -> HTTP 200, packager-status:running.
+- An initial recheck after the emulator and test work returned HTTP 200 from
+  all six endpoints above.
+
+Socket connection output
+------------------------
+The rebuilt backend now logs "[socket-bridge] connected to main socket" during
+startup; the main socket logs "[main-socket] backend bridge connected". The
+device socket logs "connected to main socket", and the main socket logs its
+client/device connection. The device health endpoint reports
+mainSocketConnected=true. No immediate disconnect was observed.
+
+The first backend restart ran before reloading the old main-socket process and
+reported a 404 for /internal/bridge/health. The current main-socket source
+already contained that authenticated route; after restarting only the
+confirmed main-socket listener, the device reconnected and the backend startup
+health check returned successfully. The initial attempt and successful
+restart outputs are retained in the linked start logs.
+
+Actual backend event delivery remains unverified: no authenticated queue or
+attendance mutation was performed to trigger the HTTP ingress.
+
+After reloading the main socket and restarting the backend, a final recheck at
+2026-12-19 08:46:55 +02:00 returned HTTP 200 from backend /admin/init, main and
+device /health, frontend /, and both Metro /status endpoints. Device health
+continued to report mainSocketConnected=true. The final console output is in
+20261219-main-socket-bridge-start.log and
+20261219-backend-socket-bridge-restart-after-main-reload.log.
+
+Emulator observations
+---------------------
+The admin dev client was directed away from its saved 8081 URL and connected to
+http://192.168.43.207:8082. The actual admin bundle displayed the Lecturer and
+App admin role choices and their sign-in screens. Tapping "Choose a different
+role" returned to the role choices, and selecting Lecturer opened Lecturer
+sign-in. A source scan of
+niliqadmin/src found no queue screen; its only queue reference says queue
+admins sign in on the web frontend. No OTP was sent and no authenticated admin
+flow was completed.
+
+Earlier in this task, the student emulator was visually taken through its
+home, sign-in, queue, attendance, enrollment, and missed-lecture screens. Those
+visits did not complete OTP sign-in, account creation, a live queue join, or a
+backend attendance flow. The queue screen is API-backed in source, but its
+live join/position/ETA behavior was not verified. Attendance and missed-lecture
+screens remain mock/demo flows. No screenshot file from those visits is
+persisted by this log.
+
+Strapi Users & Permissions
+--------------------------
+Only Public (role 2) and Authenticated (role 1) were changed. Admin and Super
+Admin were not touched. Both role forms displayed "Role edited" after Save and
+were reloaded before checking the selections below.
+
+Public selected:
+- auth-flow: requestOtp, verifyOtp, studentSignIn, staffSignIn,
+  queueAdminSignIn, borrowedPhoneSignIn.
+- places: detect.
+- auth-flow me/signOut and places inBoundsUniversities/search remain off.
+
+Authenticated selected:
+- auth-flow: me, signOut.
+- branch: find.
+- course: find, update.
+- lecture: find.
+- university: find.
+- queue: find, create, update; delete and findOne remain off.
+- queue-entry: entries, join, position, next, done; generic CRUD remains off.
+- records: list, missedLectures, print, signature.
+- settings: effectiveForBranch, effectiveForUniversity, updateBranch,
+  updateUniversity.
+- No other actions were enabled in these groups.
+
+After reload, the saved Authenticated selections were rechecked in auth-flow,
+queue, queue-entry, records, and settings. Public auth-flow and places were
+also rechecked after reload. Route-level account-role and institution/queue
+scope policies remain in force; these grants do not replace them.
+
+The role save/reload checks preceded the backend bridge restarts. A later
+Strapi Admin refresh remained on "Loading content", so no further role edits
+or post-restart permission reads were attempted.
+
+Not run
+-------
+- Real OTP delivery/verification, student or admin login, new account creation,
+  student queue join, queue progress/ETA changes, attendance submission, and
+  authenticated web queue/settings workflows.
+- Authenticated queue/attendance event delivery through the socket bridge.
+- Complete per-screen navigation/action testing on either app.
+
+Focused source validation
+-------------------------
+- Backend `npm run test:queue-entry`: exit 0, 11/11 tests passed, including ETA
+  threshold/no-speed cases, called-to-Done service timing, student join/position,
+  and queue advancement.
+- Student `npm run test:queue-progress`: exit 0, 1/1 test passed, including the
+  25%, 50%, and first-position color thresholds.
+- Backend `npx tsc --noEmit`: exit 0.
+- Student `npx tsc --noEmit`: exit 0.
+- Node emitted non-blocking `MODULE_TYPELESS_PACKAGE_JSON` warnings for the
+  TypeScript test imports.
+

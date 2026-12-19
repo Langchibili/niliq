@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, Spacing } from '@/constants/theme';
+import { queueProgressFor } from '@/services/queue-progress';
 import {
   getOpenStudentQueues,
   getStudentQueuePosition,
@@ -15,15 +16,6 @@ import {
   type QueuePosition,
   type StudentQueue,
 } from '@/services/student-api';
-
-function progressFor(entry: QueuePosition) {
-  const progress = entry.position <= 1
-    ? 1
-    : Math.max(0, Math.min(1, (entry.queueLength - entry.position + 1) / Math.max(entry.queueLength, 1)));
-  const color =
-    entry.position === 1 ? '#16A34A' : progress >= 0.5 ? '#2563EB' : progress >= 0.25 ? '#EAB308' : '#DC2626';
-  return { percent: Math.round(progress * 100), color };
-}
 
 function etaText(minutes: number | null): string {
   if (minutes === null) return 'Available after five active entries and completed service times are recorded.';
@@ -151,7 +143,7 @@ export default function QueuesScreen() {
           )}
           {queues.map((queue) => {
             const entry = positions[queue.documentId];
-            const progress = entry ? progressFor(entry) : null;
+            const progress = entry ? queueProgressFor(entry.position, entry.queueLength) : null;
             return (
               <View key={queue.documentId} style={styles.card}>
                 <ThemedText type="subtitle" style={styles.cardTitle}>{queue.title}</ThemedText>
