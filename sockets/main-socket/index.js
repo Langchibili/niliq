@@ -106,6 +106,18 @@ const server = http.createServer((request, response) => {
     return;
   }
 
+  if (request.method === "GET" && url.pathname === "/internal/bridge/health") {
+    if (!secretMatches(request.headers["x-niliq-socket-secret"])) {
+      response.writeHead(401, { "Content-Type": "application/json" });
+      response.end(JSON.stringify({ error: "unauthorized" }));
+      return;
+    }
+    console.info("[main-socket] backend bridge connected");
+    response.writeHead(200, { "Content-Type": "application/json" });
+    response.end(JSON.stringify({ status: "ok", service: "main-socket" }));
+    return;
+  }
+
   if (request.method === "POST" && url.pathname === "/internal/events") {
     Promise.resolve(readJson(request))
       .then((payload) => {

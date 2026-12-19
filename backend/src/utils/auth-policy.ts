@@ -8,7 +8,7 @@ export type AccountContext = {
 
 export function hasRole(user: AccountContext | undefined, roles: string[]): boolean {
   if (!user) return false;
-  return roles.includes(user.accountType ?? '');
+  return Array.isArray(roles) && roles.includes(user.accountType ?? '');
 }
 
 export function scopeMatches(

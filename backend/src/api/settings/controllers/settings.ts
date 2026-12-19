@@ -22,15 +22,17 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
       select: ['id'],
       populate: {
         branchUniversity: { select: ['id'], populate: { universityCountry: { select: ['id'] } } },
+        branchTown: { select: ['id'] },
       },
     });
     if (!branch) return ctx.notFound('Branch not found');
 
     const universityId = branch.branchUniversity?.id;
     const countryId = branch.branchUniversity?.universityCountry?.id;
+    const townId = branch.branchTown?.id;
     const settings = await strapi
       .service('api::settings.settings')
-      .resolveSettings({ countryId, universityId, branchId });
+      .resolveSettings({ countryId, townId, universityId, branchId });
 
     return { data: settings };
   },

@@ -165,6 +165,32 @@ export function registerSocketEventBridge(
 
   const fetcher = options.fetcher ?? fetch;
   let mainSocketConnected = false;
+  const healthEndpoint = new URL('/internal/bridge/health', endpoint.origin);
+
+  void (async () => {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 4_000);
+    try {
+      const response = await fetcher(healthEndpoint, {
+        method: 'GET',
+        headers: { 'x-niliq-socket-secret': options.secret },
+        signal: controller.signal,
+      });
+      await response.arrayBuffer();
+      if (!response.ok) {
+        strapi.log.warn(`[socket-bridge] startup connection check failed: status=${response.status}`);
+        return;
+      }
+      mainSocketConnected = true;
+      strapi.log.info('[socket-bridge] connected to main socket');
+    } catch (error) {
+      const errorType = error instanceof Error ? error.name : 'UnknownError';
+      strapi.log.warn(`[socket-bridge] startup connection check failed: ${errorType}`);
+    } finally {
+      clearTimeout(timeout);
+    }
+  })();
+
   const forward = (sourceEvent: string, value: unknown) => {
     const socketEvent = toSocketEvent(sourceEvent, value);
     if (!socketEvent) {
@@ -187,6 +213,7 @@ export function registerSocketEventBridge(
         });
         await response.arrayBuffer();
         if (!response.ok) {
+          if (mainSocketConnected) strapi.log.warn('[socket-bridge] disconnected from main socket');
           mainSocketConnected = false;
           strapi.log.warn(
             `[socket-bridge] delivery failed for ${socketEvent.event}: status=${response.status}`,
@@ -196,6 +223,7 @@ export function registerSocketEventBridge(
           strapi.log.info('[socket-bridge] connected to main socket');
         }
       } catch (error) {
+        if (mainSocketConnected) strapi.log.warn('[socket-bridge] disconnected from main socket');
         mainSocketConnected = false;
         const errorType = error instanceof Error ? error.name : 'UnknownError';
         strapi.log.warn(

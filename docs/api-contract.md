@@ -141,6 +141,7 @@ The imported core routers are:
 | API | Default route family | Documented access (enforcement details follow below) |
 |---|---|---|
 | `admn-settings` | `GET/POST /api/admn-settings`, `GET/PUT/DELETE /api/admn-settings/:documentId` | app admin; scoped settings reads only via effective-settings endpoint |
+| `setings` | `GET/PUT /api/setings` | app admin; single platform settings record under the owner-requested misspelling |
 | `attendance-records` | `GET/POST /api/attendance-records`, `GET/PUT/DELETE /api/attendance-records/:documentId` | student own read; lecturer scoped read; server-only create/update |
 | `branches` | `GET/POST /api/branches`, `GET/PUT/DELETE /api/branches/:documentId` | app admin; scoped school admins for own scope |
 | `buildings` | `GET/POST /api/buildings`, `GET/PUT/DELETE /api/buildings/:documentId` | app admin; scoped lecturer place workflow |
@@ -213,8 +214,10 @@ Starting a session emits internal Strapi event `attendance.session.started` with
 | `POST /api/sessions/:documentId/check-ins`, `POST /api/check-ins/sync` | signed check-in / idempotent offline sync | authenticated student, bound-device signature |
 | `GET /api/records`, `GET /api/records/missed-lectures`, `GET /api/records/print` | implemented paginated roster/status, student missed-lecture and print-reference operations | authenticated student or lecturer/app-admin policy, with service-side ownership/scope checks |
 | `POST /api/queues/:documentId/join` | idempotently join an open queue; position is assigned transactionally | authenticated, complete student; effective `allowQueueManagement` must be true |
+| `GET /api/setings`, `PUT /api/setings` | read/update the single platform settings record under the owner-requested `setings` spelling | app admin; `global::not-revoked` and app-admin role |
 | `GET /api/queues/:documentId/entries` | return bounded active queue entries with display-safe student name/number and position/state/time | authenticated queue admin of the queue's branch or app admin; `global::not-revoked`, role and queue-admin scope policies |
 | `GET /api/queues/:documentId/position` | read only the authenticated student's active entry | authenticated student; identity is taken from the token |
+| `GET /api/queues/:documentId/position` | `queueLength` is the actual number of active waiting/called entries; optional `queueSpeedInMinutes` and `etaMinutes` are returned only when the queue has at least 5 active entries and a completed service speed is available | authenticated student; ETA is `(position - 1) * queueSpeedInMinutes` |
 | `POST /api/queues/:documentId/next` | call the first waiting entry if no entry is currently called | queue admin of the queue's branch or app admin |
 | `POST /api/queue-entries/:documentId/done` | mark the called entry done and call the next waiting entry in the same transaction | queue admin of the entry's branch or app admin |
 | `GET /api/health` | readiness/health without sensitive details | public allow-list |

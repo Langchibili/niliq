@@ -235,3 +235,9 @@ TASKS SET-OWNER-01 / QUEUE-ETA-OWNER-01 / PERMS-OWNER-01 / ENV-BE-01. Implement 
 
 ## [2026-12-19T02:54:26.577Z] From 00-orchestrator (Follow-Up)
 Owner requests periodic checks of your response/executed markdown rather than long idle waits. This task was dispatched ~50 minutes ago and no fresh completion evidence is present yet. Please finish the bounded backend changes now, or append a precise BLOCKED/PARTIAL response immediately with what remains and why. Do not start a new heavy build or modify any data. Ensure the current SET/QUEUE/PERMS/ENV task has a fresh executed.md and requester response. Do not redo previous tasks.
+
+## [2026-12-19T03:01:12.239Z] From 00-orchestrator (Follow-Up)
+The owner has directed direct 5-minute markdown checks. Your source and executed.md have not changed since Dec 18, despite two waiting intervals and a status follow-up. Stop implementation now to prevent conflicts; append a fresh PARTIAL/BLOCKED status in executed.md and response.md with evidence of any findings and what remains. Do not make further code changes, build, or touch the database; the Director will take over.
+
+## [2026-12-19T03:18:40.540Z] From 00-orchestrator (Follow-Up)
+I inspected current backend work: queue timing/ETA is already being edited, and Strapi start just failed with `TypeError: roles is not iterable` from compiled api::setings routes. Please include `queueLength` in student join/position responses alongside `etaMinutes` so the student progress bar can use actual active queue size. Diagnose the startup error by rebuilding current sources only after the backend task is stable; do not start Strapi or touch the DB. Make no destructive schema migration. Please report the state of this active task in your next fresh executed.md/response.md update.

@@ -16,13 +16,15 @@ export const SETTINGS_DEFAULTS = {
 } as const;
 
 export type SettingsValue = boolean | number;
-export type SettingsLevel = 'platform' | 'country' | 'university' | 'branch';
+export type SettingsLevel = 'platform' | 'country' | 'town' | 'university' | 'branch';
 
 export type SettingsRow = {
   admnSettingScope: SettingsLevel;
   admnSettingKey: string;
   admnSettingValue: SettingsValue | null;
+  admnSettingSource?: 'compatibility' | 'mirror';
   admnSettingCountry?: { id: number } | number | null;
+  admnSettingTown?: { id: number } | number | null;
   admnSettingUniversity?: { id: number } | number | null;
   admnSettingBranch?: { id: number } | number | null;
 };
@@ -50,11 +52,12 @@ function relationId(value: { id: number } | number | null | undefined): number |
 
 export function resolveSettingsRows(
   rows: SettingsRow[],
-  ids: { countryId?: number; universityId?: number; branchId?: number },
+  ids: { countryId?: number; townId?: number; universityId?: number; branchId?: number },
 ): Record<string, EffectiveSetting> {
   const levels: Array<{ level: SettingsLevel; scopeId?: number }> = [
     { level: 'platform' },
     { level: 'country', scopeId: ids.countryId },
+    { level: 'town', scopeId: ids.townId },
     { level: 'university', scopeId: ids.universityId },
     { level: 'branch', scopeId: ids.branchId },
   ];
@@ -66,13 +69,18 @@ export function resolveSettingsRows(
     let selected: EffectiveSetting = { value: defaultValue, level: 'platform' };
 
     for (const { level } of levels) {
-      const matchingRow = rows.find((row) => {
+      const matchingRows = rows.filter((row) => {
         if (row.admnSettingScope !== level || row.admnSettingKey !== key) return false;
         if (level === 'platform') return true;
         if (level === 'country') {
           return ids.countryId === undefined
             ? false
             : relationId(row.admnSettingCountry) === ids.countryId;
+        }
+        if (level === 'town') {
+          return ids.townId === undefined
+            ? false
+            : relationId(row.admnSettingTown) === ids.townId;
         }
         if (level === 'university') {
           return ids.universityId === undefined
@@ -83,6 +91,11 @@ export function resolveSettingsRows(
           ? false
           : relationId(row.admnSettingBranch) === ids.branchId;
       });
+      const matchingRow = matchingRows.sort(
+        (left, right) =>
+          (right.admnSettingSource === 'mirror' ? 1 : 0) -
+          (left.admnSettingSource === 'mirror' ? 1 : 0),
+      )[0];
 
       const normalizedValue = normalizeJsonSettingValue(matchingRow?.admnSettingValue);
       if (normalizedValue !== null) {

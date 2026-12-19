@@ -4,6 +4,7 @@ Owner: 00-orchestrator. Only this agent edits this file; others ask through requ
 Rule: at most 1 heavy job at a time. Heavy jobs are device or emulator builds, full npm installs, database imports, running servers and full test suites. Before each heavy job, the owning agent appends a start row. After completion or failure, the same agent appends an end row. Never start if an active start row has no end row.
 | Job | Agent | Start | End |
 |---|---|---|---|
+| ADM-EMU-X86_64-20261219 | 00-orchestrator | 2026-12-19T06:44:39+02:00 owner-requested admin native UI verification on emulator-5554; build/install x86_64 with --no-bundler; preflight RAM 72.8%, CPU 0%, disk 86.8%, no other active reservation | |
 | BKD-02 backend baseline build | 02-backend-builder | 2026-11-30T02:03:00+02:00 | 2026-11-30T02:04:00+02:00 failed exit 1: missing MODULE_NOT_FOUND in node_modules |
 | BKD-01 dependency restore | 02-backend-builder | 2026-11-30T02:05:00+02:00 | 2026-11-30T02:14:00+02:00 completed exit 0 |
 | BKD-02 backend baseline build retry | 02-backend-builder | 2026-11-30T02:15:00+02:00 | 2026-11-30T02:16:00+02:00 failed exit 1: transitive package is-fullwidth-code-point incomplete |

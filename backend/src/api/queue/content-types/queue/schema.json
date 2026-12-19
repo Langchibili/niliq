@@ -35,6 +35,10 @@
       "type": "decimal",
       "min": 0
     },
+    "queueSpeedInMinutes": {
+      "type": "decimal",
+      "min": 0
+    },
     "queueBranch": {
       "type": "relation",
       "relation": "manyToOne",

@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
@@ -6,25 +5,20 @@ import { router } from 'expo-router';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
-import { homeAreasForPolicy, parseStudentPolicy, type StudentPolicy } from '../../../modules/niliq-attendance/src/attendance-policy';
+import { homeAreasForPolicy, parseStudentPolicy } from '../../../modules/niliq-attendance/src/attendance-policy';
 
 export default function HomeScreen() {
-  const [policy, setPolicy] = useState<StudentPolicy>({
+  const policy = parseStudentPolicy({
+    allowAttendanceTaking: process.env.EXPO_PUBLIC_ALLOW_ATTENDANCE !== 'false',
+    allowQueueManagement: process.env.EXPO_PUBLIC_ALLOW_QUEUES !== 'false',
+  }, {
     allowAttendanceTaking: true,
     allowQueueManagement: true,
     takeAttendanceWithoutGeofencingVenue: false,
     takeAttendanceWithoutBluetooth: false,
     takeAttendanceWithoutImageRecognition: false,
   });
-  const [onboarded, setOnboarded] = useState(true);
-
-  useEffect(() => {
-    setPolicy(parseStudentPolicy({
-      allowAttendanceTaking: process.env.EXPO_PUBLIC_ALLOW_ATTENDANCE !== 'false',
-      allowQueueManagement: process.env.EXPO_PUBLIC_ALLOW_QUEUES !== 'false',
-    }, policy));
-    setOnboarded(process.env.EXPO_PUBLIC_ONBOARDING_COMPLETE !== 'false');
-  }, []);
+  const onboarded = process.env.EXPO_PUBLIC_ONBOARDING_COMPLETE !== 'false';
 
   const areas = homeAreasForPolicy(policy);
   const attendanceEnabled = areas.includes('attendance');
@@ -38,6 +32,9 @@ export default function HomeScreen() {
           <ThemedText type="default" themeColor="textSecondary">
             Attendance and campus services
           </ThemedText>
+          <Pressable onPress={() => router.push('/sign-in')} style={styles.signInButton}>
+            <ThemedText type="smallBold">Student sign-in</ThemedText>
+          </Pressable>
         </ThemedView>
 
         {!onboarded ? (
@@ -120,6 +117,14 @@ const styles = StyleSheet.create({
     borderColor: '#60646C',
     borderRadius: Spacing.three,
     padding: Spacing.four,
+  },
+  signInButton: {
+    alignSelf: 'stretch',
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: '#60646C',
+    borderRadius: Spacing.three,
+    padding: Spacing.three,
   },
   disabledMessage: {
     flex: 1,

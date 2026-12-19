@@ -6,8 +6,10 @@ Source: owner directive `TASK D-OWNER-REQUESTS-01` (CLEARED by owner fast mode, 
 
 - The canonical content-type UID is `api::admn-setting.admn-setting`.
 - The generated core API path is `/api/admn-settings`; custom effective-settings routes are under `/api/settings/...`.
+- The compatibility API remains backed by `admn-setting`; the owner-requested single platform record is exposed at `api::setings.setings` and `GET/PUT /api/setings`.
+- Country, town, university and branch schemas mirror the effective setting keys as nullable/real override fields while retaining the compatibility key/value rows.
 - The platform scope name is exactly `admn settings`.
-- The supported cascade is `branch > university > country > admn settings (platform)`.
+- The supported cascade is `branch > university > town > country > admn settings (platform)`.
 - Only `null` or an unset value falls through. Explicit `false` and numeric `0` are retained.
 - Implemented effective keys include `allowAttendanceTaking`, `allowQueueManagement`, `takeAttendanceWithoutGeofencingVenue`, `takeAttendanceWithoutBluetooth`, `takeAttendanceWithoutImageRecognition`, `queueNoShowWaitMinutes`, `bleRotationIntervalSeconds`, `attendanceSessionMaxDurationMinutes`, `faceSimilarityThresholdPercent`, `faceRetryLimit`, and `peerCheckInCap`.
 - Source evidence: `backend/src/api/admn-setting/routes/admn-setting.ts`, `backend/src/api/settings/routes/settings.ts`, `backend/src/utils/settings-resolver.ts`, and `docs/api-contract.md`.
@@ -17,10 +19,14 @@ Source: owner directive `TASK D-OWNER-REQUESTS-01` (CLEARED by owner fast mode, 
 - A queue entry is ordered by `queueEntryPosition`; active states are `waiting` and `called`.
 - Queue join appends the student to the end of the active line. `Done` advances the line transactionally. `Next` calls the earliest waiting entry.
 - The implemented no-show behavior moves a called entry to the end after the effective `queueNoShowWaitMinutes`; the scheduled sweep runs every 15 seconds.
-- The web queue manager shows `NOW SERVING`, a no-show countdown, active position, waiting position, and `Done`; the student app mock shows position and an up-next notice.
-- The source does not currently implement a configured service-speed value, ETA formula, or numeric progress percentage. `remaining time`, when shown, is currently the no-show countdown, not an ETA.
-- Pending implementation must define and document: service-speed unit and source (for example, measured from completed entries or a setting), ETA formula, rounding/time zone behavior, and progress semantics. Do not report ETA or progress until these are calculated server-side or a clearly marked client estimate.
-- Source evidence: `backend/src/api/queue-entry/services/queue-entry.ts`, `backend/src/utils/queue-no-show.ts`, `frontend/components/queue-manager.jsx`, `niliqstudent/src/app/queues.tsx`, and `docs/api-contract.md`.
+- The web queue manager shows `NOW SERVING`, a no-show countdown, active position, waiting position, and `Done`. The student app requests open queues from the backend, joins with its authenticated student token, and refreshes the student's position every 10 seconds.
+- The student app stores the sign-in JWT with Expo SecureStore. The queue screen shows the current position and a progress bar relative to the active queue length: red by default, yellow at 25%, blue at 50%, and green at position 1. It displays the backend's ETA in minutes when available; it does not invent an ETA when the backend omits one.
+- Student sign-in uses the OTP request/verify endpoints. Enrollment remains a separate mock flow and is not end-to-end account creation.
+- Attendance and missed-lecture screens remain demo-only: missed lectures are hard-coded and saving a reason only validates local UI state. They are not live backend records or attendance submissions.
+- `queueSpeedInMinutes` is stored on a queue. After a `called` entry completes with `Done`, the latest measured service duration replaces it only when the queue had at least 5 active entries at completion.
+- Backend ETA is `(position - 1) * queueSpeedInMinutes`. It is omitted when the speed is unavailable or the queue is below 5 active entries; no client or server estimate is fabricated.
+- The ETA shown to the student is time in minutes, not an ETA percentage. The progress percentage describes movement toward first position.
+- Source evidence: `backend/src/api/queue-entry/services/queue-entry.ts`, `backend/src/utils/queue-no-show.ts`, `frontend/components/queue-manager.jsx`, `niliqstudent/src/app/queues.tsx`, `niliqstudent/src/services/student-api.ts`, `niliqstudent/src/app/attendance.tsx`, `niliqstudent/src/app/missed.tsx`, and `docs/api-contract.md`.
 
 ## Public and authenticated permission scope
 
@@ -37,9 +43,8 @@ Source: owner directive `TASK D-OWNER-REQUESTS-01` (CLEARED by owner fast mode, 
 
 ## Distinct Metro ports
 
-- `niliqstudent` and `niliqadmin` currently have separate package/app scaffolds but no checked-in script or configuration that assigns distinct Metro ports.
-- Existing historical Metro evidence used `8081`; no source evidence currently assigns `niliqstudent` and `niliqadmin` separate ports.
-- Pending owner-directed implementation decision: assign one Metro port to the student app and another to the admin app, for example 8081 and 8082, and document the exact scripts/Gradle configuration used. The exact pair must not be assumed complete until source and verification show it.
+- The `niliqstudent` `npm start` script now runs Metro on port `8081`; the `niliqadmin` `npm start` script now runs Metro on port `8082`.
+- The scripts are configured in each app's `package.json`. On 2026-12-19, both `/status` endpoints returned `packager-status:running` simultaneously on ports 8081 and 8082. The student app's x86_64 development build completed and its home, sign-in validation, and unauthenticated queue view were opened in emulator-5554. The admin Metro endpoint is live, but admin UI verification remains pending; the prior admin APK was ARM64-only and could not run on the x86_64 emulator.
 - Requirement for implementation is to avoid simultaneous port reuse and preserve the existing backend/socket/frontend ports: `1387`, `3014`, `3005`, and `3008`.
 
 ## Socket environment requirements

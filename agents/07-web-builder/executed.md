@@ -131,3 +131,12 @@ FILES CHANGED: docs/heavy-jobs.md; docs/superagent/TEST-MATRIX.md; docs/evidence
 
 STATUS: DONE | W2-W7-20261217-092400
 
+### WEB-ENV-01 | 2026-12-19 | STATUS: DONE
+ASKED: Inspect the frontend runtime configuration and frontend-required backend routes; ensure frontend/.env.example explains the actual variable requirements and provides correct LAN API base URL conventions, including 192.168.43.207 only as an example. Do not alter unrelated frontend behavior. Run focused validation and report app/browser availability without starting or stopping a server.
+DONE: Updated only frontend/.env.example. It now identifies NEXT_PUBLIC_API_URL as the only frontend runtime variable used by the source, documents that it is optional because frontend/lib/api-client.mjs falls back to http://localhost:1387, requires a scheme + host + port origin with no /api suffix, and distinguishes same-PC localhost use from LAN use. The 192.168.43.207 value is clearly marked as an example to replace with the PC's current LAN address, and the comment points to backend FRONTEND_ORIGINS for CORS. No package, manifest, lockfile, backend, database, secret, server-start or server-stop action was performed.
+EVIDENCE: `node --test lib/api-client.test.mjs` exited 0 with 6/6 tests passing on 2026-12-19. Source scan found NEXT_PUBLIC_API_URL only in frontend/lib/api-client.mjs, frontend/lib/api-client.test.mjs, and frontend/.env.example. A read-only port/UI check found port 3014 already listening and `GET http://localhost:3014/` returned HTTP 200; no browser or integrated browser console/network check was claimed, and no duplicate server was started or existing server stopped.
+FILES CHANGED: frontend/.env.example
+
+ASKED / DONE / EVIDENCE: completed
+STATUS: DONE
+

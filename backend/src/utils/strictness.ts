@@ -15,6 +15,11 @@ type StrictnessStore = {
   findSetting(where: Record<string, unknown>): Promise<StrictnessSetting | null>;
   updateSetting(id: number, data: { admnSettingValue: boolean }): Promise<unknown>;
   createSetting(data: Record<string, unknown>): Promise<unknown>;
+  updateMirror(
+    level: 'university' | 'branch',
+    scopeId: number,
+    data: StrictnessUpdate,
+  ): Promise<unknown>;
   createAudit(data: Record<string, unknown>): Promise<unknown>;
 };
 
@@ -68,6 +73,7 @@ export async function persistStrictnessUpdate(
       }
     }
 
+    await store.updateMirror(level, scopeId, update);
     await store.createAudit({
       auditAction: 'settings.strictness.changed',
       auditScope: level,

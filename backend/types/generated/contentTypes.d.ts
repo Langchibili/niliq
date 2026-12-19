@@ -757,6 +757,23 @@ export interface ApiBranchBranch extends Struct.CollectionTypeSchema {
     draftAndPublish: false;
   };
   attributes: {
+    allowAttendanceTaking: Schema.Attribute.Boolean;
+    allowQueueManagement: Schema.Attribute.Boolean;
+    attendanceSessionMaxDurationMinutes: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    bleRotationIntervalSeconds: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 3600;
+          min: 1;
+        },
+        number
+      >;
     branchBuildings: Schema.Attribute.Relation<
       'oneToMany',
       'api::building.building'
@@ -774,13 +791,53 @@ export interface ApiBranchBranch extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    faceRetryLimit: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    faceSimilarityThresholdPercent: Schema.Attribute.Decimal &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 85;
+        },
+        number
+      >;
+    geofenceMarginMeters: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 100;
+          min: 50;
+        },
+        number
+      >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::branch.branch'
     > &
       Schema.Attribute.Private;
+    peerCheckInCap: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 5;
+          min: 3;
+        },
+        number
+      >;
     publishedAt: Schema.Attribute.DateTime;
+    queueNoShowWaitMinutes: Schema.Attribute.Decimal &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    takeAttendanceWithoutBluetooth: Schema.Attribute.Boolean;
+    takeAttendanceWithoutGeofencingVenue: Schema.Attribute.Boolean;
+    takeAttendanceWithoutImageRecognition: Schema.Attribute.Boolean;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -833,6 +890,23 @@ export interface ApiCountryCountry extends Struct.CollectionTypeSchema {
     draftAndPublish: false;
   };
   attributes: {
+    allowAttendanceTaking: Schema.Attribute.Boolean;
+    allowQueueManagement: Schema.Attribute.Boolean;
+    attendanceSessionMaxDurationMinutes: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    bleRotationIntervalSeconds: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 3600;
+          min: 1;
+        },
+        number
+      >;
     countryCode: Schema.Attribute.String &
       Schema.Attribute.Unique &
       Schema.Attribute.SetMinMaxLength<{
@@ -850,13 +924,53 @@ export interface ApiCountryCountry extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    faceRetryLimit: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    faceSimilarityThresholdPercent: Schema.Attribute.Decimal &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 85;
+        },
+        number
+      >;
+    geofenceMarginMeters: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 100;
+          min: 50;
+        },
+        number
+      >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::country.country'
     > &
       Schema.Attribute.Private;
+    peerCheckInCap: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 5;
+          min: 3;
+        },
+        number
+      >;
     publishedAt: Schema.Attribute.DateTime;
+    queueNoShowWaitMinutes: Schema.Attribute.Decimal &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    takeAttendanceWithoutBluetooth: Schema.Attribute.Boolean;
+    takeAttendanceWithoutGeofencingVenue: Schema.Attribute.Boolean;
+    takeAttendanceWithoutImageRecognition: Schema.Attribute.Boolean;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1243,6 +1357,13 @@ export interface ApiQueueQueue extends Struct.CollectionTypeSchema {
         number
       >;
     queueRequirements: Schema.Attribute.Component<'queue.requirement', true>;
+    queueSpeedInMinutes: Schema.Attribute.Decimal &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
     queueState: Schema.Attribute.Enumeration<['open', 'paused', 'closed']> &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'open'>;
@@ -1292,6 +1413,90 @@ export interface ApiRoomRoom extends Struct.CollectionTypeSchema {
     roomGeofence: Schema.Attribute.JSON & Schema.Attribute.Required;
     roomGeofenceSource: Schema.Attribute.Enumeration<['owner', 'lecturer']>;
     roomName: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
+export interface ApiSetingsSetings extends Struct.SingleTypeSchema {
+  collectionName: 'setings';
+  info: {
+    displayName: 'Settings';
+    pluralName: 'settings';
+    singularName: 'setings';
+  };
+  options: {
+    draftAndPublish: false;
+  };
+  attributes: {
+    allowAttendanceTaking: Schema.Attribute.Boolean;
+    allowQueueManagement: Schema.Attribute.Boolean;
+    attendanceSessionMaxDurationMinutes: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    bleRotationIntervalSeconds: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 3600;
+          min: 1;
+        },
+        number
+      >;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    faceRetryLimit: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    faceSimilarityThresholdPercent: Schema.Attribute.Decimal &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 85;
+        },
+        number
+      >;
+    geofenceMarginMeters: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 100;
+          min: 50;
+        },
+        number
+      >;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::setings.setings'
+    > &
+      Schema.Attribute.Private;
+    peerCheckInCap: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 5;
+          min: 3;
+        },
+        number
+      >;
+    publishedAt: Schema.Attribute.DateTime;
+    queueNoShowWaitMinutes: Schema.Attribute.Decimal &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    takeAttendanceWithoutBluetooth: Schema.Attribute.Boolean;
+    takeAttendanceWithoutGeofencingVenue: Schema.Attribute.Boolean;
+    takeAttendanceWithoutImageRecognition: Schema.Attribute.Boolean;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -1472,16 +1677,73 @@ export interface ApiUniversityUniversity extends Struct.CollectionTypeSchema {
     draftAndPublish: false;
   };
   attributes: {
+    allowAttendanceTaking: Schema.Attribute.Boolean;
+    allowQueueManagement: Schema.Attribute.Boolean;
+    attendanceSessionMaxDurationMinutes: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    bleRotationIntervalSeconds: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 3600;
+          min: 1;
+        },
+        number
+      >;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    faceRetryLimit: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 1;
+        },
+        number
+      >;
+    faceSimilarityThresholdPercent: Schema.Attribute.Decimal &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 85;
+        },
+        number
+      >;
+    geofenceMarginMeters: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 100;
+          min: 50;
+        },
+        number
+      >;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::university.university'
     > &
       Schema.Attribute.Private;
+    peerCheckInCap: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 5;
+          min: 3;
+        },
+        number
+      >;
     publishedAt: Schema.Attribute.DateTime;
+    queueNoShowWaitMinutes: Schema.Attribute.Decimal &
+      Schema.Attribute.SetMinMax<
+        {
+          min: 0;
+        },
+        number
+      >;
+    takeAttendanceWithoutBluetooth: Schema.Attribute.Boolean;
+    takeAttendanceWithoutGeofencingVenue: Schema.Attribute.Boolean;
+    takeAttendanceWithoutImageRecognition: Schema.Attribute.Boolean;
     universityBranches: Schema.Attribute.Relation<
       'oneToMany',
       'api::branch.branch'
@@ -2072,6 +2334,7 @@ declare module '@strapi/strapi' {
       'api::queue-entry.queue-entry': ApiQueueEntryQueueEntry;
       'api::queue.queue': ApiQueueQueue;
       'api::room.room': ApiRoomRoom;
+      'api::setings.setings': ApiSetingsSetings;
       'api::staff-member.staff-member': ApiStaffMemberStaffMember;
       'api::student.student': ApiStudentStudent;
       'api::town.town': ApiTownTown;

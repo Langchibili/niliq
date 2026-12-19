@@ -1,6 +1,6 @@
 export const ADMIN_API_BASE_URL =
   process.env.EXPO_PUBLIC_API_BASE_URL?.replace(/\/$/, '') ??
-  'http://127.0.0.1:1387';
+  'http://192.168.43.207:1387';
 
 export function adminApiUrl(path: string): string {
   if (!path.startsWith('/api/') || path.includes('?') || path.includes('#')) {

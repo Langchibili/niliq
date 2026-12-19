@@ -9,11 +9,14 @@ type PolicyDefinition =
       config: object;
     };
 
-function actionPolicy(roles: readonly string[], additionalPolicies: readonly PolicyDefinition[] = []) {
+function actionPolicy(
+  roles: readonly string[] | null | undefined,
+  additionalPolicies: readonly PolicyDefinition[] = [],
+) {
   return {
     policies: [
       'global::not-revoked',
-      { name: 'global::has-role', config: { roles: [...roles] } },
+      { name: 'global::has-role', config: { roles: [...(roles ?? [])] } },
       ...additionalPolicies,
     ],
   };

@@ -51,6 +51,7 @@ test('strictness changes upsert scoped settings and atomically audit old/new val
     ['branch:3:allowAttendanceTaking', { id: 8, admnSettingValue: false }],
   ]);
   const audits: Record<string, unknown>[] = [];
+  let mirrored: StrictnessUpdate | undefined;
   let nextId = 9;
   let transactionCount = 0;
 
@@ -75,6 +76,11 @@ test('strictness changes upsert scoped settings and atomically audit old/new val
         admnSettingValue: data.admnSettingValue,
       });
     },
+    updateMirror: async (level, id, data) => {
+      assert.equal(level, 'branch');
+      assert.equal(id, 3);
+      mirrored = data;
+    },
     createAudit: async (data) => {
       audits.push(data);
     },
@@ -83,6 +89,7 @@ test('strictness changes upsert scoped settings and atomically audit old/new val
   assert.equal(transactionCount, 1);
   assert.equal(settings.size, 4);
   assert.equal(settings.get('branch:3:allowAttendanceTaking')?.admnSettingValue, true);
+  assert.deepEqual(mirrored, update);
   assert.equal(audits.length, 1);
   assert.deepEqual(audits[0].auditOldValue, {
     allowAttendanceTaking: false,

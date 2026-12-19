@@ -5,8 +5,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { STUDENT_API_BASE_URL } from '@/constants/api';
 import { BottomTabInset, Spacing } from '@/constants/theme';
+import { requestStudentOtp, verifyStudentSignIn } from '@/services/student-api';
 
 export default function SignInScreen() {
   const [studentId, setStudentId] = useState('');
@@ -14,22 +14,41 @@ export default function SignInScreen() {
   const [code, setCode] = useState('');
   const [codeSent, setCodeSent] = useState(false);
   const [message, setMessage] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
-  function requestCode() {
+  async function requestCode() {
     if (!studentId.trim() || !email.includes('@')) {
       setMessage('Enter a student ID and valid email.');
       return;
     }
-    setCodeSent(true);
-    setMessage('If this account is eligible, a verification code was sent.');
+    setSubmitting(true);
+    setMessage('');
+    try {
+      await requestStudentOtp(studentId, email);
+      setCodeSent(true);
+      setMessage('If this account is eligible, a verification code was sent.');
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'Could not request a verification code.');
+    } finally {
+      setSubmitting(false);
+    }
   }
 
-  function verifyCode() {
+  async function verifyCode() {
     if (!/^\d{6}$/.test(code)) {
       setMessage('Enter the six-digit email verification code.');
       return;
     }
-    setMessage('Sign-in state is verified only after the live backend response.');
+    setSubmitting(true);
+    setMessage('');
+    try {
+      await verifyStudentSignIn(studentId, email, code);
+      router.replace('/');
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'Could not sign in.');
+    } finally {
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -39,7 +58,12 @@ export default function SignInScreen() {
           <ThemedText type="title" style={styles.title}>Student sign-in</ThemedText>
           <View style={styles.field}>
             <ThemedText type="smallBold">Student ID</ThemedText>
-            <TextInput value={studentId} onChangeText={setStudentId} style={styles.input} />
+            <TextInput
+              autoCapitalize="characters"
+              value={studentId}
+              onChangeText={setStudentId}
+              style={styles.input}
+            />
           </View>
           <View style={styles.field}>
             <ThemedText type="smallBold">Email</ThemedText>
@@ -65,16 +89,16 @@ export default function SignInScreen() {
           )}
           {message ? <ThemedText type="small" themeColor="textSecondary">{message}</ThemedText> : null}
           <Pressable
-            onPress={codeSent ? verifyCode : requestCode}
+            disabled={submitting}
+            onPress={() => void (codeSent ? verifyCode() : requestCode())}
             style={({ pressed }) => [styles.button, pressed && styles.pressed]}>
-            <ThemedText type="smallBold">{codeSent ? 'Verify and sign in' : 'Send code'}</ThemedText>
+            <ThemedText type="smallBold">
+              {submitting ? 'Please wait…' : codeSent ? 'Verify and sign in' : 'Send code'}
+            </ThemedText>
           </Pressable>
           <Pressable onPress={() => router.push('/enrollment')}>
             <ThemedText type="linkPrimary">Set up attendance profile</ThemedText>
           </Pressable>
-          <ThemedText type="small" themeColor="textSecondary">
-            API: {STUDENT_API_BASE_URL}
-          </ThemedText>
         </ScrollView>
       </SafeAreaView>
     </ThemedView>

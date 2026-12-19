@@ -24,7 +24,12 @@ function makeBridge(fetcher: typeof fetch, secret = 'test-secret') {
 
 test('bridge forwards allow-listed attendance payloads and excludes internal secrets', async () => {
   const requests: Array<{ body: string; secret: string | null }> = [];
+  let healthChecks = 0;
   const { listeners } = makeBridge(async (_input, init) => {
+    if (init?.method === 'GET') {
+      healthChecks += 1;
+      return new Response(null, { status: 200 });
+    }
     requests.push({
       body: String(init?.body),
       secret: new Headers(init?.headers).get('x-niliq-socket-secret'),
@@ -48,6 +53,7 @@ test('bridge forwards allow-listed attendance payloads and excludes internal sec
   await new Promise((resolve) => setTimeout(resolve, 0));
 
   assert.equal(requests.length, 2);
+  assert.equal(healthChecks, 1);
   assert.equal(requests[0].secret, 'test-secret');
   assert.deepEqual(JSON.parse(requests[0].body), {
     event: 'attendance:session:started',
@@ -71,6 +77,7 @@ test('bridge forwards allow-listed attendance payloads and excludes internal sec
 test('queue bridge strips unknown fields and requires an entry for up-next', async () => {
   const requests: string[] = [];
   const { listeners, logs } = makeBridge(async (_input, init) => {
+    if (init?.method === 'GET') return new Response(null, { status: 200 });
     requests.push(String(init?.body));
     return new Response(null, { status: 202 });
   });
@@ -135,7 +142,7 @@ test('missing secret disables registration and transport failures are logged wit
     queueRequirements: [],
   });
   await new Promise((resolve) => setTimeout(resolve, 0));
-  assert.match(logs[1], /delivery failed for queue:updated: Error/);
+  assert.equal(logs.some((message) => /delivery failed for queue:updated: Error/.test(message)), true);
   assert.doesNotMatch(logs.join('\n'), /test-secret/);
 });
 

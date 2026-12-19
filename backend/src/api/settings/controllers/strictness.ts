@@ -59,6 +59,11 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
         strapi.db.query('api::admn-setting.admn-setting').update({ where: { id }, data }),
       createSetting: (data) =>
         strapi.db.query('api::admn-setting.admn-setting').create({ data }),
+      updateMirror: (_level, id, data) =>
+        strapi.db.query('api::university.university').update({
+          where: { id },
+          data,
+        }),
       createAudit: (data) => strapi.db.query('api::audit-log.audit-log').create({ data }),
     }, 'university', universityId, ctx.state.user.id, update);
     return { data: update };
@@ -106,6 +111,11 @@ export default ({ strapi }: { strapi: Core.Strapi }) => ({
         strapi.db.query('api::admn-setting.admn-setting').update({ where: { id }, data }),
       createSetting: (data) =>
         strapi.db.query('api::admn-setting.admn-setting').create({ data }),
+      updateMirror: (_level, id, data) =>
+        strapi.db.query('api::branch.branch').update({
+          where: { id },
+          data,
+        }),
       createAudit: (data) => strapi.db.query('api::audit-log.audit-log').create({ data }),
     }, 'branch', branchId, ctx.state.user.id, update);
     return { data: update };

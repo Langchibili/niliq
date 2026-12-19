@@ -37,8 +37,13 @@ test('every core CRUD route family is listed in the API contract', () => {
     assert.ok(fs.existsSync(schemaPath), `Missing schema for ${routeFile}`);
     const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8')) as {
       info: { pluralName: string };
+      kind?: 'collectionType' | 'singleType';
     };
     const collectionRoute = `/api/${schema.info.pluralName}`;
+    if (schema.kind === 'singleType') {
+      assert.ok(contract.includes(`GET/PUT ${collectionRoute}`), `Missing ${collectionRoute}`);
+      continue;
+    }
     assert.ok(contract.includes(`GET/POST ${collectionRoute}`), `Missing ${collectionRoute}`);
     assert.ok(
       contract.includes(`GET/PUT/DELETE ${collectionRoute}/:documentId`),

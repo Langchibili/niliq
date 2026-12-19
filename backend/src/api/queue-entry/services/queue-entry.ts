@@ -1,5 +1,6 @@
 import type { Core } from '@strapi/strapi';
 import { resolveQueueSettings } from '../../../utils/queue-no-show';
+import { calculateQueueEtaMinutes, completedServiceMinutes } from '../../../utils/queue-timing';
 
 type Queue = {
   id: number;
@@ -8,6 +9,7 @@ type Queue = {
   queueTitle?: string;
   queueRequirements?: Array<{ text: string; order: number }>;
   queueNoShowMinutes?: number | string | null;
+  queueSpeedInMinutes?: number | string | null;
   queueBranch?: { id: number } | null;
 };
 
@@ -17,6 +19,7 @@ type QueueEntry = {
   queueEntryPosition: number;
   queueEntryState: string;
   queueEntryCalledAt?: Date | string | null;
+  queueEntryDoneAt?: Date | string | null;
   queueEntryRequeueCount?: number | null;
 };
 
@@ -24,6 +27,8 @@ type EntrySummary = {
   documentId: string;
   position: number;
   state: string;
+  queueLength?: number;
+  etaMinutes?: number | null;
 };
 
 type ActiveEntrySummary = EntrySummary & {
@@ -73,7 +78,7 @@ export default ({ strapi }: { strapi: Core.Strapi }) => {
   async function findQueue(documentId: string): Promise<Queue | null> {
     return (await queues.findOne({
       where: { documentId },
-      select: ['id', 'documentId', 'queueState', 'queueTitle'],
+      select: ['id', 'documentId', 'queueState', 'queueTitle', 'queueSpeedInMinutes'],
       populate: {
         queueBranch: { select: ['id'] },
         queueRequirements: { select: ['text', 'order'] },
@@ -116,6 +121,32 @@ export default ({ strapi }: { strapi: Core.Strapi }) => {
     };
   }
 
+  async function activeQueueSize(queueId: number): Promise<number> {
+    const active = await entries.findMany({
+      where: {
+        queueEntryQueue: { id: queueId },
+        queueEntryState: { $in: activeStates },
+      },
+      select: ['id'],
+      limit: 1000,
+    });
+    return active.length;
+  }
+
+  async function entrySummaryWithEta(queue: Queue, entry: QueueEntry): Promise<EntrySummary> {
+    const size = await activeQueueSize(queue.id);
+    const etaMinutes = calculateQueueEtaMinutes(
+      entry.queueEntryPosition,
+      queue.queueSpeedInMinutes,
+      size,
+    );
+    return {
+      ...entrySummary(entry),
+      queueLength: size,
+      ...(etaMinutes === null ? {} : { etaMinutes }),
+    };
+  }
+
   return {
     async entries(input: {
       queueDocumentId: string;
@@ -147,17 +178,26 @@ export default ({ strapi }: { strapi: Core.Strapi }) => {
       }) as Array<QueueEntry & {
         queueEntryStudent?: { studentNumber?: string; studentFullName?: string } | null;
       }>;
+      const size = await activeQueueSize(queue.id);
 
       return {
         ok: true,
-        data: active.map((entry) => ({
-          documentId: entry.documentId,
-          position: entry.queueEntryPosition,
-          state: entry.queueEntryState,
-          calledAt: entry.queueEntryCalledAt ?? null,
-          studentName: entry.queueEntryStudent?.studentFullName ?? '',
-          studentNumber: entry.queueEntryStudent?.studentNumber ?? '',
-        })),
+        data: active.map((entry) => {
+          const etaMinutes = calculateQueueEtaMinutes(
+            entry.queueEntryPosition,
+            queue.queueSpeedInMinutes,
+            size,
+          );
+          return {
+            documentId: entry.documentId,
+            position: entry.queueEntryPosition,
+            state: entry.queueEntryState,
+            calledAt: entry.queueEntryCalledAt ?? null,
+            studentName: entry.queueEntryStudent?.studentFullName ?? '',
+            studentNumber: entry.queueEntryStudent?.studentNumber ?? '',
+            ...(etaMinutes === null ? {} : { etaMinutes }),
+          };
+        }),
       };
     },
 
@@ -179,7 +219,9 @@ export default ({ strapi }: { strapi: Core.Strapi }) => {
           },
           select: ['id', 'documentId', 'queueEntryPosition', 'queueEntryState'],
         })) as QueueEntry | null;
-        if (existing) return { ok: true, data: entrySummary(existing) };
+        if (existing) {
+          return { ok: true, data: await entrySummaryWithEta(queue, existing) };
+        }
 
         const last = (await entries.findMany({
           where: {
@@ -202,7 +244,7 @@ export default ({ strapi }: { strapi: Core.Strapi }) => {
           },
           select: ['documentId', 'queueEntryPosition', 'queueEntryState'],
         })) as QueueEntry;
-        return { ok: true, data: entrySummary(created) };
+        return { ok: true, data: await entrySummaryWithEta(queue, created) };
       });
     },
 
@@ -223,7 +265,7 @@ export default ({ strapi }: { strapi: Core.Strapi }) => {
         select: ['documentId', 'queueEntryPosition', 'queueEntryState'],
       })) as QueueEntry | null;
       if (!entry) return { ok: false, error: 'not-found' };
-      return { ok: true, data: entrySummary(entry) };
+      return { ok: true, data: await entrySummaryWithEta(queue, entry) };
     },
 
     async next(input: { queueDocumentId: string }): Promise<WorkflowResult> {
@@ -267,20 +309,38 @@ export default ({ strapi }: { strapi: Core.Strapi }) => {
             documentId: input.entryDocumentId,
             queueEntryQueue: { id: queue.id },
           },
-          select: ['id', 'documentId', 'queueEntryPosition', 'queueEntryState'],
+          select: [
+            'id',
+            'documentId',
+            'queueEntryPosition',
+            'queueEntryState',
+            'queueEntryCalledAt',
+          ],
         })) as QueueEntry | null;
         if (!entry) return { ok: false, error: 'not-found' };
         if (entry.queueEntryState !== 'called') return { ok: false, error: 'conflict' };
+        const sizeBeforeCompletion = await activeQueueSize(queue.id);
+        const doneAt = new Date();
         const updated = (await entries.update({
           where: { id: entry.id, queueEntryState: 'called' },
           data: {
             queueEntryState: 'done',
-            queueEntryDoneAt: new Date(),
+            queueEntryDoneAt: doneAt,
             ...(input.servedById === undefined
               ? {}
               : { queueEntryServedBy: input.servedById }),
           },
         })) as QueueEntry;
+        if (sizeBeforeCompletion >= 5) {
+          const serviceMinutes = completedServiceMinutes(entry.queueEntryCalledAt, doneAt);
+          if (serviceMinutes !== null) {
+            await queues.update({
+              where: { id: queue.id },
+              data: { queueSpeedInMinutes: serviceMinutes },
+            });
+            queue.queueSpeedInMinutes = serviceMinutes;
+          }
+        }
         const next = await nextWaitingEntry(queue.id);
         queuePayload = queueEventPayload(queue);
         return {

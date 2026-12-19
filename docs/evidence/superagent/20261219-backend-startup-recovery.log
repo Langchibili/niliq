@@ -1,0 +1,28 @@
+Backend startup recovery — 2026-12-19
+
+Failure observed:
+  Strapi development hot reload failed while loading api::setings.setings:
+  TypeError: roles is not iterable
+  The single-type route passed only find/update role arrays to coreRoutePolicies,
+  which reads all five action entries.
+
+Fixes:
+  - Replaced the incomplete generated core-route configuration with explicit
+    GET/PUT /setings routes guarded by not-revoked and appAdmin policies.
+  - Made the content-type singular and plural names distinct while preserving
+    its api::setings.setings UID.
+  - Regenerated Strapi TypeScript declarations with `npx strapi ts:generate-types`.
+
+Verification:
+  - `npm run build` — exit 0; TypeScript compile, build context and admin panel
+    completed successfully.
+  - `npm run test:route-inventory` — 2/2 tests passed.
+  - `npm start` — Strapi started successfully on 0.0.0.0:1387 using the local
+    MySQL `niliq` database.
+  - `GET http://127.0.0.1:1387/admin` — HTTP 200, text/html; response begins
+    with the Strapi-generated HTML document, not a serialized ReadStream.
+  - `GET http://127.0.0.1:1387/api/setings` without authentication — HTTP 403,
+    confirming the settings route is loaded and access-controlled.
+
+The backend process started for this check was left running. No account or test
+data was created or deleted during the verification.

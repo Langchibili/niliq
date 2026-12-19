@@ -3,6 +3,30 @@ import test from 'node:test';
 import createQueueController from '../src/api/queue/controllers/queue.ts';
 import createQueueEntryController from '../src/api/queue-entry/controllers/queue-entry.ts';
 import createQueueEntryService from '../src/api/queue-entry/services/queue-entry.ts';
+import {
+  calculateQueueEtaMinutes,
+  completedServiceMinutes,
+  normalizeQueueSpeed,
+} from '../src/utils/queue-timing.ts';
+
+test('queue ETA is unavailable below threshold or without speed', () => {
+  assert.equal(calculateQueueEtaMinutes(3, null, 5), null);
+  assert.equal(calculateQueueEtaMinutes(3, 4, 4), null);
+  assert.equal(calculateQueueEtaMinutes(1, 4, 5), 0);
+  assert.equal(calculateQueueEtaMinutes(4, 4, 5), 12);
+  assert.equal(normalizeQueueSpeed(0), 0);
+});
+
+test('completed queue service time is measured from called through Done', () => {
+  assert.equal(
+    completedServiceMinutes(
+      '2026-01-01T00:00:00.000Z',
+      '2026-01-01T00:02:30.000Z',
+    ),
+    2.5,
+  );
+  assert.equal(completedServiceMinutes('not-a-date', '2026-01-01T00:02:30.000Z'), null);
+});
 
 function controllerContext(userId: number, body: Record<string, unknown>, documentId?: string) {
   return {
@@ -140,8 +164,11 @@ test('entries returns only display-safe active student fields', async () => {
   ];
   const entries = {
     async findMany(params: Record<string, unknown>) {
-      assert.equal(params.limit, 100);
-      assert.equal(params.offset, 0);
+      if (params.limit === 100) {
+        assert.equal(params.offset, 0);
+        return activeEntries;
+      }
+      assert.equal(params.limit, 1000);
       return activeEntries;
     },
   };
@@ -218,11 +245,15 @@ test('student join assigns a position and returns the existing active entry on r
 
   assert.deepEqual(await service.join({ queueDocumentId: 'queue-1', userId: 7 }), {
     ok: true,
-    data: { documentId: 'entry-new', position: 6, state: 'waiting' },
+    data: { documentId: 'entry-new', position: 6, state: 'waiting', queueLength: 1 },
   });
   assert.deepEqual(await service.join({ queueDocumentId: 'queue-1', userId: 7 }), {
     ok: true,
-    data: { documentId: 'entry-new', position: 6, state: 'waiting' },
+    data: { documentId: 'entry-new', position: 6, state: 'waiting', queueLength: 1 },
+  });
+  assert.deepEqual(await service.position({ queueDocumentId: 'queue-1', userId: 7 }), {
+    ok: true,
+    data: { documentId: 'entry-new', position: 6, state: 'waiting', queueLength: 1 },
   });
   assert.equal(createCount, 1);
 });

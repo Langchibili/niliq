@@ -17,6 +17,66 @@ function resolve(rows: SettingsRow[]) {
   return resolveSettingsRows(rows, ids);
 }
 
+test('settings cascade applies country, town, university and branch in order', () => {
+  const settings = resolveSettingsRows([
+    {
+      admnSettingScope: 'platform',
+      admnSettingKey: 'allowAttendanceTaking',
+      admnSettingValue: false,
+    },
+    {
+      admnSettingScope: 'country',
+      admnSettingKey: 'allowAttendanceTaking',
+      admnSettingValue: true,
+      admnSettingCountry: 1,
+    },
+    {
+      admnSettingScope: 'town',
+      admnSettingKey: 'allowAttendanceTaking',
+      admnSettingValue: false,
+      admnSettingTown: 4,
+    },
+    {
+      admnSettingScope: 'university',
+      admnSettingKey: 'allowAttendanceTaking',
+      admnSettingValue: true,
+      admnSettingUniversity: 2,
+    },
+    {
+      admnSettingScope: 'branch',
+      admnSettingKey: 'allowAttendanceTaking',
+      admnSettingValue: false,
+      admnSettingBranch: 3,
+    },
+  ], { ...ids, townId: 4 });
+
+  assert.deepEqual(settings.allowAttendanceTaking, { value: false, level: 'branch' });
+});
+
+test('town setting overrides country and platform while preserving zero', () => {
+  const settings = resolveSettingsRows([
+    {
+      admnSettingScope: 'platform',
+      admnSettingKey: 'queueNoShowWaitMinutes',
+      admnSettingValue: 5,
+    },
+    {
+      admnSettingScope: 'country',
+      admnSettingKey: 'queueNoShowWaitMinutes',
+      admnSettingValue: 3,
+      admnSettingCountry: 1,
+    },
+    {
+      admnSettingScope: 'town',
+      admnSettingKey: 'queueNoShowWaitMinutes',
+      admnSettingValue: 0,
+      admnSettingTown: 4,
+    },
+  ], { ...ids, townId: 4 });
+
+  assert.deepEqual(settings.queueNoShowWaitMinutes, { value: 0, level: 'town' });
+});
+
 test('platform defaults apply when no scoped rows exist', () => {
   const settings = resolve([]);
   assert.equal(settings.allowAttendanceTaking.value, SETTINGS_DEFAULTS.allowAttendanceTaking);
